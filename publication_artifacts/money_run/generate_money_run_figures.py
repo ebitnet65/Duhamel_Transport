@@ -70,9 +70,9 @@ def _save(fig, output: Path, stem: str):
 def figure_sake_convergence(metadata, out: Path):
     cases = metadata["test_cases"]
     times = [float(x) for x in metadata["config"]["spectroscopy"]["waiting_times"]]
-    ncols = 3
+    ncols = min(3, max(1, len(cases)))
     nrows = math.ceil(len(cases) / ncols)
-    fig, axes = plt.subplots(nrows, ncols, figsize=(11.5, 3.05*nrows), sharex=True, sharey=True,
+    fig, axes = plt.subplots(nrows, ncols, figsize=(11.5, 2.75*nrows), sharex=True, sharey=True,
                              layout="constrained")
     axes = np.atleast_1d(axes).ravel()
     for ci, case in enumerate(cases):
@@ -89,21 +89,16 @@ def figure_sake_convergence(metadata, out: Path):
         ax.set_yscale("log")
         ax.set_title(case["case_id"].replace("_", " "), loc="left", fontweight="semibold")
         ax.grid(True, which="both", alpha=.2)
-        if ci // 3 == 2:
+        if ci // ncols == nrows - 1:
             ax.set_xlabel("SAKE Duhamel expansion order")
-        if ci % 3 == 0:
+        if ci % ncols == 0:
             ax.set_ylabel("Relative complex spectrum error")
         ax.set_xticks([1, 2, 3])
     axes.flat[0].legend(frameon=False, ncol=1, loc="best")
     for ax in axes[len(cases):]:
         ax.set_visible(False)
-    fig.suptitle("Autodiff SAKE convergence across the matched exciton-dimer cases\n"
-                 "Solid curves: total error vs direct target; dotted: pathway-basis projection floor",
-                 fontweight="bold")
-    fig.text(.5, -.012,
-             "Errors use the combined RP+NRP complex spectrum. Deterministic errors are shown without uncertainty bars; "
-             "the projection floor is a separate limitation from expansion truncation.",
-             ha="center", fontsize=8)
+    fig.suptitle("SAKE spectral error (solid) and pathway-basis projection floor (dotted)",
+                 fontsize=12, fontweight="bold")
     _save(fig, out, "figure1_sake_order_convergence")
 
 
@@ -139,9 +134,9 @@ def figure_sake_internal_convergence(metadata, out: Path):
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, frameon=False, fontsize=6.5, ncol=3,
                loc="outside lower center")
-    fig.suptitle("SAKE internal convergence diagnostics\n"
-                 "Color denotes case; line style denotes $t_2$ (solid: shortest, dashed: middle, dotted: longest)",
-                 fontweight="bold")
+    fig.suptitle("SAKE map and pathway-state convergence", fontsize=12, fontweight="bold")
+    fig.text(.5, .94, "Color denotes case; line style denotes waiting time (shortest / middle / longest)",
+             ha="center", fontsize=8)
     _save(fig, out, "figure1b_sake_internal_convergence")
 
 
@@ -170,7 +165,7 @@ def figure_pt_refinement(metadata, out: Path, representative_time: float):
     refinements = [int(x) for x in metadata["config"]["transport"]["parallel_transport_refinement_factors"]]
     records = [_pt_case_metrics(case, t_index, refinements) for case in cases]
 
-    fig, axes = plt.subplots(2, 2, figsize=(11.8, 8.2), layout="constrained")
+    fig, axes = plt.subplots(2, 2, figsize=(11.8, 7.4), layout="constrained")
     ax = axes[0, 0]
     for i, (case, rec) in enumerate(zip(cases, records, strict=True)):
         x, y = [], []
@@ -204,8 +199,16 @@ def figure_pt_refinement(metadata, out: Path, representative_time: float):
         vals = [r["frame_condition"][j] for r in records]
         ax.scatter(x + (j - (len(refinements)-1)/2)*.055, vals, s=16,
                    color=plt.cm.viridis(j/(len(refinements)-1)), label=f"r={factor}")
-    ax.set_xticks(x, case_names, rotation=35, ha="right")
+    ax.set_xticks(x, case_names, rotation=30, ha="right")
     ax.set_yscale("log"); ax.set_ylabel("Maximum pathway-frame condition number")
+    condition_values = np.asarray([v for rec in records for v in rec["frame_condition"]], dtype=float)
+    positive_conditions = condition_values[np.isfinite(condition_values) & (condition_values > 0)]
+    if positive_conditions.size:
+        low = max(float(positive_conditions.min()) * .7, 1e-2)
+        high = float(positive_conditions.max()) * 1.5
+        if high <= low:
+            high = low * 2
+        ax.set_ylim(low, high)
     ax.set_title("C · Frame conditioning", loc="left", fontweight="bold")
     ax.grid(axis="y", which="both", alpha=.2); ax.legend(frameon=False, ncol=4)
 
@@ -224,12 +227,8 @@ def figure_pt_refinement(metadata, out: Path, representative_time: float):
     ax.set_xlabel("Refinement factor"); ax.set_ylabel("Numerical preservation error")
     ax.set_title("D · Cumulative Gram (solid) / local unitarity (dotted)", loc="left", fontweight="bold")
     ax.grid(True, which="both", alpha=.2)
-    fig.suptitle(f"Parallel transport tracks pathway-frame geometry, not a spectrum prediction\n"
-                 f"Same target cases as SAKE; representative $t_2={t2:g}$", fontweight="bold")
-    fig.text(.5, -.012,
-             "Each case is transported along the same straight path in scaled control coordinates. "
-             "PT supplies gauge-aligned pathway frames and convergence diagnostics; it is not used to predict spectra.",
-             ha="center", fontsize=8)
+    fig.suptitle(f"PT pathway-frame geometry (not a spectrum predictor) · $t_2={t2:g}$",
+                 fontsize=12, fontweight="bold")
     _save(fig, out, "figure2_parallel_transport_refinement")
 
 
@@ -248,7 +247,8 @@ def figure_timing(metadata, out: Path, representative_time: float):
     t2 = times[t_index]
     factors = [int(x) for x in metadata["config"]["transport"]["parallel_transport_refinement_factors"]]
     fig, axes = plt.subplots(1, 3, figsize=(13.4, 5.4))
-    fig.subplots_adjust(left=.065, right=.985, top=.78, bottom=.31, wspace=.34)
+    fig.subplots_adjust(left=.065, right=.985, top=.87,
+                        bottom=.16 if len(cases) <= 3 else .30, wspace=.34)
 
     ax = axes[0]
     x = np.arange(len(cases)); offsets = {-1: -.22, 0: 0, 1: .22}
@@ -262,11 +262,15 @@ def figure_timing(metadata, out: Path, representative_time: float):
         if n_samples >= 2:
             err = np.vstack([np.asarray(med)-np.asarray(low), np.asarray(high)-np.asarray(med)])
             ax.errorbar(xpos, med, yerr=err, fmt="o-", ms=3.5, lw=1.2,
-                        capsize=2, color=ORDER_COLORS[order], label=f"order {order} (median/IQR)")
+                        capsize=2, color=ORDER_COLORS[order],
+                        label=f"order {order} (median/IQR, n={n_samples})")
         else:
             ax.plot(xpos, med, "o-", ms=3.5, lw=1.2, color=ORDER_COLORS[order],
-                    label=f"order {order} (single sample)")
-    ax.set_xticks(x, [c["case_id"].replace("_", " ") for c in cases], rotation=32, ha="right")
+                    label=f"order {order} (n={n_samples}, no interval)")
+    label_rotation = 0 if len(cases) <= 3 else 32
+    label_alignment = "center" if label_rotation == 0 else "right"
+    ax.set_xticks(x, [c["case_id"].replace("_", " ") for c in cases],
+                  rotation=label_rotation, ha=label_alignment)
     ax.set_yscale("log"); ax.set_ylabel("SAKE online prediction time (s)")
     ax.set_title("A · SAKE evaluation", loc="left", fontweight="bold")
     ax.grid(True, axis="y", which="both", alpha=.2); ax.legend(frameon=False)
@@ -301,7 +305,7 @@ def figure_timing(metadata, out: Path, representative_time: float):
         ax.scatter(xpos, frame_elapsed, marker="x", s=20,
                    color=refinement_colors[fi])
     ax.set_xticks(np.arange(len(cases)), [c["case_id"].replace("_", " ") for c in cases],
-                  rotation=32, ha="right")
+                  rotation=label_rotation, ha=label_alignment)
     ax.set_yscale("log"); ax.set_ylabel("PT operation time (s)")
     ax.set_title("B · PT frame and map work", loc="left", fontweight="bold")
     ax.grid(True, axis="y", which="both", alpha=.2)
@@ -314,7 +318,8 @@ def figure_timing(metadata, out: Path, representative_time: float):
                                   loc="upper left", ncol=2)
     ax.add_artist(refinement_legend)
     operation_handles = [
-        Line2D([], [], color="0.2", marker="o", lw=0, label="map composition · median/IQR"),
+        Line2D([], [], color="0.2", marker="o", lw=0,
+               label=f"map composition · {'median/IQR' if n_samples >= 2 else f'n={n_samples}, no interval'}"),
         Line2D([], [], color="0.2", marker="x", lw=0, label="frame build · one shot"),
     ]
     ax.legend(handles=operation_handles, frameon=False, fontsize=7, loc="lower right")
@@ -326,31 +331,35 @@ def figure_timing(metadata, out: Path, representative_time: float):
     setup = metadata["reference_setup_timings"]
     exp_total = 0.0
     basis_total = 0.0
+    t2_key = f"t2_{t2:g}"
     for key, rec in setup.items():
+        if not key.startswith(t2_key):
+            continue
         exp_total += rec["sake_expansion_setup_cold_single_shot"]["elapsed_seconds"]
-        # Count signal and state reference construction across sector/t2 separately.
+        # Count only the phase-matched sectors for the selected waiting time.
         basis_total += (rec["basis_selection"]["median_seconds"]
                         + rec["reference_signals"]["median_seconds"]
                         + rec["reference_states"]["median_seconds"])
-    setup_names += ["reference basis\nand signals", "SAKE chart\nsetup × sectors × t₂"]
+    setup_names += ["reference basis\nand signals", "SAKE chart\nsetup (RP+NRP)"]
     setup_values += [basis_total, exp_total]
     bars = ax.bar(np.arange(3), setup_values, color=["#6C5B7B", "#4C78A8", "#2A7F62"], width=.68)
     ax.set_xticks(np.arange(3), setup_names)
     ax.set_yscale("log"); ax.set_ylabel("Measured setup time (s)")
-    ax.set_title("C · Shared setup cost", loc="left", fontweight="bold")
+    ax.set_title(f"C · Setup at $t_2={t2:g}$", loc="left", fontweight="bold")
     ax.grid(True, axis="y", which="both", alpha=.2)
     for bar, value in zip(bars, setup_values, strict=True):
         ax.text(bar.get_x()+bar.get_width()/2, value*1.08, f"{value:.2g}", ha="center", fontsize=8)
 
     protocol = runtime["timing_protocol"]
     fig.suptitle(f"Measured compute effort at $t_2={t2:g}$\n"
-                 f"Warmups={protocol['warmups']}; repeated samples summarized by median and IQR where n ≥ 2",
-                 fontweight="bold", y=.98)
+                 f"warmups={protocol['warmups']}, repeats={protocol['repeats']} (IQR only for n ≥ 2)",
+                 fontsize=12, fontweight="bold", y=.98)
     fig.text(.5, .018,
              "PT times are for pathway-frame construction and geometric map composition, not spectral prediction. "
-             "SAKE evaluations and PT map composition show median/IQR only when at least two repeats exist; frame-build crosses and the JAX setup measurement are cold single-shot values. "
-             "Reference-basis bars sum repeated-stage medians; chart-setup bars sum cold single-shot elapsed times.",
-             ha="center", fontsize=7.8)
+             "SAKE evaluations and PT map composition show median/IQR only when at least two repeats exist; frame-build crosses and JAX setup are cold single-shot values. "
+             "Reference-basis bars sum stage medians for this t₂; chart-setup bars sum RP+NRP cold one-shot times. "
+             "",
+             ha="center", fontsize=7)
     _save(fig, out, "figure3_timing_comparison")
 
 

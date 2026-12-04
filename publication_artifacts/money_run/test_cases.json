@@ -33,7 +33,7 @@
     "waiting_times": [0.2, 1.0, 4.0],
     "omega_min": 0.82,
     "omega_max": 1.36,
-    "n_omega": 15,
+    "n_omega": 101,
     "eta": 0.02,
     "pathway_stage": "after_G3"
   },

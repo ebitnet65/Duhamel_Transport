@@ -1,6 +1,6 @@
 # Matched dimer transport figures
 
-This figure set compares autodiff SAKE predictions and parallel transport of the same Liouville response-pathway frames for a four-level (SU(2)\times SU(2)) exciton dimer. It is intended as a reproducible talk/paper benchmark. Figures are generated from the completed machine-readable run; they do not rerun the model.
+This figure set compares autodiff SAKE predictions and parallel transport of the same Liouville response-pathway frames for a four-level (SU(2)\times SU(2)) exciton dimer. It is intended as a reproducible talk/paper benchmark. The publication grid is 101 points per frequency axis; reduced-grid runs are pipeline checks only. Figures are generated from the completed machine-readable run; they do not rerun the model.
 
 ## Model and cases
 
@@ -23,7 +23,7 @@ Incoherent intersite relaxation is represented by jumps \(|10\rangle\to|01\rangl
 \(k_{12}\exp[-\beta(\omega_2-\omega_1)/2]\) and
 \(k_{12}\exp[+\beta(\omega_2-\omega_1)/2]\), respectively. Population decay rates, site energies, \(\Delta_B\), dipoles, ESA scale, and inverse temperature are fixed to the values in `publication_artifacts/money_run/test_cases.json`.
 
-The shared controls are \((J_{12},k_{12},\gamma_{\phi,1},\gamma_{\phi,2})\), expressed as scaled displacements from the single reference point in that manifest. Nine deterministic cases span reference, signed single-control perturbations, and mixed perturbations. Each is evaluated at \(t_2=0.2,1,4\), on the same RP, NRP, and combined complex spectrum grid.
+The shared controls are \((J_{12},k_{12},\gamma_{\phi,1},\gamma_{\phi,2})\), expressed as scaled displacements from the single reference point in that manifest. Nine deterministic cases span reference, signed single-control perturbations, and mixed perturbations. Each is evaluated at \(t_2=0.2,1,4\), on the same RP, NRP, and combined complex spectrum grid (101 × 101 pixels in the publication run).
 
 ## What the methods mean
 

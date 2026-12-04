@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "study": "matched SU(2)xSU(2) pathway parallel transport versus autodiff SAKE",
+  "parameter_order": ["J_12", "k_12", "gamma_phi_1", "gamma_phi_2"],
+  "reference_parameters": {
+    "omega_1": 1.0,
+    "omega_2": 1.18,
+    "anharmonicity": -0.06,
+    "J_12": 0.035,
+    "k_12": 0.006,
+    "gamma_phi_1": 0.008,
+    "gamma_phi_2": 0.012,
+    "gamma_1": 0.03,
+    "gamma_2": 0.004,
+    "beta_12": 2.5,
+    "mu_1": 1.0,
+    "mu_2": 1.0,
+    "mu_esa_scale": 1.0
+  },
+  "control_scales": [0.04, 0.01, 0.015, 0.015],
+  "fixed_model_conventions": {
+    "basis_order": ["|00>", "|10>", "|01>", "|11>"],
+    "biexciton_energy": "omega_1 + omega_2 + anharmonicity",
+    "site_1_dephasing_operator": "sqrt(gamma_phi_1) * (|10><10| + |11><11|)",
+    "site_2_dephasing_operator": "sqrt(gamma_phi_2) * (|01><01| + |11><11|)",
+    "transfer_rates": "k_12 exp(+- beta_12 (omega_2-omega_1)/2), jumps |10><->|01|",
+    "fixed_population_decay_rates": {"gamma_1": 0.03, "gamma_2": 0.004},
+    "dipoles": {"mu_1": 1.0, "mu_2": 1.0, "mu_esa_scale": 1.0}
+  },
+  "spectroscopy": {
+    "sectors": ["RP", "NRP"],
+    "observable": "complex RP, NRP, and combined RP+NRP 2D spectra",
+    "waiting_times": [0.2, 1.0, 4.0],
+    "omega_min": 0.82,
+    "omega_max": 1.36,
+    "n_omega": 15,
+    "eta": 0.02,
+    "pathway_stage": "after_G3"
+  },
+  "transport": {
+    "sake_orders": [1, 2, 3],
+    "duhamel_n_quad": 2,
+    "parallel_transport_refinement_factors": [1, 2, 4, 8],
+    "parallel_transport_route": "straight line in the same scaled four-control coordinates",
+    "pathway_basis_rtol": 1e-9,
+    "projection_rcond": 1e-11,
+    "timing_protocol": {
+      "warmup_count": 1,
+      "repeat_count": 5,
+      "summary_statistics": ["median", "interquartile_range"],
+      "one_shot_setup_stages": [
+        "cold JAX derivative construction and tracing",
+        "cold SAKE Duhamel expansion construction per waiting-time/sector",
+        "parallel-transport pathway-frame stack construction per endpoint/refinement/sector"
+      ],
+      "repeated_stages_use_warmup_and_repeats": true,
+      "setup_timing_summary": "one observed elapsed time; not assigned an IQR",
+      "separately_timed_stages": [
+        "JAX derivative construction and tracing",
+        "reference pathway basis and signal construction",
+        "SAKE Duhamel expansion construction",
+        "direct target spectrum evaluation",
+        "SAKE online prediction by expansion order",
+        "parallel transport pathway-frame evaluation",
+        "parallel transport local-map composition"
+      ],
+      "save_raw_samples": true
+    }
+  },
+  "test_cases": [
+    {"id": "reference", "scaled_displacement": [0.0, 0.0, 0.0, 0.0]},
+    {"id": "J_plus", "scaled_displacement": [0.3, 0.0, 0.0, 0.0]},
+    {"id": "J_minus", "scaled_displacement": [-0.3, 0.0, 0.0, 0.0]},
+    {"id": "transfer_plus", "scaled_displacement": [0.0, 0.4, 0.0, 0.0]},
+    {"id": "transfer_minus", "scaled_displacement": [0.0, -0.3, 0.0, 0.0]},
+    {"id": "site1_dephasing_plus", "scaled_displacement": [0.0, 0.0, 0.35, 0.0]},
+    {"id": "site2_dephasing_plus", "scaled_displacement": [0.0, 0.0, 0.0, 0.35]},
+    {"id": "mixed_same_sign", "scaled_displacement": [0.2, 0.25, 0.25, -0.2]},
+    {"id": "mixed_opposed", "scaled_displacement": [-0.25, 0.3, -0.25, 0.25]}
+  ],
+  "comparison_guardrail": "SAKE predicts spectra via Duhamel coefficient maps. Parallel transport produces a gauge-aligned pathway frame and subspace transport diagnostics; it is not labeled as a spectrum predictor. Both methods use identical reference, endpoint cases, RP/NRP pathways, grids, waiting times, and fixed microscopic model parameters."
+}

@@ -30,6 +30,7 @@ The shared controls are \((J_{12},k_{12},\gamma_{\phi,1},\gamma_{\phi,2})\), exp
 - **Autodiff SAKE** forms first-, second-, and third-order Duhamel transport coefficient maps from the reference pathway basis. Its spectral predictions are compared with direct target-model complex spectra. Reported error separates total spectrum error from the pathway-basis projection floor.
 - **Parallel transport (PT)** transports the gauge-aligned pathway frame along the same straight route in the scaled four-control space. It reports refinement, subspace rotation, frame conditioning, and Gram/unitarity diagnostics. PT is a pathway-frame geometry calculation; it is **not** treated as a spectrum predictor.
 - **Timing** retains raw repeated samples. The plot shows medians with interquartile ranges only for repeated SAKE predictions and PT map compositions when at least two samples exist. Cold single-shot derivative/chart/frame setup times are marked or summarized without uncertainty bars. The measured stages have different outputs and should not be read as a direct speed contest between equivalent algorithms.
+- **Dense-grid evaluation** reuses the same Liouvillian, waiting-time propagator, and one-frequency resolvents across pixels. This is algebraically identical to pointwise pathway evaluation; a 4 × 4 RP/NRP comparison gave zero maximum absolute difference for both complex signals and weighted pathway states. The run record stores hashes of the shared numerical implementation files alongside the benchmark driver and manifest.
 
 ## Reproduction
 

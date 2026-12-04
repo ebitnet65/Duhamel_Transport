@@ -57,26 +57,17 @@ def pathway_signal_grid(
     eta: float,
 ) -> np.ndarray:
     """Return flattened 2D signals with one column per pathway."""
-
     params = parameter_map.params(lam)
+    grids = _cached_pathway_grids(
+        model, parameter_map, lam, omega1_values, omega3_values, pathways,
+        tau2=tau2, eta=eta,
+    )
     columns = []
-    for item in pathways:
-        values = np.empty((len(omega3_values), len(omega1_values)), dtype=complex)
-        for i3, omega3 in enumerate(omega3_values):
-            for i1, omega1 in enumerate(omega1_values):
-                state = general.pathway_state_point(
-                    model,
-                    parameter_map,
-                    lam,
-                    omega1,
-                    omega3,
-                    item.pathway,
-                    item.sector,
-                    stage="after_G3",
-                    tau2=tau2,
-                    eta=eta,
-                )
-                values[i3, i1] = trace_signal(model, params, state)
+    for states in grids:
+        values = np.empty(states.shape[:2], dtype=complex)
+        for i3 in range(states.shape[0]):
+            for i1 in range(states.shape[1]):
+                values[i3, i1] = trace_signal(model, params, states[i3, i1])
         columns.append(values.reshape(-1))
     return np.column_stack(columns)
 
@@ -93,28 +84,77 @@ def pathway_state_grid_matrix(
     eta: float,
 ) -> np.ndarray:
     """Return stacked final-stage pathway states on a full 2D frequency grid."""
-
+    grids = _cached_pathway_grids(
+        model, parameter_map, lam, omega1_values, omega3_values, pathways,
+        tau2=tau2, eta=eta,
+    )
     weights = np.sqrt(np.outer(np.gradient(omega3_values), np.gradient(omega1_values)))
-    columns = []
+    return np.column_stack([
+        (grid * weights[:, :, None]).reshape(-1)
+        for grid in grids
+    ])
+
+
+def _cached_pathway_grids(
+    model: general.LiouvilleModel,
+    parameter_map: general.ParameterMap,
+    lam: np.ndarray,
+    omega1_values: np.ndarray,
+    omega3_values: np.ndarray,
+    pathways: list[general.CanonicalPathway],
+    *,
+    tau2: float,
+    eta: float,
+) -> list[np.ndarray]:
+    """Compute after-G3 grids while reusing frequency-invariant matrices.
+
+    The Liouvillian and waiting-time propagator are fixed for one grid call.
+    First- and third-period resolvents depend on only one frequency each, not
+    on the frequency pair. Caching them reduces matrix factorizations from
+    O(n1*n3) to O(n1+n3), without changing the pathway operations.
+    """
+    params = parameter_map.params(lam)
+    liouvillian = model.L(params)
+    rho0 = model.rho0(params)
+    mu = model.mu(params)
+    mu_components = model.mu_components(params)
+    sector_sign = {"RP": 1, "NRP": -1, "DQC": -1}
+    resolvents1: dict[str, list[np.ndarray]] = {}
     for item in pathways:
-        states = []
-        for i3, omega3 in enumerate(omega3_values):
-            for i1, omega1 in enumerate(omega1_values):
-                state = general.pathway_state_point(
-                    model,
-                    parameter_map,
-                    lam,
-                    omega1,
-                    omega3,
-                    item.pathway,
-                    item.sector,
-                    stage="after_G3",
-                    tau2=tau2,
-                    eta=eta,
-                )
-                states.append(weights[i3, i1] * state)
-        columns.append(np.asarray(states).reshape(-1))
-    return np.column_stack(columns)
+        sector = item.sector.upper()
+        if sector not in sector_sign:
+            raise ValueError(f"Unsupported spectroscopy sector {item.sector!r}")
+        if sector not in resolvents1:
+            resolvents1[sector] = [
+                model.G(liouvillian, sector_sign[sector] * float(w), eta)
+                for w in omega1_values
+            ]
+    resolvents3 = [model.G(liouvillian, -float(w), eta) for w in omega3_values]
+    waiting_propagator = model.U(liouvillian, tau2)
+
+    grids = []
+    for item in pathways:
+        J1 = general.interaction_super(
+            *item.pathway[0], mu=mu, dipole_components=mu_components
+        )
+        J2 = general.interaction_super(
+            *item.pathway[1], mu=mu, dipole_components=mu_components
+        )
+        J3 = general.interaction_super(
+            *item.pathway[2], mu=mu, dipole_components=mu_components
+        )
+        after_j1 = [G1 @ (J1 @ rho0) for G1 in resolvents1[item.sector.upper()]]
+        after_u2 = [waiting_propagator @ (J2 @ state) for state in after_j1]
+        after_j3 = [J3 @ state for state in after_u2]
+        states = np.empty(
+            (len(omega3_values), len(omega1_values), liouvillian.shape[0]),
+            dtype=complex,
+        )
+        for i3, G3 in enumerate(resolvents3):
+            for i1, state in enumerate(after_j3):
+                states[i3, i1] = G3 @ state
+        grids.append(states)
+    return grids
 
 
 def commutator_signal_grid(

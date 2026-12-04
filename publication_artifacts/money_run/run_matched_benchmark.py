@@ -147,9 +147,19 @@ def run_study(manifest_path: Path, output_dir: Path, *, n_omega: int | None = No
         cases = cases[:max_cases]
 
     invocation = shlex.join([sys.executable, *sys.argv])
+    implementation_hashes = {
+        name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+        for name in (
+            "fit_v_system_transport_signal.py",
+            "Liouville_transport_general.py",
+            "Liouville_pathway_parallel_transport.py",
+            "exciton_dimer_model.py",
+        )
+    }
     signature_payload = {
         "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
         "driver_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "implementation_sha256": implementation_hashes,
         "n_omega": n_omega, "max_cases": max_cases,
         "case_ids": case_ids, "warmups": warmups, "repeats": repeats,
     }
@@ -187,6 +197,7 @@ def run_study(manifest_path: Path, output_dir: Path, *, n_omega: int | None = No
         run_record = {"run_signature": run_signature,
                       "configuration_hash": signature_payload["manifest_sha256"],
                       "driver_hash": signature_payload["driver_sha256"],
+                      "implementation_hashes": implementation_hashes,
                       "first_start_time_utc": _now(), "invocations": []}
     run_record["invocations"].append({"command": invocation, "start_time_utc": _now(),
                                       "resumed": resumed})
@@ -197,6 +208,7 @@ def run_study(manifest_path: Path, output_dir: Path, *, n_omega: int | None = No
         "status": "running", "run_signature": run_signature,
         "configuration_hash": signature_payload["manifest_sha256"],
         "driver_hash": signature_payload["driver_sha256"],
+        "implementation_hashes": implementation_hashes,
         "invocation": invocation,
         "started_at_utc": _now(), "completed_cases": sorted(completed_ids),
         "completed_case_times": [], "current_case": None,
@@ -210,6 +222,7 @@ def run_study(manifest_path: Path, output_dir: Path, *, n_omega: int | None = No
         "start_time_utc": run_record["first_start_time_utc"],
         "manifest_path": str(manifest_path), "configuration_hash": signature_payload["manifest_sha256"],
         "driver_hash": signature_payload["driver_sha256"],
+        "implementation_hashes": implementation_hashes,
         "run_signature": run_signature, "command": invocation,
         "config": manifest, "runtime": {}, "reference_setup_timings": {},
         "test_cases": [], "status": "running",

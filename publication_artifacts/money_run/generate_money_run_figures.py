@@ -458,8 +458,19 @@ def main(argv=None, *, selected_figure=None):
         "parallel_transport_guardrail": "PT panels show pathway-frame geometry only, not spectral prediction.",
         "figures": selected,
     }
-    (args.output_dir/"figure_provenance.json").write_text(json.dumps(provenance,indent=2)+"\n",
-                                                              encoding="utf-8")
+    provenance_path = args.output_dir/"figure_provenance.json"
+    if provenance_path.exists():
+        try:
+            previous = json.loads(provenance_path.read_text(encoding="utf-8"))
+            same_source = (previous.get("source_sha256") == hashes
+                           and previous.get("representative_case") == args.representative_case
+                           and previous.get("representative_waiting_time_actual")
+                           == provenance["representative_waiting_time_actual"])
+            if same_source:
+                provenance["figures"] = list(dict.fromkeys(previous.get("figures", []) + selected))
+        except (OSError, ValueError, TypeError):
+            pass
+    provenance_path.write_text(json.dumps(provenance,indent=2)+"\n", encoding="utf-8")
     print(json.dumps({"output_dir": str(args.output_dir), "figures": provenance["figures"],
                       "case_count": len(metadata["test_cases"]),
                       "waiting_times": provenance["waiting_times"]}, indent=2))

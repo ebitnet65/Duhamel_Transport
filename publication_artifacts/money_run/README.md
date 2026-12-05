@@ -54,6 +54,21 @@ MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/run_match
 After a complete run, build all figures in one command:
 
 ```bash
+MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/package_publication_results.py \
+  --results-dir publication_artifacts/money_run/results/full_run \
+  --output-dir publication_artifacts/money_run/results/publication_bundle
+MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/generate_money_run_figures.py \
+  --figure all \
+  --results-dir publication_artifacts/money_run/results/publication_bundle \
+  --output-dir publication_artifacts/money_run/figures/full_run \
+  --representative-case mixed_same_sign --waiting-time 1.0
+```
+
+The publication bundle retains the complete JSON benchmark (including all 27 case/wait records, raw timing samples, SAKE convergence, and PT diagnostics) and all numeric arrays used to audit or replot the spectra and transport maps. It omits only the large intermediate aligned PT frame stacks; these are not figure inputs and can be recomputed from the manifest and production driver. The full unfiltered NPZ remains beside the run output for local archival use.
+
+The all-figure command above is the standard production command. For direct generation from the unfiltered run archive, use:
+
+```bash
 MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/generate_money_run_figures.py \
   --figure all \
   --results-dir publication_artifacts/money_run/results/full_run \
@@ -65,17 +80,17 @@ Each final figure also has a dedicated production driver. These drivers call the
 
 ```bash
 MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/generate_figure_1_sake_convergence.py \
-  --results-dir publication_artifacts/money_run/results/full_run --output-dir publication_artifacts/money_run/figures/full_run
+  --results-dir publication_artifacts/money_run/results/publication_bundle --output-dir publication_artifacts/money_run/figures/full_run
 MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/generate_figure_1b_sake_internal_convergence.py \
-  --results-dir publication_artifacts/money_run/results/full_run --output-dir publication_artifacts/money_run/figures/full_run
+  --results-dir publication_artifacts/money_run/results/publication_bundle --output-dir publication_artifacts/money_run/figures/full_run
 MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/generate_figure_2_parallel_transport.py \
-  --results-dir publication_artifacts/money_run/results/full_run --output-dir publication_artifacts/money_run/figures/full_run \
+  --results-dir publication_artifacts/money_run/results/publication_bundle --output-dir publication_artifacts/money_run/figures/full_run \
   --waiting-time 1.0
 MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/generate_figure_3_timing.py \
-  --results-dir publication_artifacts/money_run/results/full_run --output-dir publication_artifacts/money_run/figures/full_run \
+  --results-dir publication_artifacts/money_run/results/publication_bundle --output-dir publication_artifacts/money_run/figures/full_run \
   --waiting-time 1.0
 MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/generate_figure_4_complex_spectrum.py \
-  --results-dir publication_artifacts/money_run/results/full_run --output-dir publication_artifacts/money_run/figures/full_run \
+  --results-dir publication_artifacts/money_run/results/publication_bundle --output-dir publication_artifacts/money_run/figures/full_run \
   --representative-case mixed_same_sign --waiting-time 1.0
 ```
 
@@ -88,6 +103,25 @@ The figure driver writes five figures as PDF, SVG, and 360-dpi PNG, plus `figure
 - `figure4_representative_complex_spectrum`: direct and order-3 SAKE real/imaginary spectra and residuals for one named case and waiting time.
 
 The benchmark writes `money_run_results.json`, `money_run_results.csv`, and `money_run_arrays.npz` under the selected results directory. `progress.json` and a compressed checkpoint are updated after each case and waiting-time slice so an interrupted run can be resumed by the benchmark driver. Use only `status: complete` results for final figures.
+
+## Results from the 101 × 101 run
+
+The completed run covers all nine cases at all three waiting times. At the reference point, direct spectra and order-1/2/3 SAKE spectra agree to floating-point precision (relative complex error below (7\times10^{-15})). Away from the reference, the dominant error is often the fixed three-channel pathway-basis projection floor, rather than the Taylor/Duhamel truncation. The table gives the range across (t_2=0.2,1,4); both quantities are relative complex (L^2) errors.
+
+| Case | Projection floor | Order-3 error vs projected target |
+|---|---:|---:|
+| (J_{12}) increased | 13.78–14.04% | 0.0540–0.0546% |
+| (J_{12}) decreased | 13.84–14.00% | 0.0539–0.0544% |
+| Transfer increased | 5.22–5.28% | 0.0010–0.0013% |
+| Transfer decreased | 4.17–4.21% | 0.0003–0.0004% |
+| Site 1 dephasing increased | 2.39–2.55% | 0.0001% |
+| Site 2 dephasing increased | 5.57–5.71% | 0.0011–0.0013% |
+| Mixed, same sign | 10.18–10.31% | 0.0129–0.0133% |
+| Mixed, opposed | 15.61–16.30% | 0.0712–0.0745% |
+
+The (J_{12}) and mixed-opposed cases are least representable in the reference pathway span. Increasing SAKE order reduces the truncation error substantially, but does not remove that span limit. This is why the total spectral error and projection floor are plotted separately. PT local unitarity error stayed below (2.8\times10^{-15}), and cumulative Gram error below (2.0\times10^{-14}) across all endpoints and refinements.
+
+For this machine, median direct target evaluation was 2.39 s per case/waiting-time slice, while order-3 SAKE evaluation after chart setup was 0.117 ms. The six 101-grid SAKE chart builds took 157–163 s each. These timings have different amortization and outputs: the online SAKE number excludes chart setup, and PT timings measure frame construction/map composition rather than spectrum prediction. The run used Python 3.13.5, NumPy 2.1.3, JAX 0.11.0 on macOS arm64.
 
 ## Interpretation limits
 

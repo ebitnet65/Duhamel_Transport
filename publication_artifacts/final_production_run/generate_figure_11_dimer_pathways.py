@@ -45,10 +45,15 @@ def generate(out: Path) -> None:
         "energy_units": "E/(hbar omega_0)",
         "time_units": "tau_j = omega_0 t_j; all numerical input values unchanged",
         "states": {"g": "|00>", "e": "one-exciton eigenstates |e_->, |e_+>", "f": "|11>"},
-        "pathways": ["RP GSB", "RP SE", "RP ESA", "NRP SE", "NRP ESA", "NRP GSB"],
-        "diagram_convention": "time increases upward; each pathway has an outgoing phase-matched signal arrow after pulse 3",
+        "pathways": ["RP* GSB", "RP* SE", "RP* ESA", "NRP* SE", "NRP* ESA", "NRP* GSB"],
+        "diagram_convention": "complex-conjugate contributions: ket and bra swapped, RWA field signs reversed, time increases upward, outgoing phase-matched signal points left after pulse 3",
+        "energy_labels": {
+            "one_exciton": "omega_pm = (omega_1+omega_2)/2 +/- sqrt(((omega_2-omega_1)/2)^2 + J_12^2)",
+            "biexciton": "omega_1 + omega_2 + U",
+            "equal_site_limit": "omega_0 +/- J_12 and 2 omega_0 + U",
+        },
         "model_parameters": {"omega_1_over_omega_0": 1.0, "omega_2_over_omega_0": 1.18,
-                             "J_12_over_hbar_omega_0": 0.035, "biexciton_anharmonicity_over_hbar_omega_0": -0.06},
+                             "J_12_over_omega_0": 0.035, "U_over_omega_0": -0.06},
     }, indent=2) + "\n")
     wrapper.unlink(missing_ok=True)
     for suffix in (".aux", ".log", ".out"):

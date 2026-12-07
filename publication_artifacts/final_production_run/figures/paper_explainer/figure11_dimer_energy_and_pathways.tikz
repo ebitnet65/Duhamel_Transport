@@ -13,7 +13,7 @@
 \definecolor{pulseplus}{HTML}{D97706}
 % Include external state/field labels in the crop so standalone and manuscript
 % renderings preserve the full diagram.
-\path[use as bounding box] (-.80,-9.35) rectangle (14.50,5.50);
+\path[use as bounding box] (-.80,-9.35) rectangle (14.50,6.00);
 
 % Four-level energy scheme. Energies are already scaled by E0=ħω0, with
 % the uncoupled site-1 transition frequency ω0=1 in the benchmark.
@@ -25,9 +25,9 @@
 \draw[excitonstate,level] (1.05,2.05)--(7.75,2.05);
 \draw[biexcitonstate,level] (1.05,3.35)--(7.75,3.35);
 \node[groundstate,anchor=east,font=\scriptsize] at (1.0,.25) {$|00\rangle,\;0$};
-\node[excitonstate,anchor=east,font=\scriptsize] at (1.0,1.55) {$|e_-\rangle,\;0.993$};
-\node[excitonstate,anchor=east,font=\scriptsize] at (1.0,2.05) {$|e_+\rangle,\;1.187$};
-\node[biexcitonstate,anchor=east,font=\scriptsize] at (1.0,3.35) {$|11\rangle,\;2.12$};
+\node[excitonstate,anchor=east,font=\scriptsize] at (1.0,1.55) {$|e_-\rangle$};
+\node[excitonstate,anchor=east,font=\scriptsize] at (1.0,2.05) {$|e_+\rangle$};
+\node[biexcitonstate,anchor=east,font=\scriptsize] at (1.0,3.35) {$|11\rangle$};
 \draw[->,pulseplus,line width=.85pt] (2.70,.30)--(2.70,1.50)
   node[midway,right,font=\scriptsize] {$\mu_{g-}$};
 \draw[->,pulseplus,line width=.85pt] (4.05,.30)--(4.05,2.00)
@@ -36,8 +36,12 @@
   node[midway,right,font=\scriptsize] {$\mu_{-f}$};
 \draw[->,biexcitonstate,line width=.85pt] (6.90,2.10)--(6.90,3.30)
   node[midway,right,font=\scriptsize] {$\mu_{+f}$};
-\node[anchor=west,font=\scriptsize] at (7.90,4.80) {$\omega_0=1$; $\omega_2/\omega_0=1.18$};
-\node[anchor=west,font=\scriptsize] at (7.90,4.45) {$J_{12}/E_0=0.035$; $\Delta_B/E_0=-0.06$};
+\node[anchor=east,font=\tiny] at (14.35,4.90) {$\omega_1=\omega_0=1$; $\omega_2/\omega_0=1.18$; $J_{12}/\omega_0=0.035$};
+\node[anchor=east,font=\tiny] at (14.35,4.45) {$\omega_\pm=\bar\omega\pm\sqrt{(\Delta\omega/2)^2+J_{12}^2}$};
+\node[anchor=east,font=\tiny] at (14.35,4.00) {$\omega_f=\omega_1+\omega_2+U$; $U/\omega_0=-0.06$};
+\node[anchor=west,font=\scriptsize,text=excitonstate] at (7.90,1.55) {$\omega_-/\omega_0=0.993$};
+\node[anchor=west,font=\scriptsize,text=excitonstate] at (7.90,2.05) {$\omega_+/\omega_0=1.187$};
+\node[anchor=west,font=\scriptsize,text=biexcitonstate] at (7.90,3.35) {$\omega_f/\omega_0=2.12$};
 
 % One pathway cell. State lists are ordered from bottom to top: before pulse 1,
 % after pulses 1, 2, and 3. Pulse triples use y/side/sign entries.
@@ -56,42 +60,43 @@
     \foreach \yy/\side/\sgn/\pulse in {#6} {
       \if\side L
         \if\sgn-
-          \draw[->,pulseminus,line width=.65pt] (.12,\yy)--(.94,\yy);\node[anchor=east,font=\tiny,text=pulseminus] at (-.04,\yy) {$E_{\pulse}^{-}$};
+          \draw[->,pulseminus,line width=.65pt] (.12,\yy)--(.94,\yy);\node[anchor=east,font=\tiny,text=pulseminus] at (-.04,\yy) {$\pulse^{-}$};
         \else
-          \draw[->,pulseplus,line width=.65pt] (.12,\yy)--(.94,\yy);\node[anchor=east,font=\tiny,text=pulseplus] at (-.04,\yy) {$E_{\pulse}^{+}$};
+          \draw[->,pulseplus,line width=.65pt] (.12,\yy)--(.94,\yy);\node[anchor=east,font=\tiny,text=pulseplus] at (-.04,\yy) {$\pulse^{+}$};
         \fi
       \else
         \if\sgn-
-          \draw[->,pulseminus,line width=.65pt] (3.58,\yy)--(2.78,\yy);\node[anchor=west,font=\tiny,text=pulseminus] at (3.72,\yy) {$E_{\pulse}^{-}$};
+          \draw[->,pulseminus,line width=.65pt] (3.58,\yy)--(2.78,\yy);\node[anchor=west,font=\tiny,text=pulseminus] at (3.72,\yy) {$\pulse^{-}$};
         \else
-          \draw[->,pulseplus,line width=.65pt] (3.58,\yy)--(2.78,\yy);\node[anchor=west,font=\tiny,text=pulseplus] at (3.72,\yy) {$E_{\pulse}^{+}$};
+          \draw[->,pulseplus,line width=.65pt] (3.58,\yy)--(2.78,\yy);\node[anchor=west,font=\tiny,text=pulseplus] at (3.72,\yy) {$\pulse^{+}$};
         \fi
       \fi
     }
-    \draw[->,biexcitonstate,line width=.75pt] (2.99,2.10)--(3.72,2.10)
+    \draw[->,biexcitonstate,line width=.75pt] (.72,2.10)--(.02,2.10)
       node[midway,above,font=\tiny] {$k_s$};
     \node[font=\tiny,anchor=west] at (.10,-.10) {time $\uparrow$};
   \end{scope}}
 
-\node[anchor=west,font=\bfseries\small] at (0,-.35) {(b)--(g) Double-sided pathways; time increases upward};
-% The two branch lists encode the actual density-matrix manifold states.
-\pathcell{0}{-3.35}{RP: GSB (L--L+R+)}
-  {.18/g,.68/e,1.22/g,1.76/g}{.18/g,.68/g,1.22/g,1.76/e}
-  {.48/L/-/1,1.02/L/+/2,1.56/R/+/3}
-\pathcell{4.45}{-3.35}{RP: SE (L--R+L+)}
-  {.18/g,.68/e,1.22/e,1.76/g}{.18/g,.68/g,1.22/e,1.76/e}
-  {.48/L/-/1,1.02/R/+/2,1.56/L/+/3}
-\pathcell{8.90}{-3.35}{RP: ESA (L--R+R+)}
-  {.18/g,.68/e,1.22/e,1.76/e}{.18/g,.68/g,1.22/e,1.76/f}
-  {.48/L/-/1,1.02/R/+/2,1.56/R/+/3}
-\pathcell{0}{-6.45}{NRP: SE (R+L-L+)}
-  {.18/g,.68/g,1.22/e,1.76/g}{.18/g,.68/e,1.22/e,1.76/e}
-  {.48/R/+/1,1.02/L/-/2,1.56/L/+/3}
-\pathcell{4.45}{-6.45}{NRP: ESA (R+L-R+)}
-  {.18/g,.68/g,1.22/e,1.76/e}{.18/g,.68/e,1.22/e,1.76/f}
-  {.48/R/+/1,1.02/L/-/2,1.56/R/+/3}
-\pathcell{8.90}{-6.45}{NRP: GSB (R+R-R+)}
-  {.18/g,.68/g,1.22/g,1.76/g}{.18/g,.68/e,1.22/g,1.76/e}
-  {.48/R/+/1,1.02/R/-/2,1.56/R/+/3}
-\node[anchor=west,font=\scriptsize] at (0,-9.20) {$g$: ground; $e$: one-exciton; $f$: biexciton. $k_s$ is the emitted signal; $\tau_j=\omega_0t_j$ are scaled intervals.};
+\node[anchor=west,font=\bfseries\small] at (0,-.35) {(b)--(g) Complex-conjugate RP/NRP pathways; time increases upward};
+% Conjugation swaps ket/bra, flips all RWA field signs, and reverses the
+% phase-matched signal direction. State lists are therefore conjugated too.
+\pathcell{0}{-3.35}{RP$^*$: GSB (R+R-L-)}
+  {.18/g,.68/g,1.22/g,1.76/e}{.18/g,.68/e,1.22/g,1.76/g}
+  {.48/R/+/1,1.02/R/-/2,1.56/L/-/3}
+\pathcell{4.45}{-3.35}{RP$^*$: SE (R+L-R-)}
+  {.18/g,.68/g,1.22/e,1.76/e}{.18/g,.68/e,1.22/e,1.76/g}
+  {.48/R/+/1,1.02/L/-/2,1.56/R/-/3}
+\pathcell{8.90}{-3.35}{RP$^*$: ESA (R+L-L-)}
+  {.18/g,.68/g,1.22/e,1.76/f}{.18/g,.68/e,1.22/e,1.76/e}
+  {.48/R/+/1,1.02/L/-/2,1.56/L/-/3}
+\pathcell{0}{-6.45}{NRP$^*$: SE (L-R+R-)}
+  {.18/g,.68/e,1.22/e,1.76/e}{.18/g,.68/g,1.22/e,1.76/g}
+  {.48/L/-/1,1.02/R/+/2,1.56/R/-/3}
+\pathcell{4.45}{-6.45}{NRP$^*$: ESA (L-R+L-)}
+  {.18/g,.68/e,1.22/e,1.76/f}{.18/g,.68/g,1.22/e,1.76/e}
+  {.48/L/-/1,1.02/R/+/2,1.56/L/-/3}
+\pathcell{8.90}{-6.45}{NRP$^*$: GSB (L-L+L-)}
+  {.18/g,.68/e,1.22/g,1.76/e}{.18/g,.68/g,1.22/g,1.76/g}
+  {.48/L/-/1,1.02/L/+/2,1.56/L/-/3}
+\node[anchor=west,font=\scriptsize] at (0,-9.20) {Pulse numbers and signs mark the RWA fields; $g/e/f$: ground/one-exciton/biexciton; $k_s$: emitted signal; $\tau_j=\omega_0t_j$.};
 \end{tikzpicture}

@@ -21,9 +21,15 @@ L_{\phi,2}=\sqrt{\gamma_{\phi,2}}(P_{01}+P_{11}).
 
 Incoherent intersite relaxation is represented by jumps \(|10\rangle\to|01\rangle\) and \(|01\rangle\to|10\rangle\), with rates
 \(k_{12}\exp[-\beta(\omega_2-\omega_1)/2]\) and
-\(k_{12}\exp[+\beta(\omega_2-\omega_1)/2]\), respectively. Population decay rates, site energies, \(\Delta_B\), dipoles, ESA scale, and inverse temperature are fixed to the values in `publication_artifacts/final_production_run/test_cases.json`.
+\(k_{12}\exp[+\beta(\omega_2-\omega_1)/2]\), respectively. Their ratio
+obeys pairwise detailed balance for the uncoupled site energies,
+\(k_{1\to2}/k_{2\to1}=\exp[-\beta(\omega_2-\omega_1)]\). Because the
+Hamiltonian includes coherent coupling \(J_{12}\), these local jumps do not in
+general enforce exact Gibbs detailed balance in the coupled exciton eigenbasis.
+Population decay rates, site energies, \(\Delta_B\), dipoles, ESA scale, and
+inverse temperature are fixed to the values in `publication_artifacts/final_production_run/test_cases.json`.
 
-The shared controls are \((J_{12},k_{12},\gamma_{\phi,1},\gamma_{\phi,2})\), expressed as scaled displacements from the single reference point in that manifest. Nine deterministic cases span reference, signed single-control perturbations, and mixed perturbations. Each is evaluated at \(t_2=0.2,1,4\), on the same RP, NRP, and combined complex spectrum grid (101 × 101 pixels in the publication run).
+The shared controls are \((J_{12},k_{12},\gamma_{\phi,1},\gamma_{\phi,2})\), expressed as scaled displacements from the single reference point in that manifest. Nine deterministic cases span reference, signed single-control perturbations, and mixed perturbations. Each is evaluated at \(\tau_2=\omega_0t_2=0.2,1,4\), on the same RP, NRP, and combined complex spectrum grid (101 × 101 pixels in the publication run).
 
 ## What the methods mean
 
@@ -165,8 +171,11 @@ and it does not interpolate spectra between them.
 
 The two paper-explainer figures are regenerated with the commands below.
 Figure 11 is authored directly in the included, hand-editable TikZ source; its
-energy levels share horizontal rows and its double-sided pathways run upward in
-time to the outgoing phase-matched signal. It labels energies in
+energy levels share horizontal rows and its complex-conjugate double-sided
+pathways run upward in time to the conventional left-going emitted signal.
+The one-exciton energies use the exact eigenvalues of the asymmetric
+Hamiltonian; in the equal-site limit these reduce to `omega0 +/- J12`. The
+biexciton is labeled `omega1 + omega2 + U`. It labels energies in
 `E/(hbar*omega0)` and intervals as `tau_j=omega0*t_j`:
 
 ```bash

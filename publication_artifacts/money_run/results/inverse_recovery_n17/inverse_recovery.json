@@ -1,0 +1,380 @@
+{
+  "status": "complete",
+  "study": "four-parameter synthetic complex-spectrum inverse recovery",
+  "manifest": "/Users/bittner_1/Documents/ChatGPT/SAKE-DT Development/Duhamel_Transport/publication_artifacts/money_run/test_cases.json",
+  "truth_case": "mixed_opposed",
+  "parameter_order": [
+    "J_12",
+    "k_12",
+    "gamma_phi_1",
+    "gamma_phi_2"
+  ],
+  "control_scales": [
+    0.04,
+    0.01,
+    0.015,
+    0.015
+  ],
+  "sectors": [
+    "RP",
+    "NRP"
+  ],
+  "pathway_labels_by_time_sector": {
+    "0": {
+      "RP": [
+        "RP-L-L+R+",
+        "RP-L-R+L+",
+        "RP-L-R+R+"
+      ],
+      "NRP": [
+        "NRP-R+L-L+",
+        "NRP-R+L-R+",
+        "NRP-R+R-R+"
+      ]
+    },
+    "1": {
+      "RP": [
+        "RP-L-L+R+",
+        "RP-L-R+L+",
+        "RP-L-R+R+"
+      ],
+      "NRP": [
+        "NRP-R+L-L+",
+        "NRP-R+L-R+",
+        "NRP-R+R-R+"
+      ]
+    },
+    "2": {
+      "RP": [
+        "RP-L-L+R+",
+        "RP-L-R+L+",
+        "RP-L-R+R+"
+      ],
+      "NRP": [
+        "NRP-R+L-L+",
+        "NRP-R+L-R+",
+        "NRP-R+R-R+"
+      ]
+    }
+  },
+  "initial_lambda": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "truth_lambda": [
+    -0.25,
+    0.3,
+    -0.25,
+    0.25
+  ],
+  "recovered_lambda": [
+    -0.2501762547735452,
+    0.2997310151976291,
+    -0.24996699794951494,
+    0.24962329507165168
+  ],
+  "initial_parameters": {
+    "J_12": 0.035,
+    "k_12": 0.006,
+    "gamma_phi_1": 0.008,
+    "gamma_phi_2": 0.012
+  },
+  "truth_parameters": {
+    "J_12": 0.025,
+    "k_12": 0.009000000000000001,
+    "gamma_phi_1": 0.00425,
+    "gamma_phi_2": 0.01575
+  },
+  "recovered_parameters": {
+    "J_12": 0.024992949809058196,
+    "k_12": 0.00899731015197629,
+    "gamma_phi_1": 0.004250495030757277,
+    "gamma_phi_2": 0.015744349426074774
+  },
+  "waiting_times": [
+    0.2,
+    1.0,
+    4.0
+  ],
+  "n_omega": 17,
+  "frequency_range": [
+    0.82,
+    1.36
+  ],
+  "noise_fraction_of_target_rms": 0.002,
+  "noise_std_per_real_or_imag_component": 1.6312277642664597,
+  "random_seed": 20261207,
+  "accepted_updates": 9,
+  "attempt_count": 9,
+  "direct_evaluations_per_path_point": 3,
+  "relative_spectral_error_initial": 0.2985864201436791,
+  "relative_spectral_error_recovered_direct": 0.002746191527920368,
+  "relative_spectral_error_recovered_sake_common_start": 0.17304269131941474,
+  "relative_spectral_error_recovered_pt_common_start": 0.17559934004257485,
+  "relative_spectral_error_recovered_pt_local_step": 0.002749908418150501,
+  "relative_spectral_error_recovered_exact_projection": 0.1695655044968224,
+  "derivative_setup_seconds": 2.350759500171989,
+  "recovery_and_diagnostics_seconds": 248.90918483422138,
+  "pt_diagnostics": {
+    "t0_RP": {
+      "max_principal_angle_rad": 0.08482494718976286,
+      "max_frame_condition": 95.03917047283655,
+      "max_raw_state_projection_error": 0.14476173150495308
+    },
+    "t0_NRP": {
+      "max_principal_angle_rad": 0.07198488995462947,
+      "max_frame_condition": 3.139532434776563,
+      "max_raw_state_projection_error": 0.1552885010467307
+    },
+    "t1_RP": {
+      "max_principal_angle_rad": 0.0866308650815296,
+      "max_frame_condition": 19.055316385601163,
+      "max_raw_state_projection_error": 0.14579257170268023
+    },
+    "t1_NRP": {
+      "max_principal_angle_rad": 0.07083977646225947,
+      "max_frame_condition": 3.025092088470807,
+      "max_raw_state_projection_error": 0.1542960388827705
+    },
+    "t2_RP": {
+      "max_principal_angle_rad": 0.09356152749449394,
+      "max_frame_condition": 4.881316897336565,
+      "max_raw_state_projection_error": 0.14958205103232042
+    },
+    "t2_NRP": {
+      "max_principal_angle_rad": 0.0714539002034826,
+      "max_frame_condition": 2.609515737795775,
+      "max_raw_state_projection_error": 0.1493608053275883
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 0,
+      "accepted": true,
+      "optimizer_success": true,
+      "optimizer_message": "Optimization terminated successfully",
+      "center_lambda": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "proposal_lambda": [
+        -0.08743461191697875,
+        0.056752428091248246,
+        0.01228876350872519,
+        0.05816645799858918
+      ],
+      "radius": 0.12,
+      "step_norm": 0.12,
+      "current_direct_relative_loss": 0.08915385029421764,
+      "sake_predicted_relative_loss": 0.06317671130459111,
+      "direct_proposal_relative_loss": 0.04218679324719625,
+      "trust_ratio": 1.8080150037221914,
+      "optimizer_evaluations": 41
+    },
+    {
+      "attempt": 1,
+      "accepted": true,
+      "optimizer_success": true,
+      "optimizer_message": "Optimization terminated successfully",
+      "center_lambda": [
+        -0.08743461191697875,
+        0.056752428091248246,
+        0.01228876350872519,
+        0.05816645799858918
+      ],
+      "proposal_lambda": [
+        -0.2115652880098214,
+        0.14738578032271793,
+        0.0342225180759221,
+        0.14924928363880577
+      ],
+      "radius": 0.18,
+      "step_norm": 0.18,
+      "current_direct_relative_loss": 0.04218679324719625,
+      "sake_predicted_relative_loss": 0.021981380846650075,
+      "direct_proposal_relative_loss": 0.0066097947838231665,
+      "trust_ratio": 1.7607657670185195,
+      "optimizer_evaluations": 41
+    },
+    {
+      "attempt": 2,
+      "accepted": true,
+      "optimizer_success": true,
+      "optimizer_message": "Optimization terminated successfully",
+      "center_lambda": [
+        -0.2115652880098214,
+        0.14738578032271793,
+        0.0342225180759221,
+        0.14924928363880577
+      ],
+      "proposal_lambda": [
+        -0.27800540787706035,
+        0.4044531975570254,
+        -0.014261292990983089,
+        0.1564168168921672
+      ],
+      "radius": 0.27,
+      "step_norm": 0.27,
+      "current_direct_relative_loss": 0.0066097947838231665,
+      "sake_predicted_relative_loss": 0.002966785094962294,
+      "direct_proposal_relative_loss": 0.0012270966224075404,
+      "trust_ratio": 1.4775415442550264,
+      "optimizer_evaluations": 136
+    },
+    {
+      "attempt": 3,
+      "accepted": true,
+      "optimizer_success": true,
+      "optimizer_message": "Optimization terminated successfully",
+      "center_lambda": [
+        -0.27800540787706035,
+        0.4044531975570254,
+        -0.014261292990983089,
+        0.1564168168921672
+      ],
+      "proposal_lambda": [
+        -0.26066506901260034,
+        0.27219017784182664,
+        -0.2713533792424179,
+        0.23457988650158962
+      ],
+      "radius": 0.3,
+      "step_norm": 0.3,
+      "current_direct_relative_loss": 0.0012270966224075404,
+      "sake_predicted_relative_loss": 0.0005062863001263485,
+      "direct_proposal_relative_loss": 0.00010736002092908242,
+      "trust_ratio": 1.5534414073521963,
+      "optimizer_evaluations": 81
+    },
+    {
+      "attempt": 4,
+      "accepted": true,
+      "optimizer_success": true,
+      "optimizer_message": "Optimization terminated successfully",
+      "center_lambda": [
+        -0.26066506901260034,
+        0.27219017784182664,
+        -0.2713533792424179,
+        0.23457988650158962
+      ],
+      "proposal_lambda": [
+        -0.2520254962776208,
+        0.30077390496830925,
+        -0.22639057267007692,
+        0.2311081663726816
+      ],
+      "radius": 0.3,
+      "step_norm": 0.05408676815080966,
+      "current_direct_relative_loss": 0.00010736002092908242,
+      "sake_predicted_relative_loss": 6.486886721427407e-05,
+      "direct_proposal_relative_loss": 2.4116635572211276e-05,
+      "trust_ratio": 1.959075668210607,
+      "optimizer_evaluations": 80
+    },
+    {
+      "attempt": 5,
+      "accepted": true,
+      "optimizer_success": true,
+      "optimizer_message": "Optimization terminated successfully",
+      "center_lambda": [
+        -0.2520254962776208,
+        0.30077390496830925,
+        -0.22639057267007692,
+        0.2311081663726816
+      ],
+      "proposal_lambda": [
+        -0.252381960640988,
+        0.3023550087145292,
+        -0.24043113416611078,
+        0.24246813409193402
+      ],
+      "radius": 0.3,
+      "step_norm": 0.018133206820775703,
+      "current_direct_relative_loss": 2.4116635572211276e-05,
+      "sake_predicted_relative_loss": 2.1146903148318123e-05,
+      "direct_proposal_relative_loss": 9.271828357298377e-06,
+      "trust_ratio": 4.998701935393685,
+      "optimizer_evaluations": 55
+    },
+    {
+      "attempt": 6,
+      "accepted": true,
+      "optimizer_success": true,
+      "optimizer_message": "Optimization terminated successfully",
+      "center_lambda": [
+        -0.252381960640988,
+        0.3023550087145292,
+        -0.24043113416611078,
+        0.24246813409193402
+      ],
+      "proposal_lambda": [
+        -0.2508149791219508,
+        0.29826971288033804,
+        -0.2505302024880615,
+        0.24827018166741274
+      ],
+      "radius": 0.3,
+      "step_norm": 0.012441865220834505,
+      "current_direct_relative_loss": 9.271828357298377e-06,
+      "sake_predicted_relative_loss": 8.874271284514741e-06,
+      "direct_proposal_relative_loss": 7.94881580469566e-06,
+      "trust_ratio": 3.3278556543878506,
+      "optimizer_evaluations": 31
+    },
+    {
+      "attempt": 7,
+      "accepted": true,
+      "optimizer_success": true,
+      "optimizer_message": "Optimization terminated successfully",
+      "center_lambda": [
+        -0.2508149791219508,
+        0.29826971288033804,
+        -0.2505302024880615,
+        0.24827018166741274
+      ],
+      "proposal_lambda": [
+        -0.2502254500365645,
+        0.2994533960519672,
+        -0.24997405987375232,
+        0.24927833383344034
+      ],
+      "radius": 0.3,
+      "step_norm": 0.0017533726901692015,
+      "current_direct_relative_loss": 7.94881580469566e-06,
+      "sake_predicted_relative_loss": 7.803893734750266e-06,
+      "direct_proposal_relative_loss": 7.572867573771799e-06,
+      "trust_ratio": 2.594140637560515,
+      "optimizer_evaluations": 30
+    },
+    {
+      "attempt": 8,
+      "accepted": true,
+      "optimizer_success": true,
+      "optimizer_message": "Optimization terminated successfully",
+      "center_lambda": [
+        -0.2502254500365645,
+        0.2994533960519672,
+        -0.24997405987375232,
+        0.24927833383344034
+      ],
+      "proposal_lambda": [
+        -0.2501762547735452,
+        0.2997310151976291,
+        -0.24996699794951494,
+        0.24962329507165168
+      ],
+      "radius": 0.3,
+      "step_norm": 0.0004455790508808001,
+      "current_direct_relative_loss": 7.572867573771799e-06,
+      "sake_predicted_relative_loss": 7.561996367371046e-06,
+      "direct_proposal_relative_loss": 7.5415679080216e-06,
+      "trust_ratio": 2.8791345317856907,
+      "optimizer_evaluations": 20
+    }
+  ],
+  "interpretation": "SAKE proposes trust-region updates using a recentered third-order chart; direct spectra determine acceptance. PT is evaluated along the same accepted path using a common-start polar-frame connection converted to raw pathway coordinates. Exact common-start projection is also retained as a closure/reference diagnostic."
+}

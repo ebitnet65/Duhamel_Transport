@@ -129,6 +129,11 @@ progress and physical parameters. The GIF is always written; an MP4 is also
 encoded when `ffmpeg` is available. A compact NPZ and JSON metadata file record
 the plotted spectra, route, noise, grid, and metric.
 
+The figure's 3 MB spectra cache and the rendered GIF/MP4 are local generated
+outputs and are not tracked by Git. The checked-in production script, model
+manifest, and inverse/geodesic inputs are sufficient to regenerate them; the
+static PDF/PNG/SVG figure is retained in the repository.
+
 Reproduce the figure and movie from the repository root:
 
 ```bash

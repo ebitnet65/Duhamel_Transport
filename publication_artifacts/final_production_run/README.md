@@ -173,9 +173,10 @@ The two paper-explainer figures are regenerated with the commands below.
 Figure 11 is authored directly in the included, hand-editable TikZ source; its
 energy levels share horizontal rows and its complex-conjugate double-sided
 pathways run upward in time to the conventional left-going emitted signal.
-The one-exciton energies use the exact eigenvalues of the asymmetric
-Hamiltonian; in the equal-site limit these reduce to `omega0 +/- J12`. The
-biexciton is labeled `omega1 + omega2 + U`. It labels energies in
+The ket and bra tracks are closely spaced and paired by dashed state
+connectors. The energy diagram labels the excitons as `omega_-` and `omega_+`
+and the biexciton as `omega1 + omega2 + U`; the exact one-exciton eigenvalue
+expressions are given in the manuscript text. It labels energies in
 `E/(hbar*omega0)` and intervals as `tau_j=omega0*t_j`:
 
 ```bash

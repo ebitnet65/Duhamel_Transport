@@ -45,7 +45,7 @@ def generate(out: Path) -> None:
         "energy_units": "E/(hbar omega_0)",
         "time_units": "tau_j = omega_0 t_j; all numerical input values unchanged",
         "states": {"g": "|00>", "e": "one-exciton eigenstates |e_->, |e_+>", "f": "|11>"},
-        "pathways": ["RP* GSB", "RP* SE", "RP* ESA", "NRP* SE", "NRP* ESA", "NRP* GSB"],
+        "pathways": ["RP* GSB", "RP* SE", "RP* ESA", "NRP* GSB", "NRP* SE", "NRP* ESA"],
         "diagram_convention": "complex-conjugate contributions: ket and bra swapped, RWA field signs reversed, time increases upward, outgoing phase-matched signal points left after pulse 3",
         "energy_labels": {
             "one_exciton": "omega_pm = (omega_1+omega_2)/2 +/- sqrt(((omega_2-omega_1)/2)^2 + J_12^2)",

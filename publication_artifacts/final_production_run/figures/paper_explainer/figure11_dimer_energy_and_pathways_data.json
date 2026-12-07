@@ -14,9 +14,9 @@
     "RP* GSB",
     "RP* SE",
     "RP* ESA",
+    "NRP* GSB",
     "NRP* SE",
-    "NRP* ESA",
-    "NRP* GSB"
+    "NRP* ESA"
   ],
   "diagram_convention": "complex-conjugate contributions: ket and bra swapped, RWA field signs reversed, time increases upward, outgoing phase-matched signal points left after pulse 3",
   "energy_labels": {

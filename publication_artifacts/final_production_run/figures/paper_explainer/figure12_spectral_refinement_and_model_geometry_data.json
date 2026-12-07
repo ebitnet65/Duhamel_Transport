@@ -1,0 +1,7 @@
+{
+  "panel_A": "Parameter-dependent Hamiltonian and collapse operators feed a differentiable Liouvillian; automatic derivatives inserted by Duhamel expansion guide trial updates, with acceptance based on direct complex-spectrum residual.",
+  "panel_B": "The state-generator framework embeds model points and induces a metric; pathway-frame parallel transport and covariant tangent transport are distinct operations.",
+  "benchmark_metric": "Pullback Euclidean metric of normalized Hamiltonian H/omega_ref and Lindblad jump operators C/sqrt(omega_ref). This is the metric used for the reported geodesic, not a claim that this benchmark uses the full state-plus-Liouvillian embedding.",
+  "route_solver": "The reported geodesic is obtained by discrete path-energy minimization with fixed endpoints; the Christoffel equations provide the continuous covariant formulation.",
+  "spectral_target": "Complex RP+NRP spectra at multiple waiting times."
+}

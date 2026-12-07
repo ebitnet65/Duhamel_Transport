@@ -92,9 +92,6 @@ def _make_static(omega, start, targets, times, reference_time, out, stem):
     cb = fig.colorbar(artist, ax=axes, shrink=0.88, pad=0.025)
     cb.set_label(r"Absorptive signal, $\mathrm{Re}(S_{RP}+S_{NRP})$ (a.u.)")
     fig.suptitle("Synthetic 2D spectra: reference model and target data", fontweight="bold")
-    fig.text(.5, -.005,
-             "Panels B–D include reproducible complex Gaussian measurement noise; all panels share one signed scale.",
-             ha="center", fontsize=8)
     _save_figure(fig, out, stem)
     return limit
 

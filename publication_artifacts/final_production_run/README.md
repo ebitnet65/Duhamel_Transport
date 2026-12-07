@@ -134,6 +134,14 @@ outputs and are not tracked by Git. The checked-in production script, model
 manifest, and inverse/geodesic inputs are sufficient to regenerate them; the
 static PDF/PNG/SVG figure is retained in the repository.
 
+Panels B--D are noisy synthetic observations, not experimental measurements.
+Their complex spectra were generated on a 101-point frequency grid and
+independently perturbed in their real and imaginary components with Gaussian
+noise of standard deviation 0.2\% of the target complex RMS (seed 20261207).
+The inverse fit reported in the paper instead uses the 17-point frequency grid
+described in its numerical protocol; Figure 10 is a finer-grid visualization
+of the same fixed model parameters and waiting times.
+
 Reproduce the figure and movie from the repository root:
 
 ```bash
@@ -149,6 +157,15 @@ static comparison shows waiting-time evolution as well as the difference from
 the common starting prediction. The movie visualizes direct model spectra
 reevaluated at geodesic vertices; it is not a parallel-transport reconstruction
 and it does not interpolate spectra between them.
+
+The two paper-explainer figures are regenerated with:
+
+```bash
+MPLCONFIGDIR=/tmp/mpl-final-production-run XDG_CACHE_HOME=/tmp/cache-final-production-run \
+python publication_artifacts/final_production_run/generate_figure_11_dimer_pathways.py
+MPLCONFIGDIR=/tmp/mpl-final-production-run XDG_CACHE_HOME=/tmp/cache-final-production-run \
+python publication_artifacts/final_production_run/generate_figure_12_spectral_geometry_workflow.py
+```
 
 ## Results from the 101 × 101 run
 

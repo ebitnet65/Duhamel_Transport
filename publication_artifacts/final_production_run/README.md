@@ -118,12 +118,17 @@ The benchmark writes `money_run_results.json`, `money_run_results.csv`, and `mon
 
 `generate_figure_10_common_start_targets.py` creates an experimentalist-facing
 2 × 2 view from direct complex spectra reevaluated on the 101 × 101 grid. Panel
-A is the common reference model at the representative waiting time
-`t2=1 ps`; panels B–D are the synthetic experimental target at `t2=0.2, 1,
-4 ps`, respectively. The static panels show the absorptive real part of the
+A is the common reference model at the representative scaled waiting time
+`tau2=omega0*t2=1`; panels B–D are the synthetic experimental target at
+`tau2=0.2, 1, 4`, respectively. The uncoupled site-1 exciton frequency is the
+reference (`omega0=1`), so the figure labels frequencies as `omega/omega0`,
+waiting times as `tau2=omega0*t2`, and rates as `k/omega0` or
+`gamma_phi/omega0`. The saved numerical spectra and parameter values are
+unchanged; this is a relabeling into the model's dimensionless units. The
+static panels show the absorptive real part of the
 combined RP+NRP response, add complex Gaussian noise at 0.2% of the target RMS
 with seed `20261207`, and use one signed color scale. The movie follows the
-saved 11-vertex endpoint-fixed physical-metric geodesic at `t2=1 ps`, displaying
+saved 11-vertex endpoint-fixed physical-metric geodesic at `tau2=1`, displaying
 real and imaginary parts side by side and annotating each frame with route
 progress and physical parameters. The GIF is always written; an MP4 is also
 encoded when `ffmpeg` is available. A compact NPZ and JSON metadata file record
@@ -158,7 +163,11 @@ the common starting prediction. The movie visualizes direct model spectra
 reevaluated at geodesic vertices; it is not a parallel-transport reconstruction
 and it does not interpolate spectra between them.
 
-The two paper-explainer figures are regenerated with:
+The two paper-explainer figures are regenerated with the commands below.
+Figure 11 is authored directly in the included, hand-editable TikZ source; its
+energy levels share horizontal rows and its double-sided pathways run upward in
+time to the outgoing phase-matched signal. It labels energies in
+`E/(hbar*omega0)` and intervals as `tau_j=omega0*t_j`:
 
 ```bash
 MPLCONFIGDIR=/tmp/mpl-final-production-run XDG_CACHE_HOME=/tmp/cache-final-production-run \

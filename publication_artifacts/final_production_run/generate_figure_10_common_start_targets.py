@@ -77,16 +77,16 @@ def _make_static(omega, start, targets, times, reference_time, out, stem):
     plt.rcParams.update({"font.size": 9, "axes.titlesize": 10, "axes.labelsize": 9,
                          "pdf.fonttype": 42, "ps.fonttype": 42})
     fig, axes = plt.subplots(2, 2, figsize=(8.6, 7.0), layout="constrained")
-    panels = [(start.real, f"A · Common starting model · $t_2={reference_time:g}$ ps")]
-    panels.extend((target.real, f"{chr(ord('B')+i)} · Synthetic target · $t_2={t:g}$ ps")
+    panels = [(start.real, f"A · Common starting model · $\\tau_2={reference_time:g}$")]
+    panels.extend((target.real, f"{chr(ord('B')+i)} · Synthetic target · $\\tau_2={t:g}$")
                   for i, (target, t) in enumerate(zip(targets, times, strict=True)))
     artist = None
     for ax, (spectrum, title) in zip(axes.flat, panels, strict=True):
         artist = ax.contourf(omega, omega, spectrum.T, levels=np.linspace(-limit, limit, 25),
                              cmap="RdBu_r", extend="both")
         ax.set_title(title, loc="left", fontweight="bold")
-        ax.set_xlabel(r"Excitation frequency, $\omega_1$ (eV)")
-        ax.set_ylabel(r"Emission frequency, $\omega_3$ (eV)")
+        ax.set_xlabel(r"Excitation frequency, $\omega_1/\omega_0$")
+        ax.set_ylabel(r"Emission frequency, $\omega_3/\omega_0$")
         ax.set_aspect("equal", adjustable="box")
         ax.tick_params(direction="out", length=3)
     cb = fig.colorbar(artist, ax=axes, shrink=0.88, pad=0.025)
@@ -97,15 +97,15 @@ def _make_static(omega, start, targets, times, reference_time, out, stem):
 
 
 def _make_movie(omega, spectra, route, names, scales, reference, times, movie_time,
-                output_file, fps, color_limit, mp4_file=None):
+                output_file, fps, color_limit, omega0, mp4_file=None):
     times = np.asarray(times, dtype=float)
     ti = int(np.argmin(np.abs(times - movie_time)))
     if not np.isclose(times[ti], movie_time):
-        raise ValueError(f"Movie time {movie_time:g} ps not in waiting-time grid {times.tolist()}")
+        raise ValueError(f"Movie scaled time {movie_time:g} not in waiting-time grid {times.tolist()}")
     frames = spectra[:, ti]
     route_values = reference[None, :] + route * scales[None, :]
-    labels = [r"$J_{12}$ (eV)", r"$k_{12}$ (ps$^{-1}$)",
-              r"$\gamma_{\phi,1}$ (ps$^{-1}$)", r"$\gamma_{\phi,2}$ (ps$^{-1}$)"]
+    labels = [r"$J_{12}/E_0$", r"$k_{12}/\omega_0$",
+              r"$\gamma_{\phi,1}/\omega_0$", r"$\gamma_{\phi,2}/\omega_0$"]
     plt.rcParams.update({"font.size": 9, "axes.titlesize": 10, "axes.labelsize": 9,
                          "pdf.fonttype": 42})
     fig, axes = plt.subplots(1, 2, figsize=(9.0, 4.1), layout="constrained")
@@ -116,8 +116,8 @@ def _make_movie(omega, spectra, route, names, scales, reference, times, movie_ti
                           cmap="RdBu_r", extend="both")
         artists.append(art)
         ax.set_title(title, fontweight="bold")
-        ax.set_xlabel(r"Excitation frequency, $\omega_1$ (eV)")
-        ax.set_ylabel(r"Emission frequency, $\omega_3$ (eV)")
+        ax.set_xlabel(r"Excitation frequency, $\omega_1/\omega_0$")
+        ax.set_ylabel(r"Emission frequency, $\omega_3/\omega_0$")
         ax.set_aspect("equal", adjustable="box")
     fig.colorbar(artists[0], ax=axes, shrink=.86, label="Signal (a.u.)")
     writer = PillowWriter(fps=fps, metadata={"loop": 0})
@@ -136,8 +136,8 @@ def _make_movie(omega, spectra, route, names, scales, reference, times, movie_ti
             ax.contourf(omega, omega, arr.T, levels=np.linspace(-color_limit, color_limit, 25),
                         cmap="RdBu_r", extend="both")
         frac = index / max(len(frames)-1, 1)
-        ptext = "   ".join(f"{lab}={val:.4g}" for lab, val in zip(labels, p, strict=True))
-        fig.suptitle(f"Direct spectra on physical-metric geodesic · $t_2={times[ti]:g}$ ps · {frac:.0%} route progress\n{ptext}",
+        ptext = "   ".join(f"{lab}={val/omega0:.4g}" for lab, val in zip(labels, p, strict=True))
+        fig.suptitle(f"Direct spectra on physical-metric geodesic · $\\tau_2={times[ti]:g}$ · {frac:.0%} route progress\n{ptext}",
                      fontweight="bold", fontsize=10)
         fig.canvas.draw()
         writer.grab_frame()
@@ -159,9 +159,11 @@ def generate(args):
         geo = {k: z[k] for k in z.files}
     times = np.asarray(old["waiting_times"], float)
     omega = np.linspace(config["spectroscopy"]["omega_min"], config["spectroscopy"]["omega_max"], args.n_omega)
+    omega0 = float(config["reference_parameters"]["omega_1"])
+    omega_scaled = omega / omega0
     reference_time = args.reference_waiting_time
     if not np.any(np.isclose(times, reference_time)):
-        raise ValueError(f"Reference waiting time {reference_time:g} ps not in saved grid {times.tolist()}")
+        raise ValueError(f"Reference scaled waiting time {reference_time:g} not in saved grid {times.tolist()}")
     model = exciton_dimer_model()
     pmap = _parameter_map(config)
     pathways = general.canonical_pathways(config["spectroscopy"]["sectors"])
@@ -180,7 +182,7 @@ def generate(args):
     out = args.output_dir
     out.mkdir(parents=True, exist_ok=True)
     stem = "figure10_common_start_and_targets"
-    limit = _make_static(omega, start_by_time, observed, times, reference_time, out, stem)
+    limit = _make_static(omega_scaled, start_by_time, observed, times, reference_time, out, stem)
     names = config["parameter_order"]
     reference = np.asarray([config["reference_parameters"][n] for n in names], float)
     scales = np.asarray(config["control_scales"], float)
@@ -188,13 +190,14 @@ def generate(args):
     requested_mp4 = out / "movie1_geodesic_spectral_evolution.mp4"
     movie_limit = max(float(np.max(np.abs(geodesic_spectra[:, :, :, :].real))),
                       float(np.max(np.abs(geodesic_spectra[:, :, :, :].imag))))
-    _make_movie(omega, geodesic_spectra, geo["geodesic_lambda"], names, scales,
+    _make_movie(omega_scaled, geodesic_spectra, geo["geodesic_lambda"], names, scales,
                 reference, [args.movie_waiting_time], args.movie_waiting_time, movie_path,
-                args.fps, movie_limit,
+                args.fps, movie_limit, omega0,
                 mp4_file=requested_mp4)
     movie_mp4 = requested_mp4 if requested_mp4.exists() and requested_mp4.stat().st_size else None
     arrays_file = out / "figure10_common_start_and_targets_data.npz"
-    np.savez_compressed(arrays_file, omega=omega, waiting_times=times,
+    np.savez_compressed(arrays_file, omega=omega, omega_scaled=omega_scaled,
+                        omega0_reference=omega0, waiting_times=times, tau2=times,
                         common_start_spectrum=start_by_time, exact_truth_spectra=exact_truth,
                         observed_target_spectra=observed, geodesic_lambda=geo["geodesic_lambda"],
                         movie_waiting_time=np.asarray([args.movie_waiting_time]),
@@ -204,11 +207,17 @@ def generate(args):
         "movie_mp4": movie_mp4.name if movie_mp4 else None,
         "truth_case": inverse_meta["truth_case"], "spectroscopy": "combined complex RP+NRP",
         "static_component": "real absorptive component; synthetic Gaussian noise added to B-D",
-        "common_start_waiting_time_ps": reference_time,
-        "target_waiting_times_ps": times.tolist(), "movie_waiting_time_ps": args.movie_waiting_time,
+        "common_start_tau2": reference_time,
+        "target_tau2_values": times.tolist(), "movie_tau2": args.movie_waiting_time,
         "movie_spectrum_source": "direct model response reevaluated at each saved geodesic vertex; no interpolation or parallel-transport reconstruction",
         "frequency_grid_points": args.n_omega,
-        "frequency_range_eV": [float(omega[0]), float(omega[-1])], "eta_eV": eta,
+        "frequency_range_raw_eV": [float(omega[0]), float(omega[-1])], "eta_raw_eV": eta,
+        "frequency_range_scaled": [float(omega_scaled[0]), float(omega_scaled[-1])],
+        "eta_scaled": eta / omega0,
+        "scaled_frequency_reference_omega0_eV": omega0,
+        "figure_frequency_labels": "omega_1/omega_0 and omega_3/omega_0",
+        "figure_waiting_time_label": "tau_2 = omega_0 t_2 (dimensionless; numerical grid unchanged)",
+        "figure_parameter_labels": "J_12/E_0, k_12/omega_0, gamma_phi,1/omega_0, gamma_phi,2/omega_0",
         "noise_fraction_of_target_rms": args.noise_fraction, "noise_seed": args.seed,
         "noise_std_per_real_or_imag_component": noise_std,
         "geodesic_vertices": len(geo["geodesic_lambda"]),

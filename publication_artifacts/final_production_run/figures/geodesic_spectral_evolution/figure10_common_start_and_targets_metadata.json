@@ -5,20 +5,29 @@
   "truth_case": "mixed_opposed",
   "spectroscopy": "combined complex RP+NRP",
   "static_component": "real absorptive component; synthetic Gaussian noise added to B-D",
-  "common_start_waiting_time_ps": 1.0,
-  "target_waiting_times_ps": [
+  "common_start_tau2": 1.0,
+  "target_tau2_values": [
     0.2,
     1.0,
     4.0
   ],
-  "movie_waiting_time_ps": 1.0,
+  "movie_tau2": 1.0,
   "movie_spectrum_source": "direct model response reevaluated at each saved geodesic vertex; no interpolation or parallel-transport reconstruction",
   "frequency_grid_points": 101,
-  "frequency_range_eV": [
+  "frequency_range_raw_eV": [
     0.82,
     1.36
   ],
-  "eta_eV": 0.02,
+  "eta_raw_eV": 0.02,
+  "frequency_range_scaled": [
+    0.82,
+    1.36
+  ],
+  "eta_scaled": 0.02,
+  "scaled_frequency_reference_omega0_eV": 1.0,
+  "figure_frequency_labels": "omega_1/omega_0 and omega_3/omega_0",
+  "figure_waiting_time_label": "tau_2 = omega_0 t_2 (dimensionless; numerical grid unchanged)",
+  "figure_parameter_labels": "J_12/E_0, k_12/omega_0, gamma_phi,1/omega_0, gamma_phi,2/omega_0",
   "noise_fraction_of_target_rms": 0.002,
   "noise_seed": 20261207,
   "noise_std_per_real_or_imag_component": 1.7079865387102136,

@@ -1,171 +1,28 @@
 {
-  "fixed_parameters": {
-    "omega_1_eV": 1.0,
-    "omega_2_eV": 1.18,
-    "J_12_eV": 0.035,
-    "biexciton_anharmonicity_eV": -0.06
-  },
-  "derived_energies": {
-    "E_minus_eV": 0.9934339604208601,
-    "E_plus_eV": 1.1865660395791398,
-    "E_f_eV": 2.1199999999999997
+  "figure": "figure11_dimer_energy_and_pathways",
+  "source": "publication_artifacts/final_production_run/figures/paper_explainer/figure11_dimer_energy_and_pathways.tikz",
+  "editable_format": "TikZ included directly by the manuscript",
+  "reference_frequency": "uncoupled site-1 exciton frequency omega_0 = 1",
+  "energy_units": "E/(hbar omega_0)",
+  "time_units": "tau_j = omega_0 t_j; all numerical input values unchanged",
+  "states": {
+    "g": "|00>",
+    "e": "one-exciton eigenstates |e_->, |e_+>",
+    "f": "|11>"
   },
   "pathways": [
-    {
-      "sector": "RP",
-      "kind": "GSB",
-      "label": "L-L+R+",
-      "sides": "LLR",
-      "fields": "-++",
-      "states": [
-        [
-          "g",
-          "g"
-        ],
-        [
-          "e",
-          "g"
-        ],
-        [
-          "g",
-          "g"
-        ],
-        [
-          "g",
-          "e"
-        ]
-      ]
-    },
-    {
-      "sector": "RP",
-      "kind": "SE",
-      "label": "L-R+L+",
-      "sides": "LRL",
-      "fields": "-++",
-      "states": [
-        [
-          "g",
-          "g"
-        ],
-        [
-          "e",
-          "g"
-        ],
-        [
-          "e",
-          "e"
-        ],
-        [
-          "g",
-          "e"
-        ]
-      ]
-    },
-    {
-      "sector": "RP",
-      "kind": "ESA",
-      "label": "L-R+R+",
-      "sides": "LRR",
-      "fields": "-++",
-      "states": [
-        [
-          "g",
-          "g"
-        ],
-        [
-          "e",
-          "g"
-        ],
-        [
-          "e",
-          "e"
-        ],
-        [
-          "e",
-          "f"
-        ]
-      ]
-    },
-    {
-      "sector": "NRP",
-      "kind": "SE",
-      "label": "R+L-L+",
-      "sides": "RLL",
-      "fields": "+-+",
-      "states": [
-        [
-          "g",
-          "g"
-        ],
-        [
-          "g",
-          "e"
-        ],
-        [
-          "e",
-          "e"
-        ],
-        [
-          "g",
-          "e"
-        ]
-      ]
-    },
-    {
-      "sector": "NRP",
-      "kind": "ESA",
-      "label": "R+L-R+",
-      "sides": "RLR",
-      "fields": "+-+",
-      "states": [
-        [
-          "g",
-          "g"
-        ],
-        [
-          "g",
-          "e"
-        ],
-        [
-          "e",
-          "e"
-        ],
-        [
-          "e",
-          "f"
-        ]
-      ]
-    },
-    {
-      "sector": "NRP",
-      "kind": "GSB",
-      "label": "R+R-R+",
-      "sides": "RRR",
-      "fields": "+-+",
-      "states": [
-        [
-          "g",
-          "g"
-        ],
-        [
-          "g",
-          "e"
-        ],
-        [
-          "g",
-          "g"
-        ],
-        [
-          "g",
-          "e"
-        ]
-      ]
-    }
+    "RP GSB",
+    "RP SE",
+    "RP ESA",
+    "NRP SE",
+    "NRP ESA",
+    "NRP GSB"
   ],
-  "state_key": {
-    "g": "electronic ground state |00>",
-    "e": "one-exciton eigenstate |e+> or |e->",
-    "f": "biexciton state |11>"
-  },
-  "convention": "Pulse side is the ket (L) or bra (R); field signs are the rotating-wave components used by canonical_pathways."
+  "diagram_convention": "time increases upward; each pathway has an outgoing phase-matched signal arrow after pulse 3",
+  "model_parameters": {
+    "omega_1_over_omega_0": 1.0,
+    "omega_2_over_omega_0": 1.18,
+    "J_12_over_hbar_omega_0": 0.035,
+    "biexciton_anharmonicity_over_hbar_omega_0": -0.06
+  }
 }

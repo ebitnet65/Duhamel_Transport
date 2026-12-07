@@ -1,0 +1,42 @@
+{
+  "study": "discrete geodesic mesh convergence",
+  "metric": {
+    "definition": "pullback Euclidean metric of the dimensionless Hamiltonian and Lindblad jump-operator embedding (H/omega_ref, C/sqrt(omega_ref))",
+    "omega_ref": 1.0899999999999999,
+    "coordinate_units": "dimensionless scaled controls from the inverse manifest",
+    "normalization": "Hamiltonian divided by mean site transition frequency and every collapse operator divided by its square root; all ambient coordinates are dimensionless",
+    "role": "intrinsic physical-model geometry; independent of waiting-time spectral information"
+  },
+  "runs": [
+    {
+      "vertices": 11,
+      "energy": 0.0011409908325235472,
+      "straight_energy": 0.0011467287837954843,
+      "relative_energy_reduction": 0.005003756208983808,
+      "max_scaled_coordinate_deviation": [
+        9.991338775772185e-08,
+        0.00756058731137732,
+        0.00979544620065756,
+        0.004231733937126281
+      ],
+      "optimizer_iterations": 31,
+      "function_evaluations": 1221,
+      "solve_seconds": 1.4670799160376191
+    },
+    {
+      "vertices": 21,
+      "energy": 0.001141122765855275,
+      "straight_energy": 0.0011469199976543976,
+      "relative_energy_reduction": 0.005054608700675397,
+      "max_scaled_coordinate_deviation": [
+        4.1327736038931917e-07,
+        0.007576670730255641,
+        0.00979555840277685,
+        0.004236059365902753
+      ],
+      "optimizer_iterations": 73,
+      "function_evaluations": 6006,
+      "solve_seconds": 15.468893417157233
+    }
+  ]
+}

@@ -15,7 +15,7 @@ the final fine-grid production run.
 ## Model and protocol
 
 The model is the four-level SU(2) x SU(2) dimer in
-`publication_artifacts/money_run/test_cases.json`. It includes the biexciton
+`publication_artifacts/final_production_run/test_cases.json`. It includes the biexciton
 anharmonicity, local site dephasing, and incoherent transfer between the two
 single-exciton states. The four fitted controls are
 `(J_12, k_12, gamma_phi_1, gamma_phi_2)`; all other model and optical parameters
@@ -83,27 +83,27 @@ figure plots the magnitudes of the six off-diagonal entries in each sector.
 
 ## Figures and data
 
-- `publication_artifacts/money_run/figures/inverse_recovery_n17/figure7_inverse_recovery_trajectory.{png,pdf,svg}` shows the accepted parameter path and direct, local SAKE, common-start SAKE/PT, and initial-basis projection residuals.
-- `publication_artifacts/money_run/figures/inverse_recovery_n17/figure8_common_start_pathway_mixing.{png,pdf,svg}` shows off-diagonal pathway coefficient magnitudes relative to the common initial basis.
-- `publication_artifacts/money_run/results/inverse_recovery_n17/inverse_recovery.json` contains configuration and numerical summaries.
-- `publication_artifacts/money_run/results/inverse_recovery_n17/inverse_recovery_arrays.npz` contains the spectra, accepted parameter sequence, and local/common-start coefficient maps.
-- `publication_artifacts/money_run/results/inverse_recovery_n17/inverse_recovery_attempts.json` records all optimizer proposals, trust ratios, direct validation residuals, and acceptance decisions.
+- `publication_artifacts/final_production_run/figures/inverse_recovery_n17/figure7_inverse_recovery_trajectory.{png,pdf,svg}` shows the accepted parameter path and direct, local SAKE, common-start SAKE/PT, and initial-basis projection residuals.
+- `publication_artifacts/final_production_run/figures/inverse_recovery_n17/figure8_common_start_pathway_mixing.{png,pdf,svg}` shows off-diagonal pathway coefficient magnitudes relative to the common initial basis.
+- `publication_artifacts/final_production_run/results/inverse_recovery_n17/inverse_recovery.json` contains configuration and numerical summaries.
+- `publication_artifacts/final_production_run/results/inverse_recovery_n17/inverse_recovery_arrays.npz` contains the spectra, accepted parameter sequence, and local/common-start coefficient maps.
+- `publication_artifacts/final_production_run/results/inverse_recovery_n17/inverse_recovery_attempts.json` records all optimizer proposals, trust ratios, direct validation residuals, and acceptance decisions.
 
 ## Reproduction
 
 ```bash
-MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/run_synthetic_inverse_recovery.py \
+MPLCONFIGDIR=/tmp/mpl-final-production-run python publication_artifacts/final_production_run/run_synthetic_inverse_recovery.py \
   --truth-case mixed_opposed \
   --initial-lambda 0 0 0 0 \
   --n-omega 17 \
   --noise-fraction 0.002 \
   --seed 20261207 \
   --max-iterations 9 \
-  --output-dir publication_artifacts/money_run/results/inverse_recovery_n17
+  --output-dir publication_artifacts/final_production_run/results/inverse_recovery_n17
 
-MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/plot_synthetic_inverse_recovery.py \
-  --results-dir publication_artifacts/money_run/results/inverse_recovery_n17 \
-  --output-dir publication_artifacts/money_run/figures/inverse_recovery_n17
+MPLCONFIGDIR=/tmp/mpl-final-production-run python publication_artifacts/final_production_run/plot_synthetic_inverse_recovery.py \
+  --results-dir publication_artifacts/final_production_run/results/inverse_recovery_n17 \
+  --output-dir publication_artifacts/final_production_run/figures/inverse_recovery_n17
 ```
 
 The inverse driver completed with nine accepted updates and finite output

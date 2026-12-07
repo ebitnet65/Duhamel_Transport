@@ -11,7 +11,7 @@
   },
   "retained_array_count": 1460,
   "schema_version": 1,
-  "source_results": "publication_artifacts/money_run/results/full_run",
+  "source_results": "publication_artifacts/final_production_run/results/full_run",
   "source_sha256": {
     "money_run_arrays.npz": "066bcf7e2b869001af00382e333fa69c538d393050dc5a546e09caade452410e",
     "money_run_results.json": "ae4127552d5c5b6e6dfb2fc8b23d4a716d44bafa424c98619de498d8415fb83d"

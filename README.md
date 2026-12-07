@@ -5,6 +5,9 @@
 **SAKE-DT** is a Spectral Autodiff Kernel Expansion framework for Duhamel
 transport of Liouville-space nonlinear-response pathways.
 
+SAKE-DT source code and included notebooks are licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see `LICENSE`.
+
 This checkout is the isolated `codex/bloch-geometry-autodiff` development line
 for covariant SAKE. The publication branches `codex/sake-autodiff-dimer` and
 `codex/jcp3-finite-difference` are preserved unchanged.

@@ -1,7 +1,7 @@
 {
   "status": "complete",
   "study": "geodesic-constrained route for four-parameter synthetic inverse recovery",
-  "source_inverse_results": "publication_artifacts/money_run/results/inverse_recovery_n17",
+  "source_inverse_results": "publication_artifacts/final_production_run/results/inverse_recovery_n17",
   "truth_case": "mixed_opposed",
   "metric": {
     "definition": "pullback Euclidean metric of the dimensionless Hamiltonian and Lindblad jump-operator embedding (H/omega_ref, C/sqrt(omega_ref))",

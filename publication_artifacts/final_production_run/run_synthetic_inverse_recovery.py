@@ -436,9 +436,9 @@ def run(args: argparse.Namespace) -> dict:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path,
-                        default=ROOT/"publication_artifacts/money_run/test_cases.json")
+                        default=ROOT/"publication_artifacts/final_production_run/test_cases.json")
     parser.add_argument("--output-dir", type=Path,
-                        default=ROOT/"publication_artifacts/money_run/results/inverse_recovery")
+                        default=ROOT/"publication_artifacts/final_production_run/results/inverse_recovery")
     parser.add_argument("--truth-case", default="mixed_opposed")
     parser.add_argument("--initial-lambda", type=float, nargs=4, default=(0.0, 0.0, 0.0, 0.0))
     parser.add_argument("--waiting-times", type=float, nargs="+")

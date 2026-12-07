@@ -8,12 +8,12 @@
     "70dcbba"
   ],
   "data_status": "synthetic benchmark; no experimental measurement was fitted",
-  "source_configuration": "publication_artifacts/money_run/test_cases.json",
-  "source_inverse_result": "publication_artifacts/money_run/results/inverse_recovery_n17/inverse_recovery.json",
+  "source_configuration": "publication_artifacts/final_production_run/test_cases.json",
+  "source_inverse_result": "publication_artifacts/final_production_run/results/inverse_recovery_n17/inverse_recovery.json",
   "implementation": {
-    "inverse_driver": "publication_artifacts/money_run/run_synthetic_inverse_recovery.py",
-    "geodesic_driver": "publication_artifacts/money_run/run_geodesic_inverse_recovery.py",
-    "figure_driver": "publication_artifacts/money_run/plot_geodesic_inverse_recovery.py",
+    "inverse_driver": "publication_artifacts/final_production_run/run_synthetic_inverse_recovery.py",
+    "geodesic_driver": "publication_artifacts/final_production_run/run_geodesic_inverse_recovery.py",
+    "figure_driver": "publication_artifacts/final_production_run/plot_geodesic_inverse_recovery.py",
     "geodesic_solver": "Liouville_geodesics.solve_discrete_geodesic",
     "parallel_transport": "Liouville_pathway_parallel_transport.parallel_transport_pathway_frames"
   },
@@ -118,7 +118,7 @@
     "numerical_diagnostics": "geodesic_inverse_recovery.json",
     "machine_arrays": "geodesic_inverse_recovery_arrays.npz",
     "mesh_diagnostics": "geodesic_mesh_convergence.json",
-    "figure_stem": "publication_artifacts/money_run/figures/geodesic_inverse_recovery_n17/figure9_geodesic_inverse_recovery",
+    "figure_stem": "publication_artifacts/final_production_run/figures/geodesic_inverse_recovery_n17/figure9_geodesic_inverse_recovery",
     "figure_formats": ["pdf", "svg", "png"],
     "technical_report": "docs/benchmarks/iterative_inverse/article_calculation_manifest.md"
   },
@@ -139,7 +139,7 @@
     "no experimental data analysis"
   ],
   "reproduction": {
-    "geodesic": "python publication_artifacts/money_run/run_geodesic_inverse_recovery.py --results-dir publication_artifacts/money_run/results/inverse_recovery_n17 --output-dir publication_artifacts/money_run/results/geodesic_inverse_recovery_n17 --vertices 11",
-    "figure": "python publication_artifacts/money_run/plot_geodesic_inverse_recovery.py --results-dir publication_artifacts/money_run/results/geodesic_inverse_recovery_n17 --inverse-results-dir publication_artifacts/money_run/results/inverse_recovery_n17 --output-dir publication_artifacts/money_run/figures/geodesic_inverse_recovery_n17"
+    "geodesic": "python publication_artifacts/final_production_run/run_geodesic_inverse_recovery.py --results-dir publication_artifacts/final_production_run/results/inverse_recovery_n17 --output-dir publication_artifacts/final_production_run/results/geodesic_inverse_recovery_n17 --vertices 11",
+    "figure": "python publication_artifacts/final_production_run/plot_geodesic_inverse_recovery.py --results-dir publication_artifacts/final_production_run/results/geodesic_inverse_recovery_n17 --inverse-results-dir publication_artifacts/final_production_run/results/inverse_recovery_n17 --output-dir publication_artifacts/final_production_run/figures/geodesic_inverse_recovery_n17"
   }
 }

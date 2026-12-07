@@ -16,8 +16,10 @@ AD (`.[autodiff]`), plotting (`.[plot]`), notebooks (`.[notebooks]`), and tests
 (`.[test]`). Install all development and notebook dependencies with
 `python -m pip install -e ".[all]"`. JAX accelerator installation remains
 platform-specific; use the official JAX instructions for GPU systems. The
-package has no declared distribution license yet, so a public package-index
-release requires the project owner to select and record a license.
+source code and included notebooks are licensed under Creative Commons
+Attribution 4.0 International (CC BY 4.0; SPDX identifier
+`CC-BY-4.0`). The license notice and canonical legal-code link are in
+`LICENSE`.
 
 The notebooks in `notebooks/` cover the model and signal, Duhamel transport,
 custom Liouvillian workflow, iterative SAKE recovery, the current paper's
@@ -26,6 +28,6 @@ See [`notebooks/README.md`](../notebooks/README.md) for the learning order and
 the distinction between loading saved results and rerunning expensive drivers.
 
 The paper-specific production scripts remain in
-`publication_artifacts/money_run/`; they are research workflows tied to the
+`publication_artifacts/final_production_run/`; they are research workflows tied to the
 repository checkout, not installed command-line entry points. They write
 machine-readable JSON/NPZ provenance and arrays before figures are rendered.

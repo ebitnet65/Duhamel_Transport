@@ -22,8 +22,8 @@ from matplotlib.colors import Normalize, TwoSlopeNorm
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_RESULTS = ROOT / "publication_artifacts/money_run/results/full_run"
-DEFAULT_OUTPUT = ROOT / "publication_artifacts/money_run/figures/full_run"
+DEFAULT_RESULTS = ROOT / "publication_artifacts/final_production_run/results/full_run"
+DEFAULT_OUTPUT = ROOT / "publication_artifacts/final_production_run/figures/full_run"
 
 COLORS = ["#355C7D", "#C06C84", "#6C9A8B", "#E09F3E", "#7A6FA8",
           "#4D908E", "#B56576", "#577590", "#9C6644"]

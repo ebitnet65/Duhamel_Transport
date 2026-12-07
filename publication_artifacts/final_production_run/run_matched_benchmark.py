@@ -620,7 +620,7 @@ def _summarize_samples(values: list[float]) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path,
-                        default=Path("publication_artifacts/money_run/test_cases.json"))
+                        default=Path("publication_artifacts/final_production_run/test_cases.json"))
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--n-omega", type=int, default=None)
     parser.add_argument("--max-cases", type=int, default=None,

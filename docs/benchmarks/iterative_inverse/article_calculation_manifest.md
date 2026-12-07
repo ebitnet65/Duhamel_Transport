@@ -19,18 +19,18 @@
 
 | Role | Repository path |
 |---|---|
-| General model and spectroscopy conventions | `publication_artifacts/money_run/test_cases.json` |
-| Inverse recovery implementation | `publication_artifacts/money_run/run_synthetic_inverse_recovery.py` |
-| Inverse recovery plot driver | `publication_artifacts/money_run/plot_synthetic_inverse_recovery.py` |
-| Geodesic and transport implementation | `publication_artifacts/money_run/run_geodesic_inverse_recovery.py` |
-| Geodesic figure driver | `publication_artifacts/money_run/plot_geodesic_inverse_recovery.py` |
-| Inverse recovery results | `publication_artifacts/money_run/results/inverse_recovery_n17/` |
-| Geodesic results and mesh check | `publication_artifacts/money_run/results/geodesic_inverse_recovery_n17/` |
-| Geodesic comparison figure | `publication_artifacts/money_run/figures/geodesic_inverse_recovery_n17/figure9_geodesic_inverse_recovery.{pdf,svg,png}` |
+| General model and spectroscopy conventions | `publication_artifacts/final_production_run/test_cases.json` |
+| Inverse recovery implementation | `publication_artifacts/final_production_run/run_synthetic_inverse_recovery.py` |
+| Inverse recovery plot driver | `publication_artifacts/final_production_run/plot_synthetic_inverse_recovery.py` |
+| Geodesic and transport implementation | `publication_artifacts/final_production_run/run_geodesic_inverse_recovery.py` |
+| Geodesic figure driver | `publication_artifacts/final_production_run/plot_geodesic_inverse_recovery.py` |
+| Inverse recovery results | `publication_artifacts/final_production_run/results/inverse_recovery_n17/` |
+| Geodesic results and mesh check | `publication_artifacts/final_production_run/results/geodesic_inverse_recovery_n17/` |
+| Geodesic comparison figure | `publication_artifacts/final_production_run/figures/geodesic_inverse_recovery_n17/figure9_geodesic_inverse_recovery.{pdf,svg,png}` |
 | Geodesic methods and interpretation | `docs/benchmarks/iterative_inverse/geodesic_constrained_recovery.md` |
 
 Machine-readable calculation details are in
-`publication_artifacts/money_run/results/geodesic_inverse_recovery_n17/article_calculation_manifest.json`.
+`publication_artifacts/final_production_run/results/geodesic_inverse_recovery_n17/article_calculation_manifest.json`.
 The result JSON and NPZ files preserve numeric diagnostics and arrays; this
 manifest explains the run-level choices and where each artifact came from.
 
@@ -201,7 +201,7 @@ It does not plot a PT-reconstructed spectrum; PT here is applied to the
 pathway-frame stack, with its transport diagnostics stored in the result JSON
 and frames in the NPZ.
 
-![Geodesic-constrained recovery paths](../../../publication_artifacts/money_run/figures/geodesic_inverse_recovery_n17/figure9_geodesic_inverse_recovery.png)
+![Geodesic-constrained recovery paths](../../../publication_artifacts/final_production_run/figures/geodesic_inverse_recovery_n17/figure9_geodesic_inverse_recovery.png)
 
 ## Reproduction commands
 
@@ -210,22 +210,22 @@ the input result; it takes substantially longer than the geodesic and figure
 steps.
 
 ```bash
-MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/run_synthetic_inverse_recovery.py \
+MPLCONFIGDIR=/tmp/mpl-final-production-run python publication_artifacts/final_production_run/run_synthetic_inverse_recovery.py \
   --truth-case mixed_opposed --initial-lambda 0 0 0 0 --n-omega 17 \
   --noise-fraction 0.002 --seed 20261207 --max-iterations 9 \
-  --output-dir publication_artifacts/money_run/results/inverse_recovery_n17
+  --output-dir publication_artifacts/final_production_run/results/inverse_recovery_n17
 
 MPLCONFIGDIR=/tmp/mpl-geodesic XDG_CACHE_HOME=/tmp/cache-geodesic \
-python publication_artifacts/money_run/run_geodesic_inverse_recovery.py \
-  --results-dir publication_artifacts/money_run/results/inverse_recovery_n17 \
-  --output-dir publication_artifacts/money_run/results/geodesic_inverse_recovery_n17 \
+python publication_artifacts/final_production_run/run_geodesic_inverse_recovery.py \
+  --results-dir publication_artifacts/final_production_run/results/inverse_recovery_n17 \
+  --output-dir publication_artifacts/final_production_run/results/geodesic_inverse_recovery_n17 \
   --vertices 11
 
 MPLCONFIGDIR=/tmp/mpl-geodesic XDG_CACHE_HOME=/tmp/cache-geodesic \
-python publication_artifacts/money_run/plot_geodesic_inverse_recovery.py \
-  --results-dir publication_artifacts/money_run/results/geodesic_inverse_recovery_n17 \
-  --inverse-results-dir publication_artifacts/money_run/results/inverse_recovery_n17 \
-  --output-dir publication_artifacts/money_run/figures/geodesic_inverse_recovery_n17
+python publication_artifacts/final_production_run/plot_geodesic_inverse_recovery.py \
+  --results-dir publication_artifacts/final_production_run/results/geodesic_inverse_recovery_n17 \
+  --inverse-results-dir publication_artifacts/final_production_run/results/inverse_recovery_n17 \
+  --output-dir publication_artifacts/final_production_run/figures/geodesic_inverse_recovery_n17
 ```
 
 ## Validation record and limitations

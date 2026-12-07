@@ -1,5 +1,5 @@
 {
-  "command": "/opt/anaconda3/bin/python publication_artifacts/money_run/run_matched_benchmark.py --manifest publication_artifacts/money_run/test_cases.json --output-dir publication_artifacts/money_run/results/full_run",
+  "command": "/opt/anaconda3/bin/python publication_artifacts/final_production_run/run_matched_benchmark.py --manifest publication_artifacts/final_production_run/test_cases.json --output-dir publication_artifacts/final_production_run/results/full_run",
   "config": {
     "comparison_guardrail": "SAKE predicts spectra via Duhamel coefficient maps. Parallel transport produces a gauge-aligned pathway frame and subspace transport diagnostics; it is not labeled as a spectrum predictor. Both methods use identical reference, endpoint cases, RP/NRP pathways, grids, waiting times, and fixed microscopic model parameters.",
     "control_scales": [
@@ -204,7 +204,7 @@
     "fit_v_system_transport_signal.py": "99ea40c4e7ba4800f08f656031388e01b4b5371776a755d1a57ff9f4e575a33a"
   },
   "interpretation_guardrail": "SAKE predicts spectra via Duhamel coefficient maps. Parallel transport produces a gauge-aligned pathway frame and subspace transport diagnostics; it is not labeled as a spectrum predictor. Both methods use identical reference, endpoint cases, RP/NRP pathways, grids, waiting times, and fixed microscopic model parameters.",
-  "manifest_path": "publication_artifacts/money_run/test_cases.json",
+  "manifest_path": "publication_artifacts/final_production_run/test_cases.json",
   "reference_setup_timings": {
     "t2_0.2_NRP": {
       "basis_selection": {

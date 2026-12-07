@@ -1,7 +1,7 @@
 {
   "status": "complete",
   "study": "four-parameter synthetic complex-spectrum inverse recovery",
-  "manifest": "/Users/bittner_1/Documents/ChatGPT/SAKE-DT Development/Duhamel_Transport/publication_artifacts/money_run/test_cases.json",
+  "manifest": "/Users/bittner_1/Documents/ChatGPT/SAKE-DT Development/Duhamel_Transport/publication_artifacts/final_production_run/test_cases.json",
   "truth_case": "mixed_opposed",
   "parameter_order": [
     "J_12",

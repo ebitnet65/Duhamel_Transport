@@ -3,7 +3,7 @@
 
 This supplemental matrix uses one mixed endpoint at one waiting time. It writes
 all runs beneath the requested output directory and never touches the main
-money-run output directory.
+final production output directory.
 """
 from __future__ import annotations
 

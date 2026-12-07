@@ -21,7 +21,7 @@ L_{\phi,2}=\sqrt{\gamma_{\phi,2}}(P_{01}+P_{11}).
 
 Incoherent intersite relaxation is represented by jumps \(|10\rangle\to|01\rangle\) and \(|01\rangle\to|10\rangle\), with rates
 \(k_{12}\exp[-\beta(\omega_2-\omega_1)/2]\) and
-\(k_{12}\exp[+\beta(\omega_2-\omega_1)/2]\), respectively. Population decay rates, site energies, \(\Delta_B\), dipoles, ESA scale, and inverse temperature are fixed to the values in `publication_artifacts/money_run/test_cases.json`.
+\(k_{12}\exp[+\beta(\omega_2-\omega_1)/2]\), respectively. Population decay rates, site energies, \(\Delta_B\), dipoles, ESA scale, and inverse temperature are fixed to the values in `publication_artifacts/final_production_run/test_cases.json`.
 
 The shared controls are \((J_{12},k_{12},\gamma_{\phi,1},\gamma_{\phi,2})\), expressed as scaled displacements from the single reference point in that manifest. Nine deterministic cases span reference, signed single-control perturbations, and mixed perturbations. Each is evaluated at \(t_2=0.2,1,4\), on the same RP, NRP, and combined complex spectrum grid (101 × 101 pixels in the publication run).
 
@@ -39,30 +39,30 @@ The follow-on [four-parameter synthetic inverse-recovery pilot](../../docs/bench
 From the repository root, generate the full benchmark data:
 
 ```bash
-MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/run_matched_benchmark.py \
-  --manifest publication_artifacts/money_run/test_cases.json \
-  --output-dir publication_artifacts/money_run/results/full_run
+MPLCONFIGDIR=/tmp/mpl-final-production-run python publication_artifacts/final_production_run/run_matched_benchmark.py \
+  --manifest publication_artifacts/final_production_run/test_cases.json \
+  --output-dir publication_artifacts/final_production_run/results/full_run
 ```
 
 For an inexpensive pipeline smoke run (one case, reduced grid, no warmup, one timing repeat):
 
 ```bash
-MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/run_matched_benchmark.py \
-  --manifest publication_artifacts/money_run/test_cases.json \
+MPLCONFIGDIR=/tmp/mpl-final-production-run python publication_artifacts/final_production_run/run_matched_benchmark.py \
+  --manifest publication_artifacts/final_production_run/test_cases.json \
   --case-ids reference --n-omega 4 --warmups 0 --repeats 1 \
-  --output-dir publication_artifacts/money_run/results/smoke
+  --output-dir publication_artifacts/final_production_run/results/smoke
 ```
 
 After a complete run, build all figures in one command:
 
 ```bash
-MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/package_publication_results.py \
-  --results-dir publication_artifacts/money_run/results/full_run \
-  --output-dir publication_artifacts/money_run/results/publication_bundle
-MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/generate_money_run_figures.py \
+MPLCONFIGDIR=/tmp/mpl-final-production-run python publication_artifacts/final_production_run/package_publication_results.py \
+  --results-dir publication_artifacts/final_production_run/results/full_run \
+  --output-dir publication_artifacts/final_production_run/results/publication_bundle
+MPLCONFIGDIR=/tmp/mpl-final-production-run python publication_artifacts/final_production_run/generate_money_run_figures.py \
   --figure all \
-  --results-dir publication_artifacts/money_run/results/publication_bundle \
-  --output-dir publication_artifacts/money_run/figures/full_run \
+  --results-dir publication_artifacts/final_production_run/results/publication_bundle \
+  --output-dir publication_artifacts/final_production_run/figures/full_run \
   --representative-case mixed_same_sign --waiting-time 1.0
 ```
 
@@ -71,34 +71,34 @@ The publication bundle retains the complete JSON benchmark (including all 27 cas
 The all-figure command above is the standard production command. For direct generation from the unfiltered run archive, use:
 
 ```bash
-MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/generate_money_run_figures.py \
+MPLCONFIGDIR=/tmp/mpl-final-production-run python publication_artifacts/final_production_run/generate_money_run_figures.py \
   --figure all \
-  --results-dir publication_artifacts/money_run/results/full_run \
-  --output-dir publication_artifacts/money_run/figures/full_run \
+  --results-dir publication_artifacts/final_production_run/results/full_run \
+  --output-dir publication_artifacts/final_production_run/figures/full_run \
   --representative-case mixed_same_sign --waiting-time 1.0
 ```
 
 Each final figure also has a dedicated production driver. These drivers call the shared, import-safe plotting implementation above and accept the same results/output and representative-case options:
 
 ```bash
-MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/generate_figure_1_sake_convergence.py \
-  --results-dir publication_artifacts/money_run/results/publication_bundle --output-dir publication_artifacts/money_run/figures/full_run
-MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/generate_figure_1b_sake_internal_convergence.py \
-  --results-dir publication_artifacts/money_run/results/publication_bundle --output-dir publication_artifacts/money_run/figures/full_run
-MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/generate_figure_2_parallel_transport.py \
-  --results-dir publication_artifacts/money_run/results/publication_bundle --output-dir publication_artifacts/money_run/figures/full_run \
+MPLCONFIGDIR=/tmp/mpl-final-production-run python publication_artifacts/final_production_run/generate_figure_1_sake_convergence.py \
+  --results-dir publication_artifacts/final_production_run/results/publication_bundle --output-dir publication_artifacts/final_production_run/figures/full_run
+MPLCONFIGDIR=/tmp/mpl-final-production-run python publication_artifacts/final_production_run/generate_figure_1b_sake_internal_convergence.py \
+  --results-dir publication_artifacts/final_production_run/results/publication_bundle --output-dir publication_artifacts/final_production_run/figures/full_run
+MPLCONFIGDIR=/tmp/mpl-final-production-run python publication_artifacts/final_production_run/generate_figure_2_parallel_transport.py \
+  --results-dir publication_artifacts/final_production_run/results/publication_bundle --output-dir publication_artifacts/final_production_run/figures/full_run \
   --waiting-time 1.0
-MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/generate_figure_3_timing.py \
-  --results-dir publication_artifacts/money_run/results/publication_bundle --output-dir publication_artifacts/money_run/figures/full_run \
+MPLCONFIGDIR=/tmp/mpl-final-production-run python publication_artifacts/final_production_run/generate_figure_3_timing.py \
+  --results-dir publication_artifacts/final_production_run/results/publication_bundle --output-dir publication_artifacts/final_production_run/figures/full_run \
   --waiting-time 1.0
-MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/generate_figure_4_complex_spectrum.py \
-  --results-dir publication_artifacts/money_run/results/publication_bundle --output-dir publication_artifacts/money_run/figures/full_run \
+MPLCONFIGDIR=/tmp/mpl-final-production-run python publication_artifacts/final_production_run/generate_figure_4_complex_spectrum.py \
+  --results-dir publication_artifacts/final_production_run/results/publication_bundle --output-dir publication_artifacts/final_production_run/figures/full_run \
   --representative-case mixed_same_sign --waiting-time 1.0
-MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/generate_figure_5_parameter_trajectory.py \
-  --results-dir publication_artifacts/money_run/results/publication_bundle --output-dir publication_artifacts/money_run/figures/full_run \
+MPLCONFIGDIR=/tmp/mpl-final-production-run python publication_artifacts/final_production_run/generate_figure_5_parameter_trajectory.py \
+  --results-dir publication_artifacts/final_production_run/results/publication_bundle --output-dir publication_artifacts/final_production_run/figures/full_run \
   --representative-case mixed_same_sign
-MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/generate_figure_6_all_case_spectral_errors.py \
-  --results-dir publication_artifacts/money_run/results/publication_bundle --output-dir publication_artifacts/money_run/figures/full_run
+MPLCONFIGDIR=/tmp/mpl-final-production-run python publication_artifacts/final_production_run/generate_figure_6_all_case_spectral_errors.py \
+  --results-dir publication_artifacts/final_production_run/results/publication_bundle --output-dir publication_artifacts/final_production_run/figures/full_run
 ```
 
 The figure drivers write seven figures as PDF, SVG, and 360-dpi PNG, plus `figure_provenance.json` with source-file hashes. Figures 4–6 also write compact NPZ numerical data; Figure 4 writes a JSON file with the two relative complex errors. Outputs are:

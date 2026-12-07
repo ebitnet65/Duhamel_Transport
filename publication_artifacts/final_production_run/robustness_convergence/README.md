@@ -11,8 +11,8 @@ does not read or overwrite `results/full_run`.
 From the repository root:
 
 ```sh
-MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/robustness_convergence/run_convergence_matrix.py \
-  --output-dir publication_artifacts/money_run/results/robustness_convergence
+MPLCONFIGDIR=/tmp/mpl-final-production-run python publication_artifacts/final_production_run/robustness_convergence/run_convergence_matrix.py \
+  --output-dir publication_artifacts/final_production_run/results/robustness_convergence
 ```
 
 The driver is deterministic and resumable by completed configuration. It

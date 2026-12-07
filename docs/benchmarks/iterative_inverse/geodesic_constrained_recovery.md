@@ -58,7 +58,7 @@ RP and NRP pathway-frame stacks are also parallel transported along this same
 geodesic, and rank, conditioning, and principal-angle diagnostics are saved.
 
 The source inverse benchmark is the `mixed_opposed` noisy run in
-`publication_artifacts/money_run/results/inverse_recovery_n17/`: 17 by 17
+`publication_artifacts/final_production_run/results/inverse_recovery_n17/`: 17 by 17
 frequency grid, 0.2% complex Gaussian noise, seed `20261207`, and nine accepted
 SAKE updates. The recovered endpoint—not the exact truth—is used as the fixed
 geodesic endpoint, matching the practical inverse-recovery setting.
@@ -88,16 +88,16 @@ geodesic endpoint, matching the practical inverse-recovery setting.
 
 ```bash
 MPLCONFIGDIR=/tmp/mpl-geodesic XDG_CACHE_HOME=/tmp/cache-geodesic \
-python publication_artifacts/money_run/run_geodesic_inverse_recovery.py \
-  --results-dir publication_artifacts/money_run/results/inverse_recovery_n17 \
-  --output-dir publication_artifacts/money_run/results/geodesic_inverse_recovery_n17 \
+python publication_artifacts/final_production_run/run_geodesic_inverse_recovery.py \
+  --results-dir publication_artifacts/final_production_run/results/inverse_recovery_n17 \
+  --output-dir publication_artifacts/final_production_run/results/geodesic_inverse_recovery_n17 \
   --vertices 11
 
 MPLCONFIGDIR=/tmp/mpl-geodesic XDG_CACHE_HOME=/tmp/cache-geodesic \
-python publication_artifacts/money_run/plot_geodesic_inverse_recovery.py \
-  --results-dir publication_artifacts/money_run/results/geodesic_inverse_recovery_n17 \
-  --inverse-results-dir publication_artifacts/money_run/results/inverse_recovery_n17 \
-  --output-dir publication_artifacts/money_run/figures/geodesic_inverse_recovery_n17
+python publication_artifacts/final_production_run/plot_geodesic_inverse_recovery.py \
+  --results-dir publication_artifacts/final_production_run/results/geodesic_inverse_recovery_n17 \
+  --inverse-results-dir publication_artifacts/final_production_run/results/inverse_recovery_n17 \
+  --output-dir publication_artifacts/final_production_run/figures/geodesic_inverse_recovery_n17
 ```
 
 The first command writes a JSON diagnostics record and compressed NPZ arrays

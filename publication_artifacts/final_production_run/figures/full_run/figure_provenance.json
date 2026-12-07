@@ -1,5 +1,5 @@
 {
-  "source_results_dir": "publication_artifacts/money_run/results/publication_bundle",
+  "source_results_dir": "publication_artifacts/final_production_run/results/publication_bundle",
   "source_sha256": {
     "money_run_results.json": "ae4127552d5c5b6e6dfb2fc8b23d4a716d44bafa424c98619de498d8415fb83d",
     "money_run_arrays.npz": "6822529cdefc11aab7f5e3997ff5949bafb511418e57313408b49db378f2cbc2"

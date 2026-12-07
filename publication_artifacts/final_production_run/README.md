@@ -101,7 +101,7 @@ MPLCONFIGDIR=/tmp/mpl-final-production-run python publication_artifacts/final_pr
   --results-dir publication_artifacts/final_production_run/results/publication_bundle --output-dir publication_artifacts/final_production_run/figures/full_run
 ```
 
-The figure drivers write seven figures as PDF, SVG, and 360-dpi PNG, plus `figure_provenance.json` with source-file hashes. Figures 4–6 also write compact NPZ numerical data; Figure 4 writes a JSON file with the two relative complex errors. Outputs are:
+The seven matched-benchmark figure drivers write PDF, SVG, and 360-dpi PNG, plus `figure_provenance.json` with source-file hashes. Figures 4–6 also write compact NPZ numerical data; Figure 4 writes a JSON file with the two relative complex errors. Outputs are:
 
 - `figure1_sake_order_convergence`: total order-1/2/3 SAKE spectrum errors and projection floor across cases and waiting times.
 - `figure1b_sake_internal_convergence`: transport-map and pathway-state errors, shown separately because spectral projection and truncation errors may partially cancel.
@@ -110,8 +110,40 @@ The figure drivers write seven figures as PDF, SVG, and 360-dpi PNG, plus `figur
 - `figure4_representative_complex_spectrum`: a 3 × 3 synthetic-target/third-order-SAKE/refinement-8-PT grid with Re, Im, and magnitude columns for one named case and waiting time. The target is the direct synthetic experiment; PT and SAKE use the same reference signals and pathway selection. All rows share signed Re/Im and magnitude scales by component.
 - `figure5_shared_parameter_route`: the prescribed straight interpolation from reference to target in each of the four physical controls. This is not a fitted or accepted-step SAKE parameter trajectory. PT subdivision nodes are marked; SAKE is marked at its endpoint because the third-order expansion does not trace a separate route.
 - `figure6_all_case_spectral_errors`: matched relative complex spectral errors for third-order SAKE and refinement-8 PT over all nine cases and all three waiting times.
+- `figure10_common_start_and_targets`: the common starting model and noisy synthetic targets on the finer 101 × 101 grid; its companion geodesic movie shows real and imaginary spectra at every saved route vertex.
 
 The benchmark writes `money_run_results.json`, `money_run_results.csv`, and `money_run_arrays.npz` under the selected results directory. `progress.json` and a compressed checkpoint are updated after each case and waiting-time slice so an interrupted run can be resumed by the benchmark driver. Use only `status: complete` results for final figures.
+
+## Common-start spectra and geodesic movie
+
+`generate_figure_10_common_start_targets.py` creates an experimentalist-facing
+2 × 2 view from direct complex spectra reevaluated on the 101 × 101 grid. Panel
+A is the common reference model at the representative waiting time
+`t2=1 ps`; panels B–D are the synthetic experimental target at `t2=0.2, 1,
+4 ps`, respectively. The static panels show the absorptive real part of the
+combined RP+NRP response, add complex Gaussian noise at 0.2% of the target RMS
+with seed `20261207`, and use one signed color scale. The movie follows the
+saved 11-vertex endpoint-fixed physical-metric geodesic at `t2=1 ps`, displaying
+real and imaginary parts side by side and annotating each frame with route
+progress and physical parameters. The GIF is always written; an MP4 is also
+encoded when `ffmpeg` is available. A compact NPZ and JSON metadata file record
+the plotted spectra, route, noise, grid, and metric.
+
+Reproduce the figure and movie from the repository root:
+
+```bash
+MPLCONFIGDIR=/tmp/mpl-final-production-run XDG_CACHE_HOME=/tmp/cache-final-production-run \
+python publication_artifacts/final_production_run/generate_figure_10_common_start_targets.py \
+  --n-omega 101 --reference-waiting-time 1.0 --movie-waiting-time 1.0 \
+  --noise-fraction 0.002 --seed 20261207 \
+  --output-dir publication_artifacts/final_production_run/figures/geodesic_spectral_evolution
+```
+
+The saved geodesic is only mildly curved for this recovered endpoint, and the
+static comparison shows waiting-time evolution as well as the difference from
+the common starting prediction. The movie visualizes direct model spectra
+reevaluated at geodesic vertices; it is not a parallel-transport reconstruction
+and it does not interpolate spectra between them.
 
 ## Results from the 101 × 101 run
 

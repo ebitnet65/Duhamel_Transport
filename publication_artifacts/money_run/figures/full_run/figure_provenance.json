@@ -24,12 +24,9 @@
   "representative_case": "mixed_same_sign",
   "representative_waiting_time_actual": 1.0,
   "timing_uncertainty": "IQR from recorded repeated timing samples only when n >= 2; no error bars on deterministic spectral errors",
-  "parallel_transport_guardrail": "PT panels show pathway-frame geometry only, not spectral prediction.",
+  "parallel_transport_spectrum": "Figure 4 contracts the saved refinement-8 path-ordered PT coefficient map with the same reference pathway signals used by SAKE.",
+  "parameter_trajectory_guardrail": "The SAKE and PT calculations share a straight route; PT samples/composes along it, while SAKE evaluates an endpoint expansion.",
   "figures": [
-    "figure1",
-    "figure1b",
-    "figure2",
-    "figure3",
-    "figure4"
+    "figure6"
   ]
 }

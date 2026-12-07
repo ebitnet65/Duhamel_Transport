@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Generate publication figures from the matched dimer transport benchmark.
 
-This driver reads the archived benchmark JSON/NPZ only. It does not rerun the
-Liouvillian or alter benchmark data. Parallel transport is visualized as a
-pathway-frame geometry diagnostic, never as a spectrum predictor.
+Figure 4 uses the archived SAKE/direct spectra and reconstructs a matched
+parallel-transport spectrum by applying the saved PT coefficient map to the
+same reference pathway signals. Figure 5 visualizes the shared control-space
+route and distinguishes PT path nodes from the SAKE endpoint expansion.
 """
 from __future__ import annotations
 
@@ -12,6 +13,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
@@ -26,6 +28,9 @@ DEFAULT_OUTPUT = ROOT / "publication_artifacts/money_run/figures/full_run"
 COLORS = ["#355C7D", "#C06C84", "#6C9A8B", "#E09F3E", "#7A6FA8",
           "#4D908E", "#B56576", "#577590", "#9C6644"]
 ORDER_COLORS = {1: "#4C78A8", 2: "#F2A541", 3: "#2A7F62"}
+
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 9,
@@ -65,6 +70,64 @@ def _save(fig, output: Path, stem: str):
     for suffix, kwargs in (("pdf", {}), ("svg", {}), ("png", {"dpi": 360})):
         fig.savefig(output / f"{stem}.{suffix}", bbox_inches="tight", **kwargs)
     plt.close(fig)
+
+
+def _pt_reconstruction_sweep(metadata, arrays, refinement: int = 8):
+    """Apply saved PT maps to reference RP/NRP pathway signals over the run.
+
+    This mirrors the SAKE contraction ``reference_signals @ T.T @ 1``. The
+    difference is that PT obtains T from the path-ordered product of local
+    polar-overlap maps rather than a third-order Duhamel expansion.
+    """
+    import Liouville_transport_general as general
+    from exciton_dimer_model import exciton_dimer_model
+    from fit_v_system_transport_signal import pathway_signal_grid, pathway_state_grid_matrix
+
+    config = metadata["config"]
+    spec = config["spectroscopy"]
+    omega = arrays["omega_grid"]
+    ref = dict(config["reference_parameters"])
+    ref["temperature"] = 1.0 / ref.pop("beta_12")
+    controls = tuple(general.ControlSpec(name=name, reference_value=ref[name], scale=scale)
+                     for name, scale in zip(config["parameter_order"], config["control_scales"], strict=True))
+    pmap = general.ParameterMap(reference_params=ref, controls=controls)
+    model = exciton_dimer_model()
+    n_case = len(metadata["test_cases"])
+    n_time = len(arrays["waiting_times"])
+    spectra = {sector: np.empty((n_case, n_time, len(omega), len(omega)), dtype=complex)
+               for sector in spec["sectors"]}
+    for time_index, t2_value in enumerate(arrays["waiting_times"]):
+        t2 = float(t2_value)
+        reference_signals_by_sector = {}
+        pathway_counts = {}
+        for sector in spec["sectors"]:
+            candidates = general.canonical_pathways((sector,))
+            state_matrix = pathway_state_grid_matrix(
+                model, pmap, pmap.zero(), omega, omega, candidates,
+                tau2=t2, eta=float(spec["eta"])
+            )
+            indices, _labels, _residuals = general.select_independent_columns(
+                state_matrix, [item.label for item in candidates],
+                rtol=float(config["transport"]["pathway_basis_rtol"]),
+            )
+            pathways = [candidates[index] for index in indices]
+            pathway_counts[sector] = len(pathways)
+            reference_signals_by_sector[sector] = pathway_signal_grid(
+                model, pmap, pmap.zero(), omega, omega, pathways,
+                tau2=t2, eta=float(spec["eta"])
+            )
+        for case_index in range(n_case):
+            for sector in spec["sectors"]:
+                prefix = f"case_{case_index:02d}_t_{time_index:02d}_{sector}_r_{refinement}_transport_"
+                transport = arrays[prefix+"real"] + 1j*arrays[prefix+"imag"]
+                if transport.shape != (pathway_counts[sector], pathway_counts[sector]):
+                    raise ValueError(f"PT map/basis shape mismatch for {sector}: {transport.shape}")
+                coefficients = transport.T @ np.ones(pathway_counts[sector], dtype=complex)
+                spectra[sector][case_index, time_index] = (
+                    reference_signals_by_sector[sector] @ coefficients
+                ).reshape(len(omega), len(omega))
+    spectra["combined"] = spectra["RP"] + spectra["NRP"]
+    return spectra
 
 
 def figure_sake_convergence(metadata, out: Path):
@@ -383,7 +446,8 @@ def _map(ax, data, omega, *, title, cmap="RdBu_r", limit=None, label="response",
     return im
 
 
-def figure_representative_spectrum(metadata, arrays, out: Path, case_id: str, waiting_time: float):
+def figure_representative_spectrum(metadata, arrays, out: Path, case_id: str, waiting_time: float,
+                                   pt_sweep):
     cases = metadata["test_cases"]
     case_ids = [c["case_id"] for c in cases]
     if case_id not in case_ids:
@@ -396,11 +460,14 @@ def figure_representative_spectrum(metadata, arrays, out: Path, case_id: str, wa
     prefix = f"case_{ci:02d}_t_{ti:02d}_"
     direct = arrays[prefix+"direct_combined"]
     sake = arrays[prefix+"sake_order3"]
+    pt = pt_sweep["combined"][ci, ti]
     signed_lim = float(max(np.max(np.abs(direct.real)), np.max(np.abs(direct.imag)),
-                           np.max(np.abs(sake.real)), np.max(np.abs(sake.imag))))
-    magnitude_lim = float(max(np.max(np.abs(direct)), np.max(np.abs(sake))))
+                           np.max(np.abs(sake.real)), np.max(np.abs(sake.imag)),
+                           np.max(np.abs(pt.real)), np.max(np.abs(pt.imag))))
+    magnitude_lim = float(max(np.max(np.abs(direct)), np.max(np.abs(sake)), np.max(np.abs(pt))))
     fig, axes = plt.subplots(3, 3, figsize=(12.2, 10.0), layout="constrained")
-    row_specs = (("Target", direct), ("SAKE order 3", sake), ("Direct", direct))
+    row_specs = (("Synthetic target", direct), ("SAKE · order 3", sake),
+                 ("Parallel transport · 8 segments", pt))
     column_specs = (("Re", "real"), ("Im", "imag"), (r"$|S|$", "abs"))
     signed_mappable = magnitude_mappable = None
     for ir, (row_name, spectrum) in enumerate(row_specs):
@@ -430,15 +497,124 @@ def figure_representative_spectrum(metadata, arrays, out: Path, case_id: str, wa
     fig.colorbar(magnitude_mappable, ax=axes[:, 2].tolist(), shrink=.82,
                  pad=.035, label=r"Magnitude $|S|$")
     row = cases[ci]["waiting_times"][ti]
-    err = row["sake"]["order_3"]["spectrum_error_vs_direct"]
-    fig.suptitle(f"Target and SAKE complex spectra\n"
-                 f"{case_id.replace('_',' ')}, $t_2={t2:g}$, order-3 relative complex error={err:.3e}",
+    err_sake = row["sake"]["order_3"]["spectrum_error_vs_direct"]
+    err_pt = float(np.linalg.norm(pt-direct)/max(np.linalg.norm(direct), 1e-14))
+    np.savez_compressed(out/"figure4_representative_complex_spectrum_data.npz",
+                        omega_grid=omega, target_synthetic=direct, sake_order3=sake,
+                        parallel_transport_refinement8=pt,
+                        sake_residual=sake-direct, parallel_transport_residual=pt-direct)
+    (out/"figure4_representative_complex_spectrum_metrics.json").write_text(
+        json.dumps({"case_id": case_id, "waiting_time": t2, "frequency_points": int(len(omega)),
+                    "sake_order": 3, "parallel_transport_refinement": 8,
+                    "relative_complex_l2_error_sake": float(err_sake),
+                    "relative_complex_l2_error_parallel_transport": err_pt,
+                    "target_definition": "direct combined RP+NRP synthetic spectrum",
+                    "parallel_transport_definition": "reference RP/NRP pathway signals contracted with the saved path-ordered PT coefficient map"},
+                   indent=2)+"\n", encoding="utf-8")
+    fig.suptitle(f"Matched complex-spectrum reconstructions\n"
+                 f"{case_id.replace('_',' ')}, $t_2={t2:g}$, relative errors: SAKE-3={err_sake:.3e}, PT-8={err_pt:.3e}",
                  fontweight="bold")
     fig.text(.5, -.012,
-             "Target and Direct rows show the same direct target evaluation; SAKE order 3 is shown between them. "
-             "All Re/Im panels share one signed scale, and all |S| panels share one magnitude scale.",
+             "Target is the direct synthetic experimental spectrum. SAKE uses the third-order Duhamel map; "
+             "PT uses the path-ordered polar-overlap map at refinement 8. Shared scales within each component.",
              ha="center", fontsize=8)
     _save(fig, out, "figure4_representative_complex_spectrum")
+
+
+def figure_all_case_spectral_errors(metadata, arrays, out: Path, pt_sweep):
+    """Compare third-order SAKE and PT reconstruction errors on all cases."""
+    case_ids = [case["case_id"] for case in metadata["test_cases"]]
+    times = np.asarray(arrays["waiting_times"], dtype=float)
+    direct = np.stack([
+        np.stack([arrays[f"case_{ci:02d}_t_{ti:02d}_direct_combined"] for ti in range(len(times))])
+        for ci in range(len(case_ids))
+    ])
+    sake = np.stack([
+        np.stack([arrays[f"case_{ci:02d}_t_{ti:02d}_sake_order3"] for ti in range(len(times))])
+        for ci in range(len(case_ids))
+    ])
+    denominator = np.maximum(np.linalg.norm(direct, axis=(-2, -1)), 1e-14)
+    sake_error = np.linalg.norm(sake-direct, axis=(-2, -1))/denominator
+    pt_error = np.linalg.norm(pt_sweep["combined"]-direct, axis=(-2, -1))/denominator
+    np.savez_compressed(out/"figure6_all_case_spectral_error_data.npz",
+                        case_ids=np.asarray(case_ids), waiting_times=times,
+                        relative_complex_l2_error_sake_order3=sake_error,
+                        relative_complex_l2_error_pt_refinement8=pt_error,
+                        pt_spectra=pt_sweep["combined"])
+    fig, axes = plt.subplots(1, len(times), figsize=(13.2, 5.2), sharey=True)
+    fig.subplots_adjust(top=.79, bottom=.27, left=.075, right=.99, wspace=.08)
+    x = np.arange(len(case_ids))
+    width = .38
+    legend_handles = None
+    for ti, ax in enumerate(axes):
+        sake_bars = ax.bar(x-width/2, sake_error[:, ti], width, label="SAKE order 3", color="#2A7F62")
+        pt_bars = ax.bar(x+width/2, pt_error[:, ti], width, label="Parallel transport, 8 segments",
+                         color="#C06C84")
+        if legend_handles is None:
+            legend_handles = (sake_bars[0], pt_bars[0])
+        ax.set_yscale("log")
+        ax.set_title(f"$t_2={times[ti]:g}$")
+        ax.set_xticks(x, case_ids, rotation=55, ha="right")
+        ax.grid(axis="y", alpha=.2)
+    axes[0].set_ylabel("Relative complex $L^2$ error vs synthetic target")
+    fig.legend(legend_handles, ("SAKE order 3", "Parallel transport, 8 segments"),
+               frameon=False, loc="upper center", bbox_to_anchor=(.5, .94), ncol=2)
+    fig.suptitle("Matched spectral reconstruction error across the full test set",
+                 fontweight="bold", y=.99)
+    _save(fig, out, "figure6_all_case_spectral_errors")
+
+
+def figure_parameter_trajectory(metadata, out: Path, case_id: str):
+    """Show the common reference-to-target route and each method's sampling."""
+    cases = metadata["test_cases"]
+    case_ids = [case["case_id"] for case in cases]
+    if case_id not in case_ids:
+        raise ValueError(f"Representative case {case_id!r} absent; choose from {case_ids}")
+    case = cases[case_ids.index(case_id)]
+    config = metadata["config"]
+    parameter_names = config["parameter_order"]
+    reference = config["reference_parameters"]
+    displacement = np.asarray(case["scaled_displacement"], dtype=float)
+    scales = np.asarray(config["control_scales"], dtype=float)
+    target_values = np.asarray([reference[name] for name in parameter_names]) + scales*displacement
+    start_values = np.asarray([reference[name] for name in parameter_names])
+    fraction = np.linspace(0.0, 1.0, 101)
+    path_values = start_values[None, :] + fraction[:, None]*(target_values-start_values)[None, :]
+    pt_nodes = np.linspace(0.0, 1.0, 9)
+    np.savez_compressed(out/"figure5_parameter_space_trajectory_data.npz",
+                        parameter_order=np.asarray(parameter_names), path_fraction=fraction,
+                        path_parameters=path_values, pt_node_fractions=pt_nodes,
+                        initial_parameters=start_values, target_parameters=target_values,
+                        scaled_displacement=displacement, control_scales=scales)
+    names = {
+        "J_12": r"$J_{12}$",
+        "k_12": r"$k_{12}$",
+        "gamma_phi_1": r"$\gamma_{\phi,1}$",
+        "gamma_phi_2": r"$\gamma_{\phi,2}$",
+    }
+    fig, axes = plt.subplots(2, 2, figsize=(9.4, 6.4), layout="constrained")
+    for index, ax in enumerate(axes.flat):
+        name = parameter_names[index]
+        ax.plot(fraction, path_values[:, index], color="#355C7D", lw=2)
+        ax.scatter(pt_nodes, start_values[index] + pt_nodes*(target_values[index]-start_values[index]),
+                   s=17, color="#C06C84", zorder=3, label="PT nodes (8 segments)")
+        ax.scatter([1.0], [target_values[index]], marker="D", s=36, color="#2A7F62", zorder=4,
+                   label="SAKE order-3 endpoint")
+        ax.scatter([0.0], [start_values[index]], marker="o", s=28, color="#355C7D", zorder=4,
+                   label="Reference / initial guess")
+        ax.set_ylabel(names.get(name, name))
+        ax.set_xlabel("Path fraction $s$")
+        ax.grid(alpha=.2)
+    handles, labels = axes.flat[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False,
+               bbox_to_anchor=(.5, 1.06))
+    fig.suptitle(f"Shared parameter-space route: reference to {case_id.replace('_',' ')}",
+                 fontweight="bold")
+    fig.text(.5, -.01,
+             "Both methods use the same straight route in scaled controls. PT composes local maps at path nodes; "
+             "SAKE evaluates its third-order expansion at the endpoint (it does not trace a separate route).",
+             ha="center", fontsize=8)
+    _save(fig, out, "figure5_parameter_space_trajectory")
 
 
 def main(argv=None, *, selected_figure=None):
@@ -447,7 +623,7 @@ def main(argv=None, *, selected_figure=None):
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--representative-case", default="mixed_same_sign")
     parser.add_argument("--waiting-time", type=float, default=1.0)
-    parser.add_argument("--figure", choices=("all", "figure1", "figure1b", "figure2", "figure3", "figure4"),
+    parser.add_argument("--figure", choices=("all", "figure1", "figure1b", "figure2", "figure3", "figure4", "figure5", "figure6"),
                         default="all", help="Generate one figure or the complete figure set")
     args = parser.parse_args(argv)
     if selected_figure is not None:
@@ -459,15 +635,21 @@ def main(argv=None, *, selected_figure=None):
             raise ValueError(f"missing or non-finite required array {name}")
     if not np.all(np.isfinite(arrays["omega_grid"])):
         raise ValueError("frequency grid has non-finite values")
+    selected = ("figure1", "figure1b", "figure2", "figure3", "figure4", "figure5", "figure6") if args.figure == "all" else (args.figure,)
+    pt_sweep = (_pt_reconstruction_sweep(metadata, arrays, refinement=8)
+                if any(name in selected for name in ("figure4", "figure6")) else None)
     generators = {
         "figure1": lambda: figure_sake_convergence(metadata, args.output_dir),
         "figure1b": lambda: figure_sake_internal_convergence(metadata, args.output_dir),
         "figure2": lambda: figure_pt_refinement(metadata, args.output_dir, args.waiting_time),
         "figure3": lambda: figure_timing(metadata, args.output_dir, args.waiting_time),
         "figure4": lambda: figure_representative_spectrum(metadata, arrays, args.output_dir,
-                                                            args.representative_case, args.waiting_time),
+                                                            args.representative_case, args.waiting_time, pt_sweep),
+        "figure5": lambda: figure_parameter_trajectory(metadata, args.output_dir,
+                                                         args.representative_case),
+        "figure6": lambda: figure_all_case_spectral_errors(metadata, arrays, args.output_dir,
+                                                             pt_sweep),
     }
-    selected = list(generators) if args.figure == "all" else [args.figure]
     for figure_name in selected:
         generators[figure_name]()
     hashes = {}
@@ -483,7 +665,8 @@ def main(argv=None, *, selected_figure=None):
         "representative_waiting_time_actual": float(arrays["waiting_times"][int(np.argmin(
             np.abs(arrays["waiting_times"]-args.waiting_time)))]),
         "timing_uncertainty": "IQR from recorded repeated timing samples only when n >= 2; no error bars on deterministic spectral errors",
-        "parallel_transport_guardrail": "PT panels show pathway-frame geometry only, not spectral prediction.",
+        "parallel_transport_spectrum": "Figure 4 contracts the saved refinement-8 path-ordered PT coefficient map with the same reference pathway signals used by SAKE.",
+        "parameter_trajectory_guardrail": "The SAKE and PT calculations share a straight route; PT samples/composes along it, while SAKE evaluates an endpoint expansion.",
         "figures": selected,
     }
     provenance_path = args.output_dir/"figure_provenance.json"

@@ -28,7 +28,7 @@ The shared controls are \((J_{12},k_{12},\gamma_{\phi,1},\gamma_{\phi,2})\), exp
 ## What the methods mean
 
 - **Autodiff SAKE** forms first-, second-, and third-order Duhamel transport coefficient maps from the reference pathway basis. Its spectral predictions are compared with direct target-model complex spectra. Reported error separates total spectrum error from the pathway-basis projection floor.
-- **Parallel transport (PT)** transports the gauge-aligned pathway frame along the same straight route in the scaled four-control space. It reports refinement, subspace rotation, frame conditioning, and Gram/unitarity diagnostics. PT is a pathway-frame geometry calculation; it is **not** treated as a spectrum predictor.
+- **Parallel transport (PT)** transports the gauge-aligned pathway frame along the same straight route in the scaled four-control space. It reports refinement, subspace rotation, frame conditioning, and Gram/unitarity diagnostics. Figure 4 additionally contracts the saved refinement-8 path-ordered PT coefficient map with the same reference RP/NRP pathway signals used by SAKE, yielding a matched PT spectrum prediction.
 - **Timing** retains raw repeated samples. The plot shows medians with interquartile ranges only for repeated SAKE predictions and PT map compositions when at least two samples exist. Cold single-shot derivative/chart/frame setup times are marked or summarized without uncertainty bars. The measured stages have different outputs and should not be read as a direct speed contest between equivalent algorithms.
 - **Dense-grid evaluation** reuses the same Liouvillian, waiting-time propagator, and one-frequency resolvents across pixels. This is algebraically identical to pointwise pathway evaluation; a 4 × 4 RP/NRP comparison gave zero maximum absolute difference for both complex signals and weighted pathway states. The run record stores hashes of the shared numerical implementation files alongside the benchmark driver and manifest.
 
@@ -92,15 +92,22 @@ MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/generate_
 MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/generate_figure_4_complex_spectrum.py \
   --results-dir publication_artifacts/money_run/results/publication_bundle --output-dir publication_artifacts/money_run/figures/full_run \
   --representative-case mixed_same_sign --waiting-time 1.0
+MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/generate_figure_5_parameter_trajectory.py \
+  --results-dir publication_artifacts/money_run/results/publication_bundle --output-dir publication_artifacts/money_run/figures/full_run \
+  --representative-case mixed_same_sign
+MPLCONFIGDIR=/tmp/mpl-money-run python publication_artifacts/money_run/generate_figure_6_all_case_spectral_errors.py \
+  --results-dir publication_artifacts/money_run/results/publication_bundle --output-dir publication_artifacts/money_run/figures/full_run
 ```
 
-The figure driver writes five figures as PDF, SVG, and 360-dpi PNG, plus `figure_provenance.json` with source-file hashes. Outputs are:
+The figure drivers write seven figures as PDF, SVG, and 360-dpi PNG, plus `figure_provenance.json` with source-file hashes. Figures 4–6 also write compact NPZ numerical data; Figure 4 writes a JSON file with the two relative complex errors. Outputs are:
 
 - `figure1_sake_order_convergence`: total order-1/2/3 SAKE spectrum errors and projection floor across cases and waiting times.
 - `figure1b_sake_internal_convergence`: transport-map and pathway-state errors, shown separately because spectral projection and truncation errors may partially cancel.
 - `figure2_parallel_transport_refinement`: PT frame-map convergence, principal angles, frame conditioning, and numerical preservation.
 - `figure3_timing_comparison`: repeated online timings and measured setup stages, with uncertainty only from actual repeats.
-- `figure4_representative_complex_spectrum`: a 3 × 3 target/SAKE/direct grid with Re, Im, and magnitude columns for one named case and waiting time. Target and Direct rows intentionally repeat the direct target evaluation; signed and magnitude panels use shared scales by column.
+- `figure4_representative_complex_spectrum`: a 3 × 3 synthetic-target/third-order-SAKE/refinement-8-PT grid with Re, Im, and magnitude columns for one named case and waiting time. The target is the direct synthetic experiment; PT and SAKE use the same reference signals and pathway selection. All rows share signed Re/Im and magnitude scales by component.
+- `figure5_parameter_space_trajectory`: the shared straight route from reference/initial guess to target in each of the four physical controls. PT subdivision nodes are marked; SAKE is marked at its endpoint because the third-order expansion does not trace a separate route.
+- `figure6_all_case_spectral_errors`: matched relative complex spectral errors for third-order SAKE and refinement-8 PT over all nine cases and all three waiting times.
 
 The benchmark writes `money_run_results.json`, `money_run_results.csv`, and `money_run_arrays.npz` under the selected results directory. `progress.json` and a compressed checkpoint are updated after each case and waiting-time slice so an interrupted run can be resumed by the benchmark driver. Use only `status: complete` results for final figures.
 
@@ -121,8 +128,10 @@ The completed run covers all nine cases at all three waiting times. At the refer
 
 The (J_{12}) and mixed-opposed cases are least representable in the reference pathway span. Increasing SAKE order reduces the truncation error substantially, but does not remove that span limit. This is why the total spectral error and projection floor are plotted separately. PT local unitarity error stayed below (2.8\times10^{-15}), and cumulative Gram error below (2.0\times10^{-14}) across all endpoints and refinements.
 
+The matched PT spectrum is formed with the same reference pathway signals and endpoint contraction as SAKE, replacing the third-order Duhamel coefficient matrix with the saved path-ordered polar-overlap map at eight route segments. Across the 24 non-reference case/waiting-time comparisons, median relative complex error was 7.94% for SAKE order 3 and 13.81% for PT; SAKE had lower error in all 24 comparisons. At the reference point both reproduce the reference to floating-point precision. These results compare this fixed third-order expansion with this finite-step PT reconstruction; they do not establish a universal ranking of the methods.
+
 For this machine, median direct target evaluation was 2.39 s per case/waiting-time slice, while order-3 SAKE evaluation after chart setup was 0.117 ms. The six 101-grid SAKE chart builds took 157–163 s each. These timings have different amortization and outputs: the online SAKE number excludes chart setup, and PT timings measure frame construction/map composition rather than spectrum prediction. The run used Python 3.13.5, NumPy 2.1.3, JAX 0.11.0 on macOS arm64.
 
 ## Interpretation limits
 
-The plotted spectral errors are deterministic truncation and basis-representation errors, not experimental uncertainty. Timing intervals describe repeated wall-time variation on the recorded machine, not scientific confidence intervals; the driver only draws IQR bars when at least two repeats are present. PT diagnostics depend on the selected pathway stage, frequency grid, inner product, pathway ordering, and straight route specified in the manifest. Any route/frame result should be reported with those conventions. The figures compare methods on matched cases while preserving their different mathematical outputs.
+The plotted spectral errors are deterministic truncation and basis-representation errors, not experimental uncertainty. Timing intervals describe repeated wall-time variation on the recorded machine, not scientific confidence intervals; the driver only draws IQR bars when at least two repeats are present. PT diagnostics and its spectral contraction depend on the selected pathway stage, frequency grid, inner product, pathway ordering, endpoint contraction, refinement, and straight route specified in the manifest. The trajectory figure shows the common route: PT composes its connection along sampled nodes, while SAKE evaluates an endpoint Taylor/Duhamel map and does not define a distinct parameter-space curve.

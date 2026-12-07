@@ -1,0 +1,11 @@
+{
+  "case_id": "mixed_same_sign",
+  "waiting_time": 1.0,
+  "frequency_points": 101,
+  "sake_order": 3,
+  "parallel_transport_refinement": 8,
+  "relative_complex_l2_error_sake": 0.1030943620632188,
+  "relative_complex_l2_error_parallel_transport": 0.18077076716473528,
+  "target_definition": "direct combined RP+NRP synthetic spectrum",
+  "parallel_transport_definition": "reference RP/NRP pathway signals contracted with the saved path-ordered PT coefficient map"
+}

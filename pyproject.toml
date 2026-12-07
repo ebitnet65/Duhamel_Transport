@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sake-dt"
+version = "0.2.0"
+description = "Differentiable Duhamel transport for Liouville-space spectroscopy"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "SAKE-DT contributors" }]
+keywords = ["nonlinear spectroscopy", "Liouvillian", "automatic differentiation", "Duhamel transport"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+autodiff = ["jax>=0.4.20"]
+plot = ["matplotlib>=3.7"]
+notebooks = ["jupyterlab>=4", "ipykernel>=6", "matplotlib>=3.7", "nbformat>=5", "pandas>=2"]
+test = ["pytest>=7", "matplotlib>=3.7"]
+all = ["jax>=0.4.20", "matplotlib>=3.7", "jupyterlab>=4", "ipykernel>=6", "nbformat>=5", "pandas>=2", "pytest>=7"]
+
+[tool.setuptools]
+packages = ["sake_dt"]
+py-modules = [
+  "Liouville_autodiff",
+  "Liouville_covariant_transport",
+  "Liouville_duhamel",
+  "Liouville_geodesics",
+  "Liouville_pathway_parallel_transport",
+  "Liouville_transport_expansion",
+  "Liouville_transport_general",
+  "dimer_acquisition_truth",
+  "dimer_covariant_geometry",
+  "dimer_endpoint_inversion",
+  "dimer_spectral_observable",
+  "demo_dimer_duhamel_transport",
+  "exciton_dimer_autodiff",
+  "exciton_dimer_model",
+  "fit_v_system_transport_signal",
+  "spectral_observability",
+  "test_v_system_general",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+python_files = ["test_*.py"]

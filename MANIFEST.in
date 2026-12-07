@@ -1,0 +1,9 @@
+include README.md
+include CITATION.cff
+include fit_v_system_transport_signal.py test_v_system_general.py demo_dimer_duhamel_transport.py
+include fit_sake_dimer_iterative.py prepare_sake_dimer_derivatives.py benchmark_sake_accuracy_timing.py plot_sake_multi_target_recovery.py
+recursive-include notebooks *.ipynb
+recursive-include docs *.md *.json
+recursive-include publication_artifacts/money_run *.py *.json
+recursive-include publication_artifacts/money_run/results/inverse_recovery_n17 *.json *.npz
+recursive-include publication_artifacts/money_run/results/geodesic_inverse_recovery_n17 *.json *.npz

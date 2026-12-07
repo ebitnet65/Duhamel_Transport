@@ -9,6 +9,30 @@ This checkout is the isolated `codex/bloch-geometry-autodiff` development line
 for covariant SAKE. The publication branches `codex/sake-autodiff-dimer` and
 `codex/jcp3-finite-difference` are preserved unchanged.
 
+## Installable package and paper notebooks
+
+The repository can be installed in editable mode with its core numerical,
+autodiff, plotting, and notebook dependencies:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[all]"
+jupyter lab notebooks/
+```
+
+The public import namespace is `sake_dt`; established module-level imports
+remain available for existing calculations. Start with
+`notebooks/01_model_and_signal_demo.ipynb`, then see
+[`notebooks/README.md`](notebooks/README.md) for the notebook sequence.
+Notebooks 05--07 document the paper's four-control synthetic inverse
+recovery, fixed-endpoint state--generator-metric route comparison, and direct
+versus SAKE/PT spectral reconstructions. They load saved benchmark data by
+default; set the run switches in the notebooks to repeat the longer
+calculations. Package structure and dependencies are described in
+[`docs/distributable-package.md`](docs/distributable-package.md).
+
 ## Covariant Geometry Test Branch
 
 The optical Bloch amplitude-damping model provides the analytic reference for

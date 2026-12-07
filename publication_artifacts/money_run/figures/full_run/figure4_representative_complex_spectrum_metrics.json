@@ -5,7 +5,11 @@
   "sake_order": 3,
   "parallel_transport_refinement": 8,
   "relative_complex_l2_error_sake": 0.1030943620632188,
-  "relative_complex_l2_error_parallel_transport": 0.18077076716473528,
+  "relative_complex_l2_error_parallel_transport": 0.10132445027078739,
   "target_definition": "direct combined RP+NRP synthetic spectrum",
-  "parallel_transport_definition": "reference RP/NRP pathway signals contracted with the saved path-ordered PT coefficient map"
+  "parallel_transport_definition": "reference RP/NRP signals contracted with the PT map converted from orthonormal polar-frame coordinates to raw pathway coordinates",
+  "pt_state_projection_errors": [
+    0.10316247180136033,
+    0.1076121381662119
+  ]
 }

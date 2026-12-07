@@ -75,9 +75,10 @@ def _save(fig, output: Path, stem: str):
 def _pt_reconstruction_sweep(metadata, arrays, refinement: int = 8):
     """Apply saved PT maps to reference RP/NRP pathway signals over the run.
 
-    This mirrors the SAKE contraction ``reference_signals @ T.T @ 1``. The
-    difference is that PT obtains T from the path-ordered product of local
-    polar-overlap maps rather than a third-order Duhamel expansion.
+    PT produces a map between orthonormal polar-frame coordinates. Convert it
+    to the raw pathway coordinates used by the reference signals first. For
+    raw frames ``F=QH`` and aligned endpoint ``Q_target T_PT``, the map is
+    ``A = H0^{-1} T_PT^† H_target``; the target signal uses ``A @ 1``.
     """
     import Liouville_transport_general as general
     from exciton_dimer_model import exciton_dimer_model
@@ -96,11 +97,16 @@ def _pt_reconstruction_sweep(metadata, arrays, refinement: int = 8):
     n_time = len(arrays["waiting_times"])
     spectra = {sector: np.empty((n_case, n_time, len(omega), len(omega)), dtype=complex)
                for sector in spec["sectors"]}
+    coefficient_maps = np.empty((n_case, n_time, len(spec["sectors"]), 3, 3), dtype=complex)
+    state_projection_errors = np.empty((n_case, n_time, len(spec["sectors"])), dtype=float)
     for time_index, t2_value in enumerate(arrays["waiting_times"]):
         t2 = float(t2_value)
         reference_signals_by_sector = {}
+        reference_frames_by_sector = {}
+        reference_metric_factors = {}
+        pathways_by_sector = {}
         pathway_counts = {}
-        for sector in spec["sectors"]:
+        for sector_index, sector in enumerate(spec["sectors"]):
             candidates = general.canonical_pathways((sector,))
             state_matrix = pathway_state_grid_matrix(
                 model, pmap, pmap.zero(), omega, omega, candidates,
@@ -112,21 +118,53 @@ def _pt_reconstruction_sweep(metadata, arrays, refinement: int = 8):
             )
             pathways = [candidates[index] for index in indices]
             pathway_counts[sector] = len(pathways)
+            pathways_by_sector[sector] = pathways
+            reference_frames_by_sector[sector] = pathway_state_grid_matrix(
+                model, pmap, pmap.zero(), omega, omega, pathways,
+                tau2=t2, eta=float(spec["eta"])
+            )
+            _u0, _s0, vh0 = np.linalg.svd(reference_frames_by_sector[sector], full_matrices=False)
+            reference_metric_factors[sector] = (
+                vh0.conj().T @ np.diag(_s0) @ vh0
+            )
             reference_signals_by_sector[sector] = pathway_signal_grid(
                 model, pmap, pmap.zero(), omega, omega, pathways,
                 tau2=t2, eta=float(spec["eta"])
             )
         for case_index in range(n_case):
-            for sector in spec["sectors"]:
+            displacement = np.asarray(metadata["test_cases"][case_index]["scaled_displacement"], dtype=float)
+            for sector_index, sector in enumerate(spec["sectors"]):
                 prefix = f"case_{case_index:02d}_t_{time_index:02d}_{sector}_r_{refinement}_transport_"
                 transport = arrays[prefix+"real"] + 1j*arrays[prefix+"imag"]
                 if transport.shape != (pathway_counts[sector], pathway_counts[sector]):
                     raise ValueError(f"PT map/basis shape mismatch for {sector}: {transport.shape}")
-                coefficients = transport.T @ np.ones(pathway_counts[sector], dtype=complex)
+                endpoint_frame = pathway_state_grid_matrix(
+                    model, pmap, displacement, omega, omega,
+                    pathways_by_sector[sector],
+                    tau2=t2, eta=float(spec["eta"])
+                )
+                # PT acts in the orthonormal polar-frame gauge Q, while the
+                # pathway signal vector is in the raw basis F=QH. Convert the
+                # frame map back to raw reference-pathway coordinates first.
+                _ut, st, vht = np.linalg.svd(endpoint_frame, full_matrices=False)
+                endpoint_metric_factor = vht.conj().T @ np.diag(st) @ vht
+                raw_map = np.linalg.solve(
+                    reference_metric_factors[sector],
+                    transport.conj().T @ endpoint_metric_factor,
+                )
+                coefficient_maps[case_index, time_index, sector_index] = raw_map
+                reconstructed_frame = reference_frames_by_sector[sector] @ raw_map
+                state_projection_errors[case_index, time_index, sector_index] = float(
+                    np.linalg.norm(endpoint_frame-reconstructed_frame)
+                    / max(np.linalg.norm(endpoint_frame), 1e-14)
+                )
+                coefficients = raw_map @ np.ones(pathway_counts[sector], dtype=complex)
                 spectra[sector][case_index, time_index] = (
                     reference_signals_by_sector[sector] @ coefficients
                 ).reshape(len(omega), len(omega))
     spectra["combined"] = spectra["RP"] + spectra["NRP"]
+    spectra["raw_coefficient_maps"] = coefficient_maps
+    spectra["state_projection_errors"] = state_projection_errors
     return spectra
 
 
@@ -502,21 +540,24 @@ def figure_representative_spectrum(metadata, arrays, out: Path, case_id: str, wa
     np.savez_compressed(out/"figure4_representative_complex_spectrum_data.npz",
                         omega_grid=omega, target_synthetic=direct, sake_order3=sake,
                         parallel_transport_refinement8=pt,
-                        sake_residual=sake-direct, parallel_transport_residual=pt-direct)
+                        sake_residual=sake-direct, parallel_transport_residual=pt-direct,
+                        pt_raw_pathway_coefficient_maps=pt_sweep["raw_coefficient_maps"][ci, ti],
+                        pt_state_projection_errors=pt_sweep["state_projection_errors"][ci, ti])
     (out/"figure4_representative_complex_spectrum_metrics.json").write_text(
         json.dumps({"case_id": case_id, "waiting_time": t2, "frequency_points": int(len(omega)),
                     "sake_order": 3, "parallel_transport_refinement": 8,
                     "relative_complex_l2_error_sake": float(err_sake),
                     "relative_complex_l2_error_parallel_transport": err_pt,
                     "target_definition": "direct combined RP+NRP synthetic spectrum",
-                    "parallel_transport_definition": "reference RP/NRP pathway signals contracted with the saved path-ordered PT coefficient map"},
+                    "parallel_transport_definition": "reference RP/NRP signals contracted with the PT map converted from orthonormal polar-frame coordinates to raw pathway coordinates",
+                    "pt_state_projection_errors": pt_sweep["state_projection_errors"][ci, ti].tolist()},
                    indent=2)+"\n", encoding="utf-8")
     fig.suptitle(f"Matched complex-spectrum reconstructions\n"
                  f"{case_id.replace('_',' ')}, $t_2={t2:g}$, relative errors: SAKE-3={err_sake:.3e}, PT-8={err_pt:.3e}",
                  fontweight="bold")
     fig.text(.5, -.012,
-             "Target is the direct synthetic experimental spectrum. SAKE uses the third-order Duhamel map; "
-             "PT uses the path-ordered polar-overlap map at refinement 8. Shared scales within each component.",
+             "Target is the direct synthetic experiment. SAKE uses the third-order Duhamel map; PT converts its "
+             "refinement-8 polar-frame map to raw pathway coordinates before contraction. Shared component scales.",
              ha="center", fontsize=8)
     _save(fig, out, "figure4_representative_complex_spectrum")
 
@@ -540,7 +581,9 @@ def figure_all_case_spectral_errors(metadata, arrays, out: Path, pt_sweep):
                         case_ids=np.asarray(case_ids), waiting_times=times,
                         relative_complex_l2_error_sake_order3=sake_error,
                         relative_complex_l2_error_pt_refinement8=pt_error,
-                        pt_spectra=pt_sweep["combined"])
+                        pt_spectra=pt_sweep["combined"],
+                        pt_raw_pathway_coefficient_maps=pt_sweep["raw_coefficient_maps"],
+                        pt_state_projection_errors=pt_sweep["state_projection_errors"])
     fig, axes = plt.subplots(1, len(times), figsize=(13.2, 5.2), sharey=True)
     fig.subplots_adjust(top=.79, bottom=.27, left=.075, right=.99, wspace=.08)
     x = np.arange(len(case_ids))
@@ -581,7 +624,7 @@ def figure_parameter_trajectory(metadata, out: Path, case_id: str):
     fraction = np.linspace(0.0, 1.0, 101)
     path_values = start_values[None, :] + fraction[:, None]*(target_values-start_values)[None, :]
     pt_nodes = np.linspace(0.0, 1.0, 9)
-    np.savez_compressed(out/"figure5_parameter_space_trajectory_data.npz",
+    np.savez_compressed(out/"figure5_shared_parameter_route_data.npz",
                         parameter_order=np.asarray(parameter_names), path_fraction=fraction,
                         path_parameters=path_values, pt_node_fractions=pt_nodes,
                         initial_parameters=start_values, target_parameters=target_values,
@@ -614,7 +657,7 @@ def figure_parameter_trajectory(metadata, out: Path, case_id: str):
              "Both methods use the same straight route in scaled controls. PT composes local maps at path nodes; "
              "SAKE evaluates its third-order expansion at the endpoint (it does not trace a separate route).",
              ha="center", fontsize=8)
-    _save(fig, out, "figure5_parameter_space_trajectory")
+    _save(fig, out, "figure5_shared_parameter_route")
 
 
 def main(argv=None, *, selected_figure=None):
@@ -665,7 +708,7 @@ def main(argv=None, *, selected_figure=None):
         "representative_waiting_time_actual": float(arrays["waiting_times"][int(np.argmin(
             np.abs(arrays["waiting_times"]-args.waiting_time)))]),
         "timing_uncertainty": "IQR from recorded repeated timing samples only when n >= 2; no error bars on deterministic spectral errors",
-        "parallel_transport_spectrum": "Figure 4 contracts the saved refinement-8 path-ordered PT coefficient map with the same reference pathway signals used by SAKE.",
+        "parallel_transport_spectrum": "Figure 4 converts the saved refinement-8 polar-frame map to raw pathway coordinates before contracting the reference signals used by SAKE.",
         "parameter_trajectory_guardrail": "The SAKE and PT calculations share a straight route; PT samples/composes along it, while SAKE evaluates an endpoint expansion.",
         "figures": selected,
     }

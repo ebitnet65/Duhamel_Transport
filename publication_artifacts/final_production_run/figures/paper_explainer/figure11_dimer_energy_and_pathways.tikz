@@ -18,16 +18,17 @@
 % Four-level energy scheme. Energies are already scaled by E0=ħω0, with
 % the uncoupled site-1 transition frequency ω0=1 in the benchmark.
 \node[anchor=west,font=\bfseries\small] at (0,5.35) {(a) Four-level dimer; energy in units of $E_0=\hbar\omega_0$};
-\draw[->,gray] (.65,.12)--(.65,3.65) node[above,font=\scriptsize] {$E/E_0$};
+\draw[->,gray] (1.00,.46)--(1.00,3.65) node[above,font=\scriptsize] {$E/E_0$};
 % Common horizontal energy axis makes the optical transitions nearly vertical.
-\draw[groundstate,level] (1.05,.25)--(7.75,.25);
-\draw[excitonstate,level] (1.05,1.55)--(7.75,1.55);
-\draw[excitonstate,level] (1.05,2.05)--(7.75,2.05);
-\draw[biexcitonstate,level] (1.05,3.35)--(7.75,3.35);
-\node[groundstate,anchor=east,font=\scriptsize] at (1.0,.25) {$|00\rangle,\;0$};
-\node[excitonstate,anchor=east,font=\scriptsize] at (1.0,1.55) {$|e_-\rangle$};
-\node[excitonstate,anchor=east,font=\scriptsize] at (1.0,2.05) {$|e_+\rangle$};
-\node[biexcitonstate,anchor=east,font=\scriptsize] at (1.0,3.35) {$|11\rangle$};
+\draw[groundstate,level] (1.12,.25)--(7.75,.25);
+\draw[excitonstate,level] (1.12,1.55)--(7.75,1.55);
+\draw[excitonstate,level] (1.12,2.05)--(7.75,2.05);
+\draw[biexcitonstate,level] (1.12,3.35)--(7.75,3.35);
+\node[groundstate,anchor=east,font=\scriptsize] at (.86,.25) {$|00\rangle$};
+\node[groundstate,anchor=center,font=\scriptsize] at (1.00,.25) {$0$};
+\node[excitonstate,anchor=east,font=\scriptsize] at (.86,1.55) {$|e_-\rangle$};
+\node[excitonstate,anchor=east,font=\scriptsize] at (.86,2.05) {$|e_+\rangle$};
+\node[biexcitonstate,anchor=east,font=\scriptsize] at (.86,3.35) {$|11\rangle$};
 \draw[->,pulseplus,line width=.85pt] (2.70,.30)--(2.70,1.50)
   node[midway,right,font=\scriptsize] {$\mu_{g-}$};
 \draw[->,pulseplus,line width=.85pt] (4.05,.30)--(4.05,2.00)

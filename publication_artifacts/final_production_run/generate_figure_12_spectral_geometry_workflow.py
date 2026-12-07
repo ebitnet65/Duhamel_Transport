@@ -9,7 +9,9 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from scipy.optimize import minimize
 
 ROOT = Path(__file__).resolve().parents[2]
 COLORS={"navy":"#27445d","blue":"#377eb8","green":"#16816d",
@@ -57,44 +59,109 @@ def panel_fit(ax):
 
 
 def panel_geometry(ax):
-    ax.set_xlim(0,1); ax.set_ylim(0,1); ax.axis("off")
-    ax.set_title("B · A model manifold gives meaning to directions and transport",
-                 loc="left",fontweight="bold",fontsize=11,pad=9)
-    # Abstract two-dimensional surface.
-    ax.plot([.07,.25,.43,.62,.82,.96],[.15,.13,.2,.17,.23,.19],color="#b4c1ca",lw=1.0)
-    ax.plot([.10,.23,.40,.57,.74,.91],[.56,.71,.62,.77,.66,.81],color="#b4c1ca",lw=1.0)
-    for k in range(5):
-        x=.12+k*.17
-        ax.plot([x,x+.12],[.55-.02*k,.15+.025*k],color="#d7e0e5",lw=.75)
-        ax.plot([x,x+.12],[.55-.02*k,.7+.02*((k%2)*2-1)],color="#d7e0e5",lw=.75)
-    # Two routes with common endpoints: optimization path and model geodesic.
-    p0=(.12,.27); p1=(.90,.63)
-    xs=[.12,.25,.39,.53,.69,.90]; ys=[.27,.33,.48,.43,.58,.63]
-    ax.plot(xs,ys,color=COLORS["orange"],lw=2.1,marker="o",ms=3.2,label="accepted SAKE updates")
-    ax.plot([p0[0],.29,.47,.66,.90],[p0[1],.40,.47,.55,p1[1]],color=COLORS["green"],lw=2,
-            ls="--",label="fixed-endpoint geodesic")
-    ax.scatter([p0[0],p1[0]],[p0[1],p1[1]],s=28,c=[COLORS["navy"],"#b64b4b"],zorder=5)
-    # Tangent basis and its parallel-transported copy.
-    ax.annotate("",xy=(.28,.44),xytext=(.18,.48),arrowprops={"arrowstyle":"-|>","color":COLORS["blue"],"lw":1.7})
-    ax.annotate("",xy=(.96,.77),xytext=(.84,.81),arrowprops={"arrowstyle":"-|>","color":COLORS["purple"],"lw":1.7})
-    ax.annotate("",xy=(.95,.55),xytext=(.90,.63),arrowprops={"arrowstyle":"-|>","color":COLORS["purple"],"lw":1.7})
-    ax.text(.075,.19,r"$\lambda_0$",fontsize=8)
-    ax.text(.895,.67,r"$\lambda^*$",fontsize=8)
-    ax.text(.49,.86,r"Embed each physical model as $\Phi(\lambda)$; its local metric $G=(D\Phi)^T D\Phi$ measures model change.",
-            ha="center",fontsize=8.1,color=COLORS["navy"])
-    ax.legend(loc="upper center",bbox_to_anchor=(.5,.77),ncol=2,frameon=False,fontsize=7.6)
-    box(ax,(.035,.015),.44,.105,
-        "Pathway-frame transport: align response bases\nwhen comparing RP/NRP pathway coefficients.",
-        "#edf4f8",fontsize=7.3)
-    box(ax,(.525,.015),.44,.105,
-        "Covariant transport: compare tangent directions;\na geodesic is a fixed-endpoint route on model space.",
-        "#eef6f1",fontsize=7.3)
+    ax.set_title("B · Segmented SAKE route and surface geodesic share endpoints",
+                 loc="left",fontweight="bold",fontsize=11,pad=5)
+    # Ellipsoidal hemisphere is a schematic embedding of a two-control model
+    # manifold. Height is a drawing coordinate, not a third physical control.
+    a, b, c = 1.25, 1.0, .72
+    theta = np.linspace(0, np.pi/2, 36)
+    phi = np.linspace(0, 2*np.pi, 72)
+    TH, PH = np.meshgrid(theta, phi)
+    X = a*np.sin(TH)*np.cos(PH)
+    Y = b*np.sin(TH)*np.sin(PH)
+    Z = c*np.cos(TH)
+    ax.plot_surface(X, Y, Z, color="#a9c8d8", edgecolor="#7895a5",
+                    linewidth=.22, alpha=.50, rstride=4, cstride=8,
+                    antialiased=True, shade=True)
+
+    def surface(q):
+        q = np.asarray(q, dtype=float)
+        x, y = q[..., 0], q[..., 1]
+        radicand = np.maximum(0.0, 1.0-(x/a)**2-(y/b)**2)
+        return np.stack((x, y, c*np.sqrt(radicand)), axis=-1)
+
+    start = np.array([-1.00, -.45])
+    target = np.array([.75, .55])
+    sake_controls = np.array([start, [-.70, -.65], [-.35, -.75],
+                              [.10, -.55], [.48, .70], [.73, .62], target])
+    sake_xyz = surface(sake_controls)
+
+    # Minimize the discrete path energy on the ellipsoid with fixed endpoints.
+    # This produces an approximate surface geodesic for the schematic.
+    def angles(q):
+        x, y = q
+        theta_q = np.arcsin(np.sqrt((x/a)**2+(y/b)**2))
+        phi_q = np.arctan2(y/b, x/a)
+        return theta_q, phi_q
+
+    (th0, ph0), (th1, ph1) = angles(start), angles(target)
+    dphi = (ph1-ph0+np.pi) % (2*np.pi)-np.pi
+    ph1 = ph0+dphi
+    nseg = 36
+    t = np.linspace(0.0, 1.0, nseg+1)
+    initial = np.column_stack((th0+(th1-th0)*t, ph0+(ph1-ph0)*t))
+    def from_angles(values):
+        th, ph = values[..., 0], values[..., 1]
+        return np.stack((a*np.sin(th)*np.cos(ph),
+                         b*np.sin(th)*np.sin(ph), c*np.cos(th)), axis=-1)
+
+    def energy(flat):
+        path_angles = initial.copy()
+        path_angles[1:-1] = flat.reshape((-1, 2))
+        xyz = from_angles(path_angles)
+        steps = np.diff(xyz, axis=0)
+        return nseg*np.sum(steps*steps)
+
+    bounds = [(1e-5, np.pi/2-1e-5),
+              (min(ph0, ph1)-.4, max(ph0, ph1)+.4)] * (nseg-1)
+    optimized = minimize(energy, initial[1:-1].ravel(), method="L-BFGS-B",
+                         bounds=bounds, options={"maxiter":1200,"ftol":1e-12})
+    geodesic_angles = initial.copy()
+    geodesic_angles[1:-1] = optimized.x.reshape((-1, 2))
+    geodesic_xyz = from_angles(geodesic_angles)
+
+    ax.plot(sake_xyz[:,0], sake_xyz[:,1], sake_xyz[:,2], color=COLORS["orange"],
+            lw=2.8, marker="o", ms=3.6, mec="white", mew=.5,
+            label="Segmented SAKE path (schematic)", zorder=6)
+    ax.plot(geodesic_xyz[:,0], geodesic_xyz[:,1], geodesic_xyz[:,2],
+            color=COLORS["green"], lw=2.8, ls="--",
+            label="Surface geodesic (schematic)", zorder=7)
+    p0, p1 = surface(np.vstack((start,target)))
+    ax.scatter(*p0, s=48, c=COLORS["navy"], edgecolor="white", linewidth=.8,
+               depthshade=False, zorder=9)
+    ax.scatter(*p1, s=48, c="#b64b4b", edgecolor="white", linewidth=.8,
+               depthshade=False, zorder=9)
+    ax.text(p0[0]-.18, p0[1]-.20, p0[2]+.08, "initial",
+            fontsize=7.7, color=COLORS["navy"])
+    ax.text(p1[0]+.06, p1[1]+.08, p1[2]+.06, "target",
+            fontsize=7.7, color="#8f3434")
+
+    ax.set_xlabel(r"Control $q_1$", labelpad=1)
+    ax.set_ylabel(r"Control $q_2$", labelpad=1)
+    ax.set_zlabel("Embedding height\n(schematic)", labelpad=1, fontsize=8)
+    ax.set_xlim(-a,a); ax.set_ylim(-b,b); ax.set_zlim(0,c*1.15)
+    ax.set_box_aspect((1.45,1.15,.78))
+    ax.view_init(elev=27, azim=-56)
+    ax.tick_params(labelsize=7, pad=0)
+    for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
+        axis.pane.set_facecolor((1.0,1.0,1.0,.10))
+        axis.pane.set_edgecolor("#d7e0e5")
+        axis._axinfo["grid"]["color"] = (.73,.78,.82,.32)
+        axis._axinfo["grid"]["linewidth"] = .55
+    ax.legend(loc="upper left", bbox_to_anchor=(.02,.94), ncol=2,
+              frameon=True, framealpha=.9, fontsize=8)
+    ax.text2D(.53,.94,"Same initial and target models; routes differ between them.",
+              transform=ax.transAxes,ha="center",va="center",fontsize=8,
+              color=COLORS["navy"])
 
 
 def generate(out:Path):
     plt.rcParams.update({"font.size":9,"pdf.fonttype":42,"ps.fonttype":42})
-    fig,axs=plt.subplots(2,1,figsize=(11.5,8.0),layout="constrained",gridspec_kw={"height_ratios":[.85,1.15]})
-    panel_fit(axs[0]); panel_geometry(axs[1])
+    fig=plt.figure(figsize=(11.5,8.0),layout="constrained")
+    grid=fig.add_gridspec(2,1,height_ratios=[.85,1.25])
+    top=fig.add_subplot(grid[0])
+    bottom=fig.add_subplot(grid[1],projection="3d")
+    panel_fit(top); panel_geometry(bottom)
     fig.suptitle("From nonlinear spectra to a refined open-system model",fontweight="bold",fontsize=13)
     out.mkdir(parents=True,exist_ok=True)
     stem="figure12_spectral_refinement_and_model_geometry"
@@ -104,7 +171,8 @@ def generate(out:Path):
     plt.close(fig)
     (out/f"{stem}_data.json").write_text(json.dumps({
         "panel_A":"Parameter-dependent Hamiltonian and collapse operators feed a differentiable Liouvillian; automatic derivatives inserted by Duhamel expansion guide trial updates, with acceptance based on direct complex-spectrum residual.",
-        "panel_B":"The state-generator framework embeds model points and induces a metric; pathway-frame parallel transport and covariant tangent transport are distinct operations.",
+        "panel_B":"A schematic ellipsoid hemisphere parameterized by two controls q1 and q2; the plotted height is a schematic embedding coordinate, not a third physical control. A segmented SAKE route and a numerically energy-minimized surface geodesic connect the same initial and target models.",
+        "illustrative_control_endpoints":{"initial":[-1.0,-0.45],"target":[0.75,0.55]},
         "benchmark_metric":"Pullback Euclidean metric of normalized Hamiltonian H/omega_ref and Lindblad jump operators C/sqrt(omega_ref). This is the metric used for the reported geodesic, not a claim that this benchmark uses the full state-plus-Liouvillian embedding.",
         "route_solver":"The reported geodesic is obtained by discrete path-energy minimization with fixed endpoints; the Christoffel equations provide the continuous covariant formulation.",
         "spectral_target":"Complex RP+NRP spectra at multiple waiting times."

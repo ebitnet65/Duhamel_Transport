@@ -16,7 +16,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.colors import TwoSlopeNorm
+from matplotlib.colors import Normalize, TwoSlopeNorm
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -363,17 +363,24 @@ def figure_timing(metadata, out: Path, representative_time: float):
     _save(fig, out, "figure3_timing_comparison")
 
 
-def _map(ax, data, omega, *, title, cmap="RdBu_r", limit=None, label="response"):
+def _map(ax, data, omega, *, title, cmap="RdBu_r", limit=None, label="response",
+         absolute=False, show_colorbar=True):
     lim = float(limit if limit is not None else np.max(np.abs(data)))
     lim = max(lim, 1e-15)
-    im = ax.imshow(data, origin="lower", interpolation="nearest", cmap=cmap,
+    norm = Normalize(vmin=0, vmax=lim) if absolute else TwoSlopeNorm(vmin=-lim, vcenter=0, vmax=lim)
+    values = np.abs(data) if absolute else data
+    im = ax.imshow(values, origin="lower", interpolation="nearest",
+                   cmap="magma" if absolute else cmap,
                    extent=[omega[0], omega[-1], omega[0], omega[-1]], aspect="equal",
-                   norm=TwoSlopeNorm(vmin=-lim, vcenter=0, vmax=lim))
-    ax.set_title(title, loc="left", fontweight="semibold")
+                   norm=norm)
+    if title:
+        ax.set_title(title, loc="center", fontweight="semibold")
     ax.set_xlabel(r"excitation frequency $\omega_1$")
     ax.set_ylabel(r"emission frequency $\omega_3$")
-    cb = plt.colorbar(im, ax=ax, fraction=.046, pad=.035)
-    cb.ax.tick_params(labelsize=7); cb.set_label(label, fontsize=7)
+    if show_colorbar:
+        cb = plt.colorbar(im, ax=ax, fraction=.046, pad=.035)
+        cb.ax.tick_params(labelsize=7); cb.set_label(label, fontsize=7)
+    return im
 
 
 def figure_representative_spectrum(metadata, arrays, out: Path, case_id: str, waiting_time: float):
@@ -389,26 +396,47 @@ def figure_representative_spectrum(metadata, arrays, out: Path, case_id: str, wa
     prefix = f"case_{ci:02d}_t_{ti:02d}_"
     direct = arrays[prefix+"direct_combined"]
     sake = arrays[prefix+"sake_order3"]
-    residual = sake-direct
-    spectral_lim = float(max(np.max(np.abs(direct.real)), np.max(np.abs(direct.imag)),
-                             np.max(np.abs(sake.real)), np.max(np.abs(sake.imag))))
-    residual_lim = float(max(np.max(np.abs(residual.real)), np.max(np.abs(residual.imag))))
-    fig, axes = plt.subplots(2, 3, figsize=(12.2, 7.4), layout="constrained")
-    _map(axes[0,0], direct.real, omega, title="A · Direct target spectrum · Re", limit=spectral_lim)
-    _map(axes[0,1], direct.imag, omega, title="B · Direct target spectrum · Im", limit=spectral_lim)
-    _map(axes[0,2], sake.real, omega, title="C · SAKE order 3 · Re", limit=spectral_lim)
-    _map(axes[1,0], sake.imag, omega, title="D · SAKE order 3 · Im", limit=spectral_lim)
-    _map(axes[1,1], residual.real, omega, title="E · SAKE − direct · Re", limit=residual_lim,
-         label="complex response residual")
-    _map(axes[1,2], residual.imag, omega, title="F · SAKE − direct · Im", limit=residual_lim,
-         label="complex response residual")
+    signed_lim = float(max(np.max(np.abs(direct.real)), np.max(np.abs(direct.imag)),
+                           np.max(np.abs(sake.real)), np.max(np.abs(sake.imag))))
+    magnitude_lim = float(max(np.max(np.abs(direct)), np.max(np.abs(sake))))
+    fig, axes = plt.subplots(3, 3, figsize=(12.2, 10.0), layout="constrained")
+    row_specs = (("Target", direct), ("SAKE order 3", sake), ("Direct", direct))
+    column_specs = (("Re", "real"), ("Im", "imag"), (r"$|S|$", "abs"))
+    signed_mappable = magnitude_mappable = None
+    for ir, (row_name, spectrum) in enumerate(row_specs):
+        for ic, (column_name, component) in enumerate(column_specs):
+            if component == "real":
+                values = spectrum.real
+                mappable = _map(axes[ir, ic], values, omega,
+                                title=column_name if ir == 0 else "",
+                                limit=signed_lim, show_colorbar=False)
+                signed_mappable = mappable if signed_mappable is None else signed_mappable
+            elif component == "imag":
+                values = spectrum.imag
+                mappable = _map(axes[ir, ic], values, omega,
+                                title=column_name if ir == 0 else "",
+                                limit=signed_lim, show_colorbar=False)
+                signed_mappable = mappable if signed_mappable is None else signed_mappable
+            else:
+                mappable = _map(axes[ir, ic], spectrum, omega,
+                                title=column_name if ir == 0 else "",
+                                limit=magnitude_lim, absolute=True, show_colorbar=False)
+                magnitude_mappable = mappable if magnitude_mappable is None else magnitude_mappable
+        axes[ir, 0].set_ylabel(f"{row_name}\nemission frequency $\\omega_3$")
+        axes[ir, 1].set_ylabel("")
+        axes[ir, 2].set_ylabel("")
+    fig.colorbar(signed_mappable, ax=axes[:, :2].ravel().tolist(), shrink=.82,
+                 pad=.018, label="Response (Re, Im)")
+    fig.colorbar(magnitude_mappable, ax=axes[:, 2].tolist(), shrink=.82,
+                 pad=.035, label=r"Magnitude $|S|$")
     row = cases[ci]["waiting_times"][ti]
     err = row["sake"]["order_3"]["spectrum_error_vs_direct"]
-    fig.suptitle(f"Representative complex spectrum and SAKE residual\n"
+    fig.suptitle(f"Target and SAKE complex spectra\n"
                  f"{case_id.replace('_',' ')}, $t_2={t2:g}$, order-3 relative complex error={err:.3e}",
                  fontweight="bold")
     fig.text(.5, -.012,
-             "SAKE is the spectral reconstruction method in this comparison. Parallel transport reports pathway-frame geometry only and is not plotted as a spectrum.",
+             "Target and Direct rows show the same direct target evaluation; SAKE order 3 is shown between them. "
+             "All Re/Im panels share one signed scale, and all |S| panels share one magnitude scale.",
              ha="center", fontsize=8)
     _save(fig, out, "figure4_representative_complex_spectrum")
 

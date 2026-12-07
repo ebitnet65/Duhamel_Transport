@@ -100,7 +100,7 @@ The figure driver writes five figures as PDF, SVG, and 360-dpi PNG, plus `figure
 - `figure1b_sake_internal_convergence`: transport-map and pathway-state errors, shown separately because spectral projection and truncation errors may partially cancel.
 - `figure2_parallel_transport_refinement`: PT frame-map convergence, principal angles, frame conditioning, and numerical preservation.
 - `figure3_timing_comparison`: repeated online timings and measured setup stages, with uncertainty only from actual repeats.
-- `figure4_representative_complex_spectrum`: direct and order-3 SAKE real/imaginary spectra and residuals for one named case and waiting time.
+- `figure4_representative_complex_spectrum`: a 3 × 3 target/SAKE/direct grid with Re, Im, and magnitude columns for one named case and waiting time. Target and Direct rows intentionally repeat the direct target evaluation; signed and magnitude panels use shared scales by column.
 
 The benchmark writes `money_run_results.json`, `money_run_results.csv`, and `money_run_arrays.npz` under the selected results directory. `progress.json` and a compressed checkpoint are updated after each case and waiting-time slice so an interrupted run can be resumed by the benchmark driver. Use only `status: complete` results for final figures.
 

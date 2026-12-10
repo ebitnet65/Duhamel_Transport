@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "study": "synthetic four-parameter inverse recovery with physical-metric geodesic route",
+  "repository": "ebitnet65/Duhamel_Transport",
+  "branch": "codex/spectral-sensitivity-model-discrimination",
+  "calculation_commits": [
+    "640d7a0",
+    "70dcbba"
+  ],
+  "data_status": "synthetic benchmark; no experimental measurement was fitted",
+  "source_configuration": "publication_artifacts/final_production_run/test_cases.json",
+  "source_inverse_result": "publication_artifacts/final_production_run/results/inverse_recovery_n17/inverse_recovery.json",
+  "implementation": {
+    "inverse_driver": "publication_artifacts/final_production_run/run_synthetic_inverse_recovery.py",
+    "geodesic_driver": "publication_artifacts/final_production_run/run_geodesic_inverse_recovery.py",
+    "figure_driver": "publication_artifacts/final_production_run/plot_geodesic_inverse_recovery.py",
+    "geodesic_solver": "Liouville_geodesics.solve_discrete_geodesic",
+    "parallel_transport": "Liouville_pathway_parallel_transport.parallel_transport_pathway_frames"
+  },
+  "model": {
+    "basis": ["|00>", "|10>", "|01>", "|11>"],
+    "hamiltonian_controls": ["J_12"],
+    "dissipative_controls": ["k_12", "gamma_phi_1", "gamma_phi_2"],
+    "fixed_parameters": {
+      "omega_1": 1.0,
+      "omega_2": 1.18,
+      "anharmonicity": -0.06,
+      "gamma_1": 0.03,
+      "gamma_2": 0.004,
+      "beta_12": 2.5,
+      "mu_1": 1.0,
+      "mu_2": 1.0,
+      "mu_esa_scale": 1.0
+    },
+    "parameter_order": ["J_12", "k_12", "gamma_phi_1", "gamma_phi_2"],
+    "control_scales": [0.04, 0.01, 0.015, 0.015],
+    "initial_parameters": {
+      "J_12": 0.035,
+      "k_12": 0.006,
+      "gamma_phi_1": 0.008,
+      "gamma_phi_2": 0.012
+    },
+    "truth_parameters": {
+      "J_12": 0.025,
+      "k_12": 0.009,
+      "gamma_phi_1": 0.00425,
+      "gamma_phi_2": 0.01575
+    },
+    "recovered_parameters": {
+      "J_12": 0.024992949809058196,
+      "k_12": 0.00899731015197629,
+      "gamma_phi_1": 0.004250495030757277,
+      "gamma_phi_2": 0.015744349426074774
+    }
+  },
+  "synthetic_spectroscopy": {
+    "truth_case": "mixed_opposed",
+    "waiting_times": [0.2, 1.0, 4.0],
+    "frequency_range": [0.82, 1.36],
+    "n_frequency_points_per_axis": 17,
+    "linewidth_eta": 0.02,
+    "complex_sectors": ["RP", "NRP", "RP+NRP"],
+    "pathway_stage": "after_G3",
+    "noise": {
+      "type": "independent Gaussian real and imaginary components",
+      "fraction_of_target_complex_rms": 0.002,
+      "standard_deviation_per_real_or_imag_component": 1.6312277642664597,
+      "seed": 20261207
+    },
+    "relative_complex_residual_initial": 0.2985864201436791,
+    "relative_complex_residual_recovered_direct": 0.002746191527920368,
+    "accepted_sake_updates": 9
+  },
+  "geodesic": {
+    "endpoint_source": "fixed recovered endpoint from the noisy joint-time inverse fit",
+    "meaning": "post-fit minimum-distance route; it does not constrain the endpoint optimizer",
+    "metric": {
+      "kind": "pullback Euclidean metric on dimensionless Hamiltonian and Lindblad jump-operator embedding",
+      "embedding": "Phi(q)=(H/omega_ref,C_1/sqrt(omega_ref),...,C_m/sqrt(omega_ref))",
+      "metric_tensor": "G_munu=Re[(partial_mu Phi)^dagger(partial_nu Phi)]",
+      "reference_frequency": 1.09,
+      "control_coordinates": "dimensionless scaled displacements q from baseline",
+      "independent_of_waiting_time_and_spectral_noise": true
+    },
+    "path_energy_continuum": "E=1/2 integral_0^1 qdot^T G(q) qdot ds",
+    "path_energy_discrete": "E_N=(N/2) sum_i Delta_q_i^T G((q_i+q_(i+1))/2) Delta_q_i",
+    "principal_mesh": {
+      "vertices": 11,
+      "geodesic_energy": 0.0011409908325235472,
+      "coordinate_straight_energy": 0.0011467287837954843,
+      "relative_energy_reduction": 0.005003756208983808,
+      "optimizer_iterations": 31,
+      "optimizer_function_evaluations": 1221,
+      "solve_seconds": 1.4670799160376191,
+      "maximum_metric_condition_number": 9.015494012511008,
+      "minimum_metric_determinant": 2.1953073463996632e-09
+    },
+    "mesh_refinement": {
+      "vertices": 21,
+      "geodesic_energy": 0.001141122765855275,
+      "coordinate_straight_energy": 0.0011469199976543976,
+      "relative_energy_reduction": 0.005054608700675397,
+      "optimizer_iterations": 73,
+      "optimizer_function_evaluations": 6006,
+      "solve_seconds": 15.468893417157233
+    },
+    "interpretation": "modest metric curvature; endpoint residual is unchanged and route residual curves are similar"
+  },
+  "parallel_transport": {
+    "evaluated_on": "11-vertex geodesic route",
+    "retained_pathways_per_sector_and_waiting_time": 3,
+    "full_frame_rank_all_locations": true,
+    "full_adjacent_overlap_rank_all_locations": true,
+    "maximum_principal_angle_radians": 0.02262152311207231,
+    "maximum_frame_condition_number": 95.03917047283655
+  },
+  "artifacts": {
+    "numerical_diagnostics": "geodesic_inverse_recovery.json",
+    "machine_arrays": "geodesic_inverse_recovery_arrays.npz",
+    "mesh_diagnostics": "geodesic_mesh_convergence.json",
+    "figure_stem": "publication_artifacts/final_production_run/figures/geodesic_inverse_recovery_n17/figure9_geodesic_inverse_recovery",
+    "figure_formats": ["pdf", "svg", "png"],
+    "technical_report": "docs/benchmarks/iterative_inverse/article_calculation_manifest.md"
+  },
+  "validation": {
+    "python_byte_compilation": "passed for both geodesic production scripts",
+    "finite_saved_paths_and_spectra": "passed",
+    "saved_endpoint_consistency": "passed",
+    "endpoint_spectral_residual_consistency": "passed",
+    "parallel_transport_frame_and_overlap_rank": "passed",
+    "figure_visual_inspection": "passed",
+    "full_test_suite": "not run"
+  },
+  "limitations": [
+    "one synthetic truth case and one noise seed",
+    "17 by 17 exploratory frequency grid",
+    "endpoint optimizer is not constrained to the geodesic family",
+    "metric choice is explicit but not unique",
+    "no experimental data analysis"
+  ],
+  "reproduction": {
+    "geodesic": "python publication_artifacts/final_production_run/run_geodesic_inverse_recovery.py --results-dir publication_artifacts/final_production_run/results/inverse_recovery_n17 --output-dir publication_artifacts/final_production_run/results/geodesic_inverse_recovery_n17 --vertices 11",
+    "figure": "python publication_artifacts/final_production_run/plot_geodesic_inverse_recovery.py --results-dir publication_artifacts/final_production_run/results/geodesic_inverse_recovery_n17 --inverse-results-dir publication_artifacts/final_production_run/results/inverse_recovery_n17 --output-dir publication_artifacts/final_production_run/figures/geodesic_inverse_recovery_n17"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "source_results_dir": "publication_artifacts/final_production_run/results/publication_bundle",
+  "source_sha256": {
+    "money_run_results.json": "ae4127552d5c5b6e6dfb2fc8b23d4a716d44bafa424c98619de498d8415fb83d",
+    "money_run_arrays.npz": "6822529cdefc11aab7f5e3997ff5949bafb511418e57313408b49db378f2cbc2"
+  },
+  "study": "matched SU(2)xSU(2) pathway parallel transport versus autodiff SAKE",
+  "case_ids": [
+    "reference",
+    "J_plus",
+    "J_minus",
+    "transfer_plus",
+    "transfer_minus",
+    "site1_dephasing_plus",
+    "site2_dephasing_plus",
+    "mixed_same_sign",
+    "mixed_opposed"
+  ],
+  "waiting_times": [
+    0.2,
+    1.0,
+    4.0
+  ],
+  "representative_case": "mixed_same_sign",
+  "representative_waiting_time_actual": 1.0,
+  "timing_uncertainty": "IQR from recorded repeated timing samples only when n >= 2; no error bars on deterministic spectral errors",
+  "parallel_transport_spectrum": "Figure 4 converts the saved refinement-8 polar-frame map to raw pathway coordinates before contracting the reference signals used by SAKE.",
+  "parameter_trajectory_guardrail": "The SAKE and PT calculations share a straight route; PT samples/composes along it, while SAKE evaluates an endpoint expansion.",
+  "figures": [
+    "figure1",
+    "figure1b",
+    "figure2",
+    "figure3",
+    "figure4",
+    "figure5",
+    "figure6"
+  ]
+}

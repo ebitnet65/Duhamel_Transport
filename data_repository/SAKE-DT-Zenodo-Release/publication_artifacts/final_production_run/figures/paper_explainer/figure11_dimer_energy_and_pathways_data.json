@@ -1,0 +1,33 @@
+{
+  "figure": "figure11_dimer_energy_and_pathways",
+  "source": "publication_artifacts/final_production_run/figures/paper_explainer/figure11_dimer_energy_and_pathways.tikz",
+  "editable_format": "TikZ included directly by the manuscript",
+  "reference_frequency": "uncoupled site-1 exciton frequency omega_0 = 1",
+  "energy_units": "E/(hbar omega_0)",
+  "time_units": "tau_j = omega_0 t_j; all numerical input values unchanged",
+  "states": {
+    "g": "|00>",
+    "e": "one-exciton eigenstates |e_->, |e_+>",
+    "f": "|11>"
+  },
+  "pathways": [
+    "RP* GSB",
+    "RP* SE",
+    "RP* ESA",
+    "NRP* GSB",
+    "NRP* SE",
+    "NRP* ESA"
+  ],
+  "diagram_convention": "complex-conjugate contributions: ket and bra swapped, RWA field signs reversed, time increases upward, outgoing phase-matched signal points left after pulse 3",
+  "energy_labels": {
+    "one_exciton": "omega_pm = (omega_1+omega_2)/2 +/- sqrt(((omega_2-omega_1)/2)^2 + J_12^2)",
+    "biexciton": "omega_1 + omega_2 + U",
+    "equal_site_limit": "omega_0 +/- J_12 and 2 omega_0 + U"
+  },
+  "model_parameters": {
+    "omega_1_over_omega_0": 1.0,
+    "omega_2_over_omega_0": 1.18,
+    "J_12_over_omega_0": 0.035,
+    "U_over_omega_0": -0.06
+  }
+}

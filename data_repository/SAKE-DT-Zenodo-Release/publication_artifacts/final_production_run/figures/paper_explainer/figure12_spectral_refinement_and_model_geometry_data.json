@@ -1,0 +1,96 @@
+{
+  "panel_A": "Parameter-dependent Hamiltonian and collapse operators feed a differentiable Liouvillian; automatic derivatives inserted by Duhamel expansion guide trial updates, with acceptance based on direct complex-spectrum residual.",
+  "panel_B": "An ellipsoid hemisphere parameterized by two controls q1 and q2; the plotted height is a schematic embedding coordinate, not a third physical control. A segmented SAKE route and the numerically shortest fixed-endpoint surface geodesic connect the same initial and target models.",
+  "illustrative_control_endpoints": {
+    "initial": [
+      -1.0,
+      -0.45
+    ],
+    "target": [
+      0.75,
+      0.55
+    ]
+  },
+  "benchmark_metric": "Pullback Euclidean metric of normalized Hamiltonian H/omega_ref and Lindblad jump operators C/sqrt(omega_ref). This is the metric used for the reported geodesic, not a claim that this benchmark uses the full state-plus-Liouvillian embedding.",
+  "route_solver": "The reported geodesic is obtained by multistart discrete path-energy minimization with fixed endpoints. Winding and pole/rim initializations are compared; the selected branch is refined with analytic gradients. This is a numerical approximation to the continuous shortest geodesic.",
+  "geodesic_diagnostics": {
+    "discretization_segments": 96,
+    "minimum_discrete_energy": 4.856516937605086,
+    "surface_path_length": 2.2037506518361605,
+    "closest_control_radius_to_pole": 0.1332231201073306,
+    "closest_approach_point": [
+      -0.06500121114192181,
+      0.11628947622728175,
+      0.7141342628408991
+    ],
+    "maximum_embedding_height": 0.7143781208974603,
+    "best_initialization": "azimuth winding 0",
+    "successful_multistart_count": 6,
+    "multistart_candidates": [
+      {
+        "name": "azimuth winding -2",
+        "energy": 19.797906343033844,
+        "length": 2.2169199010319405,
+        "success": false,
+        "gradient_norm": 19.646478156656585
+      },
+      {
+        "name": "azimuth winding -1",
+        "energy": 8.761388497498043,
+        "length": 2.2173500812766678,
+        "success": false,
+        "gradient_norm": 7.948361670749522
+      },
+      {
+        "name": "azimuth winding 0",
+        "energy": 4.856516937605086,
+        "length": 2.2037506518361605,
+        "success": true,
+        "gradient_norm": 1.2575692255141164e-05
+      },
+      {
+        "name": "azimuth winding 1",
+        "energy": 4.920031321279554,
+        "length": 2.217409395568733,
+        "success": true,
+        "gradient_norm": 0.9322547436053112
+      },
+      {
+        "name": "azimuth winding 2",
+        "energy": 9.490310644544287,
+        "length": 2.218499934545484,
+        "success": false,
+        "gradient_norm": 8.088939784148776
+      },
+      {
+        "name": "toward pole",
+        "energy": 4.856516937662526,
+        "length": 2.2037506519047265,
+        "success": true,
+        "gradient_norm": 1.1293027410711374e-05
+      },
+      {
+        "name": "mild pole",
+        "energy": 4.856516937751257,
+        "length": 2.203750651864131,
+        "success": true,
+        "gradient_norm": 1.0669472625229633e-05
+      },
+      {
+        "name": "mild rim",
+        "energy": 4.856516937708656,
+        "length": 2.2037506519430514,
+        "success": true,
+        "gradient_norm": 5.228774988289973e-05
+      },
+      {
+        "name": "toward rim",
+        "energy": 4.856516937670003,
+        "length": 2.2037506519168066,
+        "success": true,
+        "gradient_norm": 1.352097689767782e-05
+      }
+    ]
+  },
+  "spectral_target": "Complex RP+NRP spectra at multiple waiting times."
+}

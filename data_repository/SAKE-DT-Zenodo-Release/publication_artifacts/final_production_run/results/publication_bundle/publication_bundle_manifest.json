@@ -1,0 +1,20 @@
+{
+  "case_count": 9,
+  "case_waiting_time_slices": 27,
+  "n_omega": 101,
+  "omission_reason": "Intermediate aligned PT frame stacks are recomputable and not used by the figures. All spectra, SAKE orders, PT transport maps, principal angles, frequency grid, and metadata metrics/timings are retained. The full source archive remains in the original results directory.",
+  "omitted_array_count": 432,
+  "omitted_array_pattern": "*_aligned_frame_{real,imag}.npy",
+  "packed_sha256": {
+    "money_run_arrays.npz": "6822529cdefc11aab7f5e3997ff5949bafb511418e57313408b49db378f2cbc2",
+    "money_run_results.json": "ae4127552d5c5b6e6dfb2fc8b23d4a716d44bafa424c98619de498d8415fb83d"
+  },
+  "retained_array_count": 1460,
+  "schema_version": 1,
+  "source_results": "publication_artifacts/final_production_run/results/full_run",
+  "source_sha256": {
+    "money_run_arrays.npz": "066bcf7e2b869001af00382e333fa69c538d393050dc5a546e09caade452410e",
+    "money_run_results.json": "ae4127552d5c5b6e6dfb2fc8b23d4a716d44bafa424c98619de498d8415fb83d"
+  },
+  "status": "complete"
+}

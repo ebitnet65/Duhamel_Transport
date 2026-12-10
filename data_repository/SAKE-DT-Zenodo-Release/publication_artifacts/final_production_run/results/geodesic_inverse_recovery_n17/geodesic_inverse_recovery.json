@@ -1,0 +1,143 @@
+{
+  "status": "complete",
+  "study": "geodesic-constrained route for four-parameter synthetic inverse recovery",
+  "source_inverse_results": "publication_artifacts/final_production_run/results/inverse_recovery_n17",
+  "truth_case": "mixed_opposed",
+  "metric": {
+    "definition": "pullback Euclidean metric of the dimensionless Hamiltonian and Lindblad jump-operator embedding (H/omega_ref, C/sqrt(omega_ref))",
+    "omega_ref": 1.0899999999999999,
+    "coordinate_units": "dimensionless scaled controls from the inverse manifest",
+    "normalization": "Hamiltonian divided by mean site transition frequency and every collapse operator divided by its square root; all ambient coordinates are dimensionless",
+    "role": "intrinsic physical-model geometry; independent of waiting-time spectral information"
+  },
+  "endpoint_source": "fixed recovered endpoint of the same noisy inverse fit",
+  "start_lambda": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "endpoint_lambda": [
+    -0.2501762547735452,
+    0.2997310151976291,
+    -0.24996699794951494,
+    0.24962329507165168
+  ],
+  "vertices": 11,
+  "discrete_geodesic_energy": 0.0011409908325235472,
+  "linear_path_energy": 0.0011467287837954843,
+  "relative_energy_reduction": 0.005003756208983808,
+  "optimizer_iterations": 31,
+  "optimizer_function_evaluations": 1221,
+  "geodesic_solve_seconds": 1.4670799160376191,
+  "maximum_metric_condition_number": 9.015494012511008,
+  "minimum_metric_determinant": 2.1953073463996632e-09,
+  "maximum_scaled_coordinate_deviation_from_linear": [
+    9.991338775772185e-08,
+    0.00756058731137732,
+    0.00979544620065756,
+    0.004231733937126281
+  ],
+  "relative_direct_spectral_error_at_endpoint": 0.002746191527920368,
+  "relative_direct_spectral_error_along_geodesic": [
+    0.2985864201436791,
+    0.26645997134922805,
+    0.23479937975759513,
+    0.20362721265942638,
+    0.17296156833829865,
+    0.14281605413193857,
+    0.11320053780719139,
+    0.08412247758578427,
+    0.05559110600909012,
+    0.027641175363795838,
+    0.002746191527920368
+  ],
+  "relative_direct_spectral_error_along_linear_path": [
+    0.2985864201436791,
+    0.2652458246250491,
+    0.23273292478355656,
+    0.20103143722333627,
+    0.1701227592322592,
+    0.13998661257373265,
+    0.11060179657590459,
+    0.0819474497425341,
+    0.05400680103636023,
+    0.026791085519892153,
+    0.002746191527920368
+  ],
+  "parallel_transport_diagnostics": {
+    "t0_RP": {
+      "full_rank_along_path": true,
+      "full_rank_adjacent_overlaps": true,
+      "max_principal_angle_rad": 0.020648941275095086,
+      "max_frame_condition": 95.03917047283655,
+      "max_transport_map_norm": 1.7320508075688805,
+      "pathway_labels": [
+        "RP-L-L+R+",
+        "RP-L-R+L+",
+        "RP-L-R+R+"
+      ]
+    },
+    "t0_NRP": {
+      "full_rank_along_path": true,
+      "full_rank_adjacent_overlaps": true,
+      "max_principal_angle_rad": 0.017073433911722,
+      "max_frame_condition": 3.139532434776563,
+      "max_transport_map_norm": 1.7320508075688785,
+      "pathway_labels": [
+        "NRP-R+L-L+",
+        "NRP-R+L-R+",
+        "NRP-R+R-R+"
+      ]
+    },
+    "t1_RP": {
+      "full_rank_along_path": true,
+      "full_rank_adjacent_overlaps": true,
+      "max_principal_angle_rad": 0.021074052297489532,
+      "max_frame_condition": 19.055316385601163,
+      "max_transport_map_norm": 1.7320508075688772,
+      "pathway_labels": [
+        "RP-L-L+R+",
+        "RP-L-R+L+",
+        "RP-L-R+R+"
+      ]
+    },
+    "t1_NRP": {
+      "full_rank_along_path": true,
+      "full_rank_adjacent_overlaps": true,
+      "max_principal_angle_rad": 0.01678898683572356,
+      "max_frame_condition": 3.025092088470807,
+      "max_transport_map_norm": 1.7320508075688772,
+      "pathway_labels": [
+        "NRP-R+L-L+",
+        "NRP-R+L-R+",
+        "NRP-R+R-R+"
+      ]
+    },
+    "t2_RP": {
+      "full_rank_along_path": true,
+      "full_rank_adjacent_overlaps": true,
+      "max_principal_angle_rad": 0.02262152311207231,
+      "max_frame_condition": 4.881316897336565,
+      "max_transport_map_norm": 1.732050807568879,
+      "pathway_labels": [
+        "RP-L-L+R+",
+        "RP-L-R+L+",
+        "RP-L-R+R+"
+      ]
+    },
+    "t2_NRP": {
+      "full_rank_along_path": true,
+      "full_rank_adjacent_overlaps": true,
+      "max_principal_angle_rad": 0.016708849329266667,
+      "max_frame_condition": 2.609515737795775,
+      "max_transport_map_norm": 1.7320508075688779,
+      "pathway_labels": [
+        "NRP-R+L-L+",
+        "NRP-R+L-R+",
+        "NRP-R+R-R+"
+      ]
+    }
+  },
+  "scientific_scope": "The endpoint and data fit are unchanged. This calculation constrains the connecting route to a minimum-energy discrete geodesic in the documented Liouvillian metric; it is a route comparison, not a new endpoint optimizer constrained to a geodesic family."
+}

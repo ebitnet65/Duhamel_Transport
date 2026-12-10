@@ -1,0 +1,9 @@
+# Large local execution archives; the compact, audit-ready publication bundle
+# beside these folders is checked in.
+/full_run/
+/preview_*/
+/smoke/
+/smoke_mixed/
+/smoke_mixed_v2/
+/robustness_convergence/n*_q*/
+/robustness_convergence/progress.json

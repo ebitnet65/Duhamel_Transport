@@ -1,0 +1,413 @@
+{
+  "case_id": "mixed_same_sign",
+  "completed_unix": 1796430550.917839,
+  "grid_convergence": [
+    {
+      "direct_vs_101_relative_l2": 0.08161316244487207,
+      "n_omega": 25
+    },
+    {
+      "direct_vs_101_relative_l2": 0.018233001008678428,
+      "n_omega": 51
+    },
+    {
+      "direct_vs_101_relative_l2": 0.0,
+      "n_omega": 101
+    }
+  ],
+  "interpretation": "Direct spectrum grid error compares each grid to the n_omega=101 direct result after bilinear interpolation onto common interior frequencies. Duhamel quadrature effects are assessed at n_omega=51 from the order-resolved SAKE errors and expansion-time records. The PT geometry diagnostics are retained in each run but are not part of these convergence claims.",
+  "matrix": [
+    {
+      "n_omega": 25,
+      "n_quad": 2
+    },
+    {
+      "n_omega": 25,
+      "n_quad": 3
+    },
+    {
+      "n_omega": 25,
+      "n_quad": 4
+    },
+    {
+      "n_omega": 51,
+      "n_quad": 2
+    },
+    {
+      "n_omega": 51,
+      "n_quad": 3
+    },
+    {
+      "n_omega": 51,
+      "n_quad": 4
+    },
+    {
+      "n_omega": 101,
+      "n_quad": 2
+    },
+    {
+      "n_omega": 101,
+      "n_quad": 3
+    },
+    {
+      "n_omega": 101,
+      "n_quad": 4
+    }
+  ],
+  "serial_benchmark_run_seconds": 1326.0,
+  "summary": [
+    {
+      "direct_grid_error_vs_101": 0.08161316244487207,
+      "expansion_seconds_both_sectors": 19.96941516699735,
+      "n_omega": 25,
+      "n_quad": 2,
+      "output_dir": "n25_q2",
+      "run_elapsed_seconds": 23.0,
+      "sake_order": 1,
+      "spectrum_delta_vs_q2": 0.0,
+      "spectrum_error_vs_direct": 0.10323556594367062,
+      "transport_matrix_error_vs_projection": 0.03080083764383684,
+      "truncation_error_vs_projected": 0.011248433494253376
+    },
+    {
+      "direct_grid_error_vs_101": 0.08161316244487207,
+      "expansion_seconds_both_sectors": 19.96941516699735,
+      "n_omega": 25,
+      "n_quad": 2,
+      "output_dir": "n25_q2",
+      "run_elapsed_seconds": 23.0,
+      "sake_order": 2,
+      "spectrum_delta_vs_q2": 0.0,
+      "spectrum_error_vs_direct": 0.10338361075125617,
+      "transport_matrix_error_vs_projection": 0.005396346171694288,
+      "truncation_error_vs_projected": 0.0013242215572882613
+    },
+    {
+      "direct_grid_error_vs_101": 0.08161316244487207,
+      "expansion_seconds_both_sectors": 19.96941516699735,
+      "n_omega": 25,
+      "n_quad": 2,
+      "output_dir": "n25_q2",
+      "run_elapsed_seconds": 23.0,
+      "sake_order": 3,
+      "spectrum_delta_vs_q2": 0.0,
+      "spectrum_error_vs_direct": 0.10374367544359452,
+      "transport_matrix_error_vs_projection": 0.0002561942105339368,
+      "truncation_error_vs_projected": 0.00012507009097678448
+    },
+    {
+      "direct_grid_error_vs_101": null,
+      "expansion_seconds_both_sectors": 29.701299792039208,
+      "n_omega": 25,
+      "n_quad": 3,
+      "output_dir": "n25_q3",
+      "run_elapsed_seconds": 32.0,
+      "sake_order": 1,
+      "spectrum_delta_vs_q2": 1.6576861775052413e-09,
+      "spectrum_error_vs_direct": 0.10323556583768854,
+      "transport_matrix_error_vs_projection": 0.030800836861762014,
+      "truncation_error_vs_projected": 0.011248434859629198
+    },
+    {
+      "direct_grid_error_vs_101": null,
+      "expansion_seconds_both_sectors": 29.701299792039208,
+      "n_omega": 25,
+      "n_quad": 3,
+      "output_dir": "n25_q3",
+      "run_elapsed_seconds": 32.0,
+      "sake_order": 2,
+      "spectrum_delta_vs_q2": 1.7351358793654308e-09,
+      "spectrum_error_vs_direct": 0.10338361045395365,
+      "transport_matrix_error_vs_projection": 0.005396344698326463,
+      "truncation_error_vs_projected": 0.0013242221514497914
+    },
+    {
+      "direct_grid_error_vs_101": null,
+      "expansion_seconds_both_sectors": 29.701299792039208,
+      "n_omega": 25,
+      "n_quad": 3,
+      "output_dir": "n25_q3",
+      "run_elapsed_seconds": 32.0,
+      "sake_order": 3,
+      "spectrum_delta_vs_q2": 1.7496416395960458e-09,
+      "spectrum_error_vs_direct": 0.10374367513969415,
+      "transport_matrix_error_vs_projection": 0.0002561948467104898,
+      "truncation_error_vs_projected": 0.00012506898022522216
+    },
+    {
+      "direct_grid_error_vs_101": null,
+      "expansion_seconds_both_sectors": 22.30035962513648,
+      "n_omega": 25,
+      "n_quad": 4,
+      "output_dir": "n25_q4",
+      "run_elapsed_seconds": 25.0,
+      "sake_order": 1,
+      "spectrum_delta_vs_q2": 1.6575744574273092e-09,
+      "spectrum_error_vs_direct": 0.1032355658376965,
+      "transport_matrix_error_vs_projection": 0.03080083686164368,
+      "truncation_error_vs_projected": 0.011248434859535809
+    },
+    {
+      "direct_grid_error_vs_101": null,
+      "expansion_seconds_both_sectors": 22.30035962513648,
+      "n_omega": 25,
+      "n_quad": 4,
+      "output_dir": "n25_q4",
+      "run_elapsed_seconds": 25.0,
+      "sake_order": 2,
+      "spectrum_delta_vs_q2": 1.7349958241609734e-09,
+      "spectrum_error_vs_direct": 0.10338361045398521,
+      "transport_matrix_error_vs_projection": 0.005396344698157515,
+      "truncation_error_vs_projected": 0.0013242221513444618
+    },
+    {
+      "direct_grid_error_vs_101": null,
+      "expansion_seconds_both_sectors": 22.30035962513648,
+      "n_omega": 25,
+      "n_quad": 4,
+      "output_dir": "n25_q4",
+      "run_elapsed_seconds": 25.0,
+      "sake_order": 3,
+      "spectrum_delta_vs_q2": 1.7494938996230246e-09,
+      "spectrum_error_vs_direct": 0.10374367513972789,
+      "transport_matrix_error_vs_projection": 0.00025619484714266484,
+      "truncation_error_vs_projected": 0.00012506898031100998
+    },
+    {
+      "direct_grid_error_vs_101": 0.018233001008678428,
+      "expansion_seconds_both_sectors": 82.27119166601915,
+      "n_omega": 51,
+      "n_quad": 2,
+      "output_dir": "n51_q2",
+      "run_elapsed_seconds": 86.0,
+      "sake_order": 1,
+      "spectrum_delta_vs_q2": 0.0,
+      "spectrum_error_vs_direct": 0.1025701331740337,
+      "transport_matrix_error_vs_projection": 0.030941201557191482,
+      "truncation_error_vs_projected": 0.011338891448959105
+    },
+    {
+      "direct_grid_error_vs_101": 0.018233001008678428,
+      "expansion_seconds_both_sectors": 82.27119166601915,
+      "n_omega": 51,
+      "n_quad": 2,
+      "output_dir": "n51_q2",
+      "run_elapsed_seconds": 86.0,
+      "sake_order": 2,
+      "spectrum_delta_vs_q2": 0.0,
+      "spectrum_error_vs_direct": 0.1027614258315465,
+      "transport_matrix_error_vs_projection": 0.005465138997402679,
+      "truncation_error_vs_projected": 0.0013571818853134773
+    },
+    {
+      "direct_grid_error_vs_101": 0.018233001008678428,
+      "expansion_seconds_both_sectors": 82.27119166601915,
+      "n_omega": 51,
+      "n_quad": 2,
+      "output_dir": "n51_q2",
+      "run_elapsed_seconds": 86.0,
+      "sake_order": 3,
+      "spectrum_delta_vs_q2": 0.0,
+      "spectrum_error_vs_direct": 0.10313778200776816,
+      "transport_matrix_error_vs_projection": 0.00025517693901853786,
+      "truncation_error_vs_projected": 0.00013220873206186347
+    },
+    {
+      "direct_grid_error_vs_101": null,
+      "expansion_seconds_both_sectors": 84.71305379190017,
+      "n_omega": 51,
+      "n_quad": 3,
+      "output_dir": "n51_q3",
+      "run_elapsed_seconds": 89.0,
+      "sake_order": 1,
+      "spectrum_delta_vs_q2": 1.6555930690337373e-09,
+      "spectrum_error_vs_direct": 0.10257013306023285,
+      "transport_matrix_error_vs_projection": 0.03094120078133854,
+      "truncation_error_vs_projected": 0.011338892813582283
+    },
+    {
+      "direct_grid_error_vs_101": null,
+      "expansion_seconds_both_sectors": 84.71305379190017,
+      "n_omega": 51,
+      "n_quad": 3,
+      "output_dir": "n51_q3",
+      "run_elapsed_seconds": 89.0,
+      "sake_order": 2,
+      "spectrum_delta_vs_q2": 1.7334429213095482e-09,
+      "spectrum_error_vs_direct": 0.10276142552276642,
+      "transport_matrix_error_vs_projection": 0.0054651375211949476,
+      "truncation_error_vs_projected": 0.001357182498386692
+    },
+    {
+      "direct_grid_error_vs_101": null,
+      "expansion_seconds_both_sectors": 84.71305379190017,
+      "n_omega": 51,
+      "n_quad": 3,
+      "output_dir": "n51_q3",
+      "run_elapsed_seconds": 89.0,
+      "sake_order": 3,
+      "spectrum_delta_vs_q2": 1.7479846455815842e-09,
+      "spectrum_error_vs_direct": 0.10313778169198345,
+      "transport_matrix_error_vs_projection": 0.000255177466266847,
+      "truncation_error_vs_projected": 0.00013220766108935046
+    },
+    {
+      "direct_grid_error_vs_101": null,
+      "expansion_seconds_both_sectors": 83.28242400090676,
+      "n_omega": 51,
+      "n_quad": 4,
+      "output_dir": "n51_q4",
+      "run_elapsed_seconds": 88.0,
+      "sake_order": 1,
+      "spectrum_delta_vs_q2": 1.6554815865099372e-09,
+      "spectrum_error_vs_direct": 0.10257013306024118,
+      "transport_matrix_error_vs_projection": 0.03094120078121922,
+      "truncation_error_vs_projected": 0.011338892813489175
+    },
+    {
+      "direct_grid_error_vs_101": null,
+      "expansion_seconds_both_sectors": 83.28242400090676,
+      "n_omega": 51,
+      "n_quad": 4,
+      "output_dir": "n51_q4",
+      "run_elapsed_seconds": 88.0,
+      "sake_order": 2,
+      "spectrum_delta_vs_q2": 1.7333029515518259e-09,
+      "spectrum_error_vs_direct": 0.10276142552279917,
+      "transport_matrix_error_vs_projection": 0.0054651375210291574,
+      "truncation_error_vs_projected": 0.0013571824982804687
+    },
+    {
+      "direct_grid_error_vs_101": null,
+      "expansion_seconds_both_sectors": 83.28242400090676,
+      "n_omega": 51,
+      "n_quad": 4,
+      "output_dir": "n51_q4",
+      "run_elapsed_seconds": 88.0,
+      "sake_order": 3,
+      "spectrum_delta_vs_q2": 1.7478370457143108e-09,
+      "spectrum_error_vs_direct": 0.10313778169201847,
+      "transport_matrix_error_vs_projection": 0.00025517746669252993,
+      "truncation_error_vs_projected": 0.000132207661169247
+    },
+    {
+      "direct_grid_error_vs_101": 0.0,
+      "expansion_seconds_both_sectors": 316.7200173329329,
+      "n_omega": 101,
+      "n_quad": 2,
+      "output_dir": "n101_q2",
+      "run_elapsed_seconds": 327.0,
+      "sake_order": 1,
+      "spectrum_delta_vs_q2": 0.0,
+      "spectrum_error_vs_direct": 0.10252617063636277,
+      "transport_matrix_error_vs_projection": 0.031036290811193853,
+      "truncation_error_vs_projected": 0.011350547656848974
+    },
+    {
+      "direct_grid_error_vs_101": 0.0,
+      "expansion_seconds_both_sectors": 316.7200173329329,
+      "n_omega": 101,
+      "n_quad": 2,
+      "output_dir": "n101_q2",
+      "run_elapsed_seconds": 327.0,
+      "sake_order": 2,
+      "spectrum_delta_vs_q2": 0.0,
+      "spectrum_error_vs_direct": 0.1027169243193095,
+      "transport_matrix_error_vs_projection": 0.005473170825890193,
+      "truncation_error_vs_projected": 0.001359060810551341
+    },
+    {
+      "direct_grid_error_vs_101": 0.0,
+      "expansion_seconds_both_sectors": 316.7200173329329,
+      "n_omega": 101,
+      "n_quad": 2,
+      "output_dir": "n101_q2",
+      "run_elapsed_seconds": 327.0,
+      "sake_order": 3,
+      "spectrum_delta_vs_q2": 0.0,
+      "spectrum_error_vs_direct": 0.1030943620632188,
+      "transport_matrix_error_vs_projection": 0.0002559829285316938,
+      "truncation_error_vs_projected": 0.00013234963666271108
+    },
+    {
+      "direct_grid_error_vs_101": null,
+      "expansion_seconds_both_sectors": 316.0105585419806,
+      "n_omega": 101,
+      "n_quad": 3,
+      "output_dir": "n101_q3",
+      "run_elapsed_seconds": 326.0,
+      "sake_order": 1,
+      "spectrum_delta_vs_q2": 1.6554396247981848e-09,
+      "spectrum_error_vs_direct": 0.10252617052219994,
+      "transport_matrix_error_vs_projection": 0.031036290033836705,
+      "truncation_error_vs_projected": 0.011350549021823262
+    },
+    {
+      "direct_grid_error_vs_101": null,
+      "expansion_seconds_both_sectors": 316.0105585419806,
+      "n_omega": 101,
+      "n_quad": 3,
+      "output_dir": "n101_q3",
+      "run_elapsed_seconds": 326.0,
+      "sake_order": 2,
+      "spectrum_delta_vs_q2": 1.7335629179185701e-09,
+      "spectrum_error_vs_direct": 0.10271692400986308,
+      "transport_matrix_error_vs_projection": 0.005473169346619414,
+      "truncation_error_vs_projected": 0.0013590614235564672
+    },
+    {
+      "direct_grid_error_vs_101": null,
+      "expansion_seconds_both_sectors": 316.0105585419806,
+      "n_omega": 101,
+      "n_quad": 3,
+      "output_dir": "n101_q3",
+      "run_elapsed_seconds": 326.0,
+      "sake_order": 3,
+      "spectrum_delta_vs_q2": 1.7480975867939927e-09,
+      "spectrum_error_vs_direct": 0.10309436174675572,
+      "transport_matrix_error_vs_projection": 0.00025598345811150933,
+      "truncation_error_vs_projected": 0.00013234856474664435
+    },
+    {
+      "direct_grid_error_vs_101": null,
+      "expansion_seconds_both_sectors": 320.26939354103524,
+      "n_omega": 101,
+      "n_quad": 4,
+      "output_dir": "n101_q4",
+      "run_elapsed_seconds": 330.0,
+      "sake_order": 1,
+      "spectrum_delta_vs_q2": 1.6553280493604278e-09,
+      "spectrum_error_vs_direct": 0.10252617052220842,
+      "transport_matrix_error_vs_projection": 0.03103629003371718,
+      "truncation_error_vs_projected": 0.011350549021730055
+    },
+    {
+      "direct_grid_error_vs_101": null,
+      "expansion_seconds_both_sectors": 320.26939354103524,
+      "n_omega": 101,
+      "n_quad": 4,
+      "output_dir": "n101_q4",
+      "run_elapsed_seconds": 330.0,
+      "sake_order": 2,
+      "spectrum_delta_vs_q2": 1.7334230118805907e-09,
+      "spectrum_error_vs_direct": 0.10271692400989585,
+      "transport_matrix_error_vs_projection": 0.005473169346455271,
+      "truncation_error_vs_projected": 0.0013590614234504257
+    },
+    {
+      "direct_grid_error_vs_101": null,
+      "expansion_seconds_both_sectors": 320.26939354103524,
+      "n_omega": 101,
+      "n_quad": 4,
+      "output_dir": "n101_q4",
+      "run_elapsed_seconds": 330.0,
+      "sake_order": 3,
+      "spectrum_delta_vs_q2": 1.7479499089662513e-09,
+      "spectrum_error_vs_direct": 0.10309436174679083,
+      "transport_matrix_error_vs_projection": 0.00025598345853718526,
+      "truncation_error_vs_projected": 0.00013234856482660206
+    }
+  ],
+  "t2": 1.0,
+  "title": "Frequency-grid and Duhamel-quadrature robustness"
+}

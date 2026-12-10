@@ -1,0 +1,28 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.pyo
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+*.out
+
+# Generated diagnostics and run outputs
+basis_diagnostics/
+stage_diagnostics/
+transport_output/
+transport_fit_output*/
+v_system_spectra_diagnostics*/
+exciton_dimer_spectra_diagnostics*/
+dimer_duhamel_transport_demo*/
+dimer_duhamel_transport_production*/
+dimer_backend_benchmarks*/
+optical_bloch_geometry_demo*/
+figures/
+
+# Local environments
+.venv/
+venv/
+env/

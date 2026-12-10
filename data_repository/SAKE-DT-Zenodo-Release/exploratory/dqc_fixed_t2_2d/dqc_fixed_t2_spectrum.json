@@ -1,0 +1,15 @@
+{
+  "observable": "phase-matched DQC; Fourier transformed over t1 and t3",
+  "fixed_double_quantum_time": 1.0,
+  "time_units": "model units",
+  "gamma": 0.026,
+  "xi": 0.6,
+  "coupling_J12": 0.036,
+  "resolvent_broadening": 0.003,
+  "frequency_range": [
+    0.82,
+    1.36
+  ],
+  "frequency_points": 181,
+  "normalization": "absolute value divided by its maximum"
+}

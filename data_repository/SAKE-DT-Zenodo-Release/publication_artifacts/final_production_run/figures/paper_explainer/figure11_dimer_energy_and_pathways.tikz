@@ -1,0 +1,101 @@
+% Editable TikZ source. In the paper, wrap the input in \resizebox{\textwidth}{!}{...}.
+% Time runs upward in every double-sided diagram; the third interaction is
+% followed by an outgoing, phase-matched signal arrow.
+\begin{tikzpicture}[x=1cm,y=.72cm,>=stealth,
+  level/.style={line width=1.45pt,line cap=round},
+  ketstate/.style={font=\scriptsize\bfseries,anchor=east},
+  brastate/.style={font=\scriptsize\bfseries,anchor=west},
+  time/.style={font=\scriptsize\itshape,text=gray}]
+\definecolor{groundstate}{HTML}{343A40}
+\definecolor{excitonstate}{HTML}{1F77B4}
+\definecolor{biexcitonstate}{HTML}{8E5EA2}
+\definecolor{pulseminus}{HTML}{147D64}
+\definecolor{pulseplus}{HTML}{D97706}
+% Include external state/field labels in the crop so standalone and manuscript
+% renderings preserve the full diagram.
+\path[use as bounding box] (-.80,-9.35) rectangle (13.20,6.00);
+
+% Four-level energy scheme. Energies are already scaled by E0=ħω0, with
+% the uncoupled site-1 transition frequency ω0=1 in the benchmark.
+\node[anchor=west,font=\bfseries\small] at (0,5.35) {(a) Four-level dimer; energy in units of $E_0=\hbar\omega_0$};
+\draw[->,gray] (1.00,.46)--(1.00,3.65) node[above,font=\scriptsize] {$E/E_0$};
+% Common horizontal energy axis makes the optical transitions nearly vertical.
+\draw[groundstate,level] (1.12,.25)--(7.75,.25);
+\draw[excitonstate,level] (1.12,1.55)--(7.75,1.55);
+\draw[excitonstate,level] (1.12,2.05)--(7.75,2.05);
+\draw[biexcitonstate,level] (1.12,3.35)--(7.75,3.35);
+\node[groundstate,anchor=east,font=\scriptsize] at (.86,.25) {$|00\rangle$};
+\node[groundstate,anchor=center,font=\scriptsize] at (1.00,.25) {$0$};
+\node[excitonstate,anchor=east,font=\scriptsize] at (.86,1.55) {$|e_-\rangle$};
+\node[excitonstate,anchor=east,font=\scriptsize] at (.86,2.05) {$|e_+\rangle$};
+\node[biexcitonstate,anchor=east,font=\scriptsize] at (.86,3.35) {$|11\rangle$};
+\draw[->,pulseplus,line width=.85pt] (2.70,.30)--(2.70,1.50)
+  node[midway,right,font=\scriptsize] {$\mu_{g-}$};
+\draw[->,pulseplus,line width=.85pt] (4.05,.30)--(4.05,2.00)
+  node[midway,right,font=\scriptsize] {$\mu_{g+}$};
+\draw[->,biexcitonstate,line width=.85pt] (5.55,1.60)--(5.55,3.30)
+  node[midway,right,font=\scriptsize] {$\mu_{-f}$};
+\draw[->,biexcitonstate,line width=.85pt] (6.90,2.10)--(6.90,3.30)
+  node[midway,right,font=\scriptsize] {$\mu_{+f}$};
+\node[anchor=west,font=\scriptsize,text=excitonstate] at (7.90,1.55) {$\omega_-$};
+\node[anchor=west,font=\scriptsize,text=excitonstate] at (7.90,2.05) {$\omega_+$};
+\node[anchor=west,font=\scriptsize,text=biexcitonstate] at (7.90,3.35) {$\omega_1+\omega_2+U$};
+
+% One pathway cell. State lists are ordered from bottom to top: before pulse 1,
+% after pulses 1, 2, and 3. Pulse triples use y/side/sign entries.
+\newcommand{\pathcell}[6]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \node[anchor=west,font=\bfseries\scriptsize] at (0,2.62) {#3};
+    \node[font=\tiny,text=gray] at (1.35,2.36) {ket};
+    \node[font=\tiny,text=gray] at (2.35,2.36) {bra};
+    \draw[gray!55] (1.35,.08)--(1.35,2.20);
+    \draw[gray!55] (2.35,.08)--(2.35,2.20);
+    \foreach \yy/\st in {#4} {\if\st g\node[ketstate,text=groundstate] at (1.27,\yy) {\st};\else\if\st e\node[ketstate,text=excitonstate] at (1.27,\yy) {\st};\else\node[ketstate,text=biexcitonstate] at (1.27,\yy) {\st};\fi\fi}
+    \foreach \yy/\st in {#5} {\if\st g\node[brastate,text=groundstate] at (2.43,\yy) {\st};\else\if\st e\node[brastate,text=excitonstate] at (2.43,\yy) {\st};\else\node[brastate,text=biexcitonstate] at (2.43,\yy) {\st};\fi\fi}
+    \foreach \yy in {.18,.68,1.22,1.76} {\draw[gray!65,dashed,line width=.35pt] (1.38,\yy)--(2.32,\yy);}
+    \node[time] at (1.85,.92) {$\tau_1$};
+    \node[time] at (1.85,1.46) {$\tau_2$};
+    \node[time] at (1.85,1.98) {$\tau_3$};
+    \foreach \yy/\side/\sgn/\pulse in {#6} {
+      \if\side L
+        \if\sgn-
+          \draw[->,pulseminus,line width=.65pt] (.12,\yy)--(1.29,\yy);\node[anchor=east,font=\tiny,text=pulseminus] at (-.04,\yy) {$\pulse^{-}$};
+        \else
+          \draw[->,pulseplus,line width=.65pt] (.12,\yy)--(1.29,\yy);\node[anchor=east,font=\tiny,text=pulseplus] at (-.04,\yy) {$\pulse^{+}$};
+        \fi
+      \else
+        \if\sgn-
+          \draw[->,pulseminus,line width=.65pt] (3.14,\yy)--(2.39,\yy);\node[anchor=west,font=\tiny,text=pulseminus] at (3.28,\yy) {$\pulse^{-}$};
+        \else
+          \draw[->,pulseplus,line width=.65pt] (3.14,\yy)--(2.39,\yy);\node[anchor=west,font=\tiny,text=pulseplus] at (3.28,\yy) {$\pulse^{+}$};
+        \fi
+      \fi
+    }
+    \draw[->,biexcitonstate,line width=.75pt] (1.08,2.10)--(.38,2.10)
+      node[midway,above,font=\tiny] {$k_s$};
+    \node[font=\tiny,anchor=west] at (.10,-.10) {time $\uparrow$};
+  \end{scope}}
+
+\node[anchor=west,font=\bfseries\small] at (0,-.35) {(b)--(g) Complex-conjugate RP/NRP pathways; time increases upward};
+% Conjugation swaps ket/bra, flips all RWA field signs, and reverses the
+% phase-matched signal direction. State lists are therefore conjugated too.
+\pathcell{0}{-3.35}{RP$^*$: GSB (R+R-L-)}
+  {.18/g,.68/g,1.22/g,1.76/e}{.18/g,.68/e,1.22/g,1.76/g}
+  {.48/R/+/1,1.02/R/-/2,1.56/L/-/3}
+\pathcell{4.45}{-3.35}{RP$^*$: SE (R+L-R-)}
+  {.18/g,.68/g,1.22/e,1.76/e}{.18/g,.68/e,1.22/e,1.76/g}
+  {.48/R/+/1,1.02/L/-/2,1.56/R/-/3}
+\pathcell{8.90}{-3.35}{RP$^*$: ESA (R+L-L-)}
+  {.18/g,.68/g,1.22/e,1.76/f}{.18/g,.68/e,1.22/e,1.76/e}
+  {.48/R/+/1,1.02/L/-/2,1.56/L/-/3}
+\pathcell{0}{-6.45}{NRP$^*$: GSB (L-L+L-)}
+  {.18/g,.68/e,1.22/g,1.76/e}{.18/g,.68/g,1.22/g,1.76/g}
+  {.48/L/-/1,1.02/L/+/2,1.56/L/-/3}
+\pathcell{4.45}{-6.45}{NRP$^*$: SE (L-R+R-)}
+  {.18/g,.68/e,1.22/e,1.76/e}{.18/g,.68/g,1.22/e,1.76/g}
+  {.48/L/-/1,1.02/R/+/2,1.56/R/-/3}
+\pathcell{8.90}{-6.45}{NRP$^*$: ESA (L-R+L-)}
+  {.18/g,.68/e,1.22/e,1.76/f}{.18/g,.68/g,1.22/e,1.76/e}
+  {.48/L/-/1,1.02/R/+/2,1.56/L/-/3}
+\node[anchor=west,font=\scriptsize] at (0,-9.20) {Pulse labels are $j^{\pm}$; $g/e/f$: ground/exciton/biexciton; $k_s$: emitted signal; $\tau_j=\omega_0t_j$.};
+\end{tikzpicture}

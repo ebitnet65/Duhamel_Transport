@@ -1,0 +1,42 @@
+# Keep private or third-party source material local until rights are verified.
+# The catalog, per-system README files, and empty directory markers can be versioned.
+*/papers/*
+*/supporting_information/*
+*/data/raw/*
+*/data/processed/*
+*/analysis/*
+!*/papers/.gitkeep
+!*/supporting_information/.gitkeep
+!*/data/raw/.gitkeep
+!*/data/processed/.gitkeep
+!*/analysis/.gitkeep
+.DS_Store
+
+# Original reproducibility code and methods notes (not imported data).
+!porphyrin_J_aggregates_Collini_2016/analysis/reproduce_collini.py
+!porphyrin_J_aggregates_Collini_2016/analysis/validate_collini.py
+!porphyrin_J_aggregates_Collini_2016/analysis/reproduction_notes.md
+
+!porphyrin_J_aggregates_Collini_2016/analysis/research_memo_2026-12-22.md
+
+# Original Mueller reproducibility code; keep derived data local.
+!cresyl_violet_Mueller_2018/analysis/reproduce_mueller.py
+!cresyl_violet_Mueller_2018/analysis/plot_mueller.py
+!cresyl_violet_Mueller_2018/analysis/digitize_laser.py
+!cresyl_violet_Mueller_2018/analysis/validate_mueller.py
+!cresyl_violet_Mueller_2018/analysis/grip_mueller.py
+!cresyl_violet_Mueller_2018/analysis/validate_grip_mueller.py
+!cresyl_violet_Mueller_2018/analysis/plot_grip_mueller.py
+!cresyl_violet_Mueller_2018/analysis/grip_mueller_notes.md
+!cresyl_violet_Mueller_2018/analysis/grip_mueller_geometry.py
+!cresyl_violet_Mueller_2018/analysis/grip_mueller_timing.py
+!cresyl_violet_Mueller_2018/analysis/plot_grip_geometry.py
+
+# Collini response-geometry reproducibility source (generated spectra local)
+!porphyrin_J_aggregates_Collini_2016/analysis/grip_collini.py
+!porphyrin_J_aggregates_Collini_2016/analysis/grip_collini_parallel.py
+!porphyrin_J_aggregates_Collini_2016/analysis/merge_grip_collini.py
+!porphyrin_J_aggregates_Collini_2016/analysis/plot_grip_collini.py
+!porphyrin_J_aggregates_Collini_2016/analysis/validate_grip_collini.py
+!porphyrin_J_aggregates_Collini_2016/analysis/fixed_sq_grip_collini.py
+!porphyrin_J_aggregates_Collini_2016/analysis/grip_collini_notes.md

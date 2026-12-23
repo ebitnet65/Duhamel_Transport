@@ -38,6 +38,15 @@ calculations. Package structure and dependencies are described in
 
 ## GRIP: geometric response inversion and projection
 
+GRIP is now an **optional endpoint physicality and spectral-consistency stage**
+of SAKE-DT, rather than a separate inversion framework. See
+[GRIP integration](docs/GRIP_integration.md) for the API, weighting conventions,
+model-specific constraints, diagnostics, and tests.
+The existing GKSL dimer can audit its endpoint with
+`python run_dimer_endpoint_recovery.py --grip-check`; an already physical
+endpoint is unchanged. To exercise an actual nontrivial repair from data,
+run `python -m examples.grip_worked_example.run_sake_dt_grip`.
+
 For a hands-on introduction, see the [data-to-generator worked example](examples/grip_worked_example/README.md). It contains a complete synthetic complex-spectra CSV, Python script, notebook, tests, and reference results. The [finite-pulse GRIP workflow](docs/GRIP_DQC_workflow.md) documents the Müller and Collini spectral comparisons, hold-out calculations, and reproduction commands.
 
 ## Covariant Geometry Test Branch

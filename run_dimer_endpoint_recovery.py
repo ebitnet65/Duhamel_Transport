@@ -14,6 +14,7 @@ import numpy as np
 from dimer_endpoint_inversion import (
     EndpointRecoveryConfig,
     generate_synthetic_truth,
+    grip_dimer_endpoint,
     recover_dimer_endpoint,
 )
 from dimer_spectral_observable import (
@@ -32,6 +33,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--relative-noise", type=float, default=0.0)
     parser.add_argument("--seed", type=int, default=20261021)
     parser.add_argument("--random-starts", type=int, default=6)
+    parser.add_argument("--grip-check", action="store_true",
+                        help="audit recovered endpoint with GRIP; preserve original fit")
     return parser.parse_args()
 
 
@@ -93,6 +96,8 @@ def main() -> None:
         ),
         "wall_seconds": time.perf_counter() - start_clock,
     }
+    if args.grip_check and result.success:
+        payload["grip"] = grip_dimer_endpoint(observable, truth.observation, truth.t2, result).to_dict()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n")
     print(json.dumps({"output": str(args.output), **result.to_dict()}, indent=2))
@@ -102,3 +107,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

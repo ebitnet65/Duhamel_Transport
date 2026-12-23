@@ -63,25 +63,42 @@ def real_jacobian(jacobian: Array) -> Array:
     return np.asarray(flattened, dtype=float)
 
 
-def _weight_operator(weights: Array | float | None, observation_shape: tuple[int, ...], n_rows: int) -> Array:
-    if weights is None:
-        return np.eye(n_rows)
-    weight = np.asarray(weights, dtype=float)
-    if weight.ndim == 0:
-        return float(weight) * np.eye(n_rows)
-    if weight.shape == (n_rows, n_rows):
-        return weight
-    if weight.size == n_rows:
-        return np.diag(weight.ravel())
+def apply_residual_weights(
+    values: Array,
+    *,
+    weights: Array | float | None = None,
+    observation_shape: tuple[int, ...],
+) -> Array:
+    """Apply the same real-residual weight operator to a vector or Jacobian.
 
+    A scalar or diagonal weight is applied elementwise, without allocating
+    a dense residual-space matrix.  A supplied square matrix acts as W,
+    not as W.T @ W (e.g. supply a whitening factor, not a precision matrix).
+    """
+    residual = np.asarray(values, dtype=float)
+    if residual.ndim not in (1, 2):
+        raise ValueError("values must be a real residual vector or Jacobian")
+    n_rows = residual.shape[0]
+    if weights is None:
+        return residual
+    weight = np.asarray(weights, dtype=float)
+    if not np.isfinite(weight).all():
+        raise ValueError("weights must be finite")
+    if weight.ndim == 0:
+        return float(weight) * residual
+    if weight.shape == (n_rows, n_rows):
+        return weight @ residual
     n_observations = int(np.prod(observation_shape, dtype=int))
-    if n_rows == 2 * n_observations and weight.size == n_observations:
+    if weight.size == n_rows:
         entries = weight.ravel()
-        return np.diag(np.concatenate((entries, entries)))
-    raise ValueError(
-        "weights must be scalar, observation-shaped, residual-length, or a "
-        "square residual-space operator"
-    )
+    elif n_rows == 2 * n_observations and weight.size == n_observations:
+        entries = np.tile(weight.ravel(), 2)
+    else:
+        raise ValueError(
+            "weights must be scalar, observation-shaped, residual-length, or a "
+            "square residual-space operator"
+        )
+    return entries * residual if residual.ndim == 1 else entries[:, None] * residual
 
 
 def weighted_residual_jacobian(
@@ -105,8 +122,7 @@ def weighted_residual_jacobian(
     if int(np.prod(shape, dtype=int)) != int(np.prod(inferred_shape, dtype=int)):
         raise ValueError("observation_shape is incompatible with jacobian")
     real_derivative = real_jacobian(raw)
-    operator = _weight_operator(weights, shape, real_derivative.shape[0])
-    return operator @ real_derivative
+    return apply_residual_weights(real_derivative, weights=weights, observation_shape=shape)
 
 
 def observable_jacobian(
@@ -164,8 +180,7 @@ def information_metric(
         if derivative.ndim != 2:
             raise ValueError("a real residual Jacobian must be a matrix")
         shape = (derivative.shape[0],) if observation_shape is None else observation_shape
-        operator = _weight_operator(weights, tuple(shape), derivative.shape[0])
-        weighted = operator @ derivative
+        weighted = apply_residual_weights(derivative, weights=weights, observation_shape=tuple(shape))
     else:
         weighted = weighted_residual_jacobian(
             jacobian, weights=weights, observation_shape=observation_shape
@@ -250,6 +265,7 @@ def information_across_waiting_times(
 
 __all__ = [
     "ObservabilityModes",
+    "apply_residual_weights",
     "generalized_observability_modes",
     "information_across_waiting_times",
     "information_metric",
@@ -259,3 +275,4 @@ __all__ = [
     "real_observation",
     "weighted_residual_jacobian",
 ]
+

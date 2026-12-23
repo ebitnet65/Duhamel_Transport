@@ -285,6 +285,49 @@ def recover_dimer_endpoint(
     )
 
 
+def grip_dimer_endpoint(
+    observable: PackedObservable,
+    observed: Sequence[float],
+    t2: float,
+    recovery: EndpointRecoveryResult,
+    *,
+    jacobian_fn: Callable[[ArrayLike], ArrayLike] | None = None,
+):
+    """Opt-in GRIP audit after successful dimer recovery.
+
+    Returns a separate GRIPResult; the original recovery and its statistics
+    are preserved. The current dimer is already a GKSL model with
+    nonnegative transfer and dephasing rates, so successful standard
+    recoveries should pass unchanged. Do not extend its square-root collapse
+    operators to negative rates: a phenomenological rate model that allows
+    unphysical reference points must supply its own observable and feasible
+    set directly to sake_dt.grip.project_endpoint.
+
+    We use the same norm-relative weighting as recover_dimer_endpoint.
+    The optional Jacobian is of the packed observation at the fixed t2.
+    """
+    from sake_dt.grip import PhysicalSet, project_endpoint
+
+    if not recovery.success:
+        raise ValueError("GRIP requires a successful recovery")
+    q = np.asarray(recovery.endpoint, dtype=float)
+    if q.shape != (3,) or not np.isfinite(q).all() or np.any(q[1:] < 0):
+        raise ValueError("the physical dimer requires finite controls and nonnegative rates")
+    y = np.asarray(observed, dtype=float).reshape(-1)
+    if y.size == 0 or not np.isfinite(y).all():
+        raise ValueError("observed must be a nonempty finite vector")
+    scale = max(float(np.linalg.norm(y)), np.finfo(float).tiny)
+    fixed = lambda x: observable(x, t2)
+    if jacobian_fn is None:
+        jax, _ = _require_jax()
+        jacobian_fn = jax.jacfwd(fixed)
+    # Constraints on the dissipative generator; the numerical inversion
+    # search box is not itself a statement of physicality.
+    physical = PhysicalSet(seed=q.copy(), bounds=((None, None), (0., None), (0., None)))
+    return project_endpoint(fixed, q, physical, jacobian_fn=jacobian_fn,
+                            observed=y, weights=1./scale)
+
+
 __all__ = [
     "EndpointRecoveryConfig",
     "EndpointRecoveryResult",
@@ -292,4 +335,6 @@ __all__ = [
     "SyntheticTruth",
     "generate_synthetic_truth",
     "recover_dimer_endpoint",
+    "grip_dimer_endpoint",
 ]
+

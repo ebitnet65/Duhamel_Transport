@@ -40,3 +40,7 @@
 !porphyrin_J_aggregates_Collini_2016/analysis/validate_grip_collini.py
 !porphyrin_J_aggregates_Collini_2016/analysis/fixed_sq_grip_collini.py
 !porphyrin_J_aggregates_Collini_2016/analysis/grip_collini_notes.md
+
+# GRIP direct synthetic DQC and held-out calculations; keep generated data private.
+!cresyl_violet_Mueller_2018/analysis/grip_mueller_dqc.py
+!porphyrin_J_aggregates_Collini_2016/analysis/compare_grip_dqc_collini.py

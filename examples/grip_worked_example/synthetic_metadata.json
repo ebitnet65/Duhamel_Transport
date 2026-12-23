@@ -1,0 +1,29 @@
+{
+  "description": "Fully synthetic complex coherence spectra; no experimental data.",
+  "coordinate_order": [
+    "13",
+    "1f",
+    "3f"
+  ],
+  "detuning_unit": "angular frequency in ps^-1 relative to each resonance",
+  "ground_referenced_variance_ps_inv": 40.0,
+  "known_amplitudes": [
+    2.4,
+    30.0,
+    0.45
+  ],
+  "noise": "Independent Gaussian real and imaginary quadratures; standard deviations in CSV.",
+  "parameter_bounds": [
+    -0.99,
+    0.99
+  ],
+  "generation_only_not_used_in_fit": {
+    "seed": 20261223,
+    "truth": [
+      0.82,
+      0.62,
+      0.059322545656097236
+    ],
+    "design": "Rank-two physical truth on the PSD boundary deliberately illustrates finite-noise violations."
+  }
+}

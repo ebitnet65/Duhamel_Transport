@@ -1,0 +1,230 @@
+{
+  "data_points_complex": 303,
+  "data_points_real": 606,
+  "unconstrained_fit_parameter_count": 3,
+  "unconstrained_reduced_chi_squared": 0.9879267145525388,
+  "metric": [
+    [
+      130604.76930091687,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      2226854.965344115,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      29.69631855286651
+    ]
+  ],
+  "metric_eigenvalues": [
+    29.69631855286651,
+    130604.76930091687,
+    2226854.965344115
+  ],
+  "metric_eigenvectors_columns": [
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "metric_condition_number": 74987.57670516577,
+  "jacobian_central_difference_relative_error": 7.709177717007059e-10,
+  "jacobian_column_relative_errors": [
+    2.3882108463240224e-09,
+    5.428314057163227e-10,
+    8.201001945083019e-11
+  ],
+  "fit_coordinates": [
+    "13",
+    "1f",
+    "3f"
+  ],
+  "candidates": {
+    "fit": {
+      "correlations": [
+        0.8181608134545889,
+        0.6196342154410945,
+        0.030634437667129994
+      ],
+      "covariance_ps_inv": [
+        [
+          40.0,
+          32.72643253818356,
+          24.785368617643783
+        ],
+        [
+          32.72643253818356,
+          40.0,
+          1.2253775066851997
+        ],
+        [
+          24.785368617643783,
+          1.2253775066851997,
+          40.0
+        ]
+      ],
+      "min_correlation_eigenvalue": -0.011716843606677518,
+      "coherence_linewidths_ps_inv": [
+        7.273567461816444,
+        15.214631382356218,
+        38.7746224933148
+      ],
+      "chi_squared_data": 595.7198088751809,
+      "delta_chi_squared_data": 0.0,
+      "weighted_prediction_distance_squared": 0.0,
+      "local_quadratic_prediction_distance_squared": 0.0
+    },
+    "frobenius": {
+      "correlations": [
+        0.810459579901596,
+        0.6139190923636358,
+        0.03514856777962264
+      ],
+      "covariance_ps_inv": [
+        [
+          40.0,
+          32.41838319606384,
+          24.556763694545435
+        ],
+        [
+          32.41838319606384,
+          40.0,
+          1.4059427111849057
+        ],
+        [
+          24.556763694545435,
+          1.4059427111849057,
+          40.0
+        ]
+      ],
+      "min_correlation_eigenvalue": -7.216449660063518e-16,
+      "coherence_linewidths_ps_inv": [
+        7.58161680393616,
+        15.443236305454565,
+        38.594057288815094
+      ],
+      "chi_squared_data": 674.1022255841749,
+      "delta_chi_squared_data": 78.38241670899401,
+      "weighted_prediction_distance_squared": 78.39942999948354,
+      "local_quadratic_prediction_distance_squared": 80.48158694908332
+    },
+    "local_grip": {
+      "correlations": [
+        0.8181509408119932,
+        0.6196337912534264,
+        0.05563885790734512
+      ],
+      "covariance_ps_inv": [
+        [
+          40.0,
+          32.72603763247973,
+          24.78535165013706
+        ],
+        [
+          32.72603763247973,
+          40.0,
+          2.2255543162938047
+        ],
+        [
+          24.78535165013706,
+          2.2255543162938047,
+          40.0
+        ]
+      ],
+      "min_correlation_eigenvalue": -5.551115123125783e-17,
+      "coherence_linewidths_ps_inv": [
+        7.27396236752027,
+        15.214648349862943,
+        37.7744456837062
+      ],
+      "chi_squared_data": 595.7353915725338,
+      "delta_chi_squared_data": 0.015582697352897412,
+      "weighted_prediction_distance_squared": 0.019334358163861098,
+      "local_quadratic_prediction_distance_squared": 0.01857989353402253
+    },
+    "nonlinear_grip": {
+      "correlations": [
+        0.8181503323727749,
+        0.619633765165524,
+        0.05563776821182866
+      ],
+      "covariance_ps_inv": [
+        [
+          40.0,
+          32.726013294911,
+          24.785350606620963
+        ],
+        [
+          32.726013294911,
+          40.0,
+          2.2255107284731466
+        ],
+        [
+          24.785350606620963,
+          2.2255107284731466,
+          40.0
+        ]
+      ],
+      "min_correlation_eigenvalue": -2.648437025243311e-13,
+      "coherence_linewidths_ps_inv": [
+        7.273986705089004,
+        15.214649393379037,
+        37.77448927152685
+      ],
+      "chi_squared_data": 595.7353918414789,
+      "delta_chi_squared_data": 0.015582966297984058,
+      "weighted_prediction_distance_squared": 0.019334308270652828,
+      "local_quadratic_prediction_distance_squared": 0.018579943497001605
+    },
+    "constrained_data_fit": {
+      "correlations": [
+        0.8181522893979465,
+        0.6196338530895455,
+        0.05564127829163368
+      ],
+      "covariance_ps_inv": [
+        [
+          40.0,
+          32.72609157591786,
+          24.785354123581822
+        ],
+        [
+          32.72609157591786,
+          40.0,
+          2.225651131665347
+        ],
+        [
+          24.785354123581822,
+          2.225651131665347,
+          40.0
+        ]
+      ],
+      "min_correlation_eigenvalue": 6.494804694057166e-15,
+      "coherence_linewidths_ps_inv": [
+        7.2739084240821406,
+        15.214645876418178,
+        37.774348868334656
+      ],
+      "chi_squared_data": 595.7353913286887,
+      "delta_chi_squared_data": 0.015582453507818173,
+      "weighted_prediction_distance_squared": 0.019334825993754846,
+      "local_quadratic_prediction_distance_squared": 0.018580139619086968
+    }
+  },
+  "note": "Whitened real/imaginary quadratures with known synthetic noise; the PSD boundary requires nonstandard statistical inference."
+}

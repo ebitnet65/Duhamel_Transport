@@ -36,6 +36,10 @@ default; set the run switches in the notebooks to repeat the longer
 calculations. Package structure and dependencies are described in
 [`docs/distributable-package.md`](docs/distributable-package.md).
 
+## GRIP: geometric response inversion and projection
+
+For a hands-on introduction, see the [data-to-generator worked example](examples/grip_worked_example/README.md). It contains a complete synthetic complex-spectra CSV, Python script, notebook, tests, and reference results. The [finite-pulse GRIP workflow](docs/GRIP_DQC_workflow.md) documents the Müller and Collini spectral comparisons, hold-out calculations, and reproduction commands.
+
 ## Covariant Geometry Test Branch
 
 The optical Bloch amplitude-damping model provides the analytic reference for
